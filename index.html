@@ -178,6 +178,29 @@ html[data-theme="dark"] .chip{background:linear-gradient(180deg,#241407,#1a0f06)
 .copyBtn{opacity:0;border:0;background:transparent;cursor:pointer;font-size:13px;color:var(--muted);align-self:center}
 .msgRow:hover .copyBtn{opacity:1}
 .chatItem{position:relative}.chatMenu{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#ffb347;cursor:pointer;font-size:16px;padding:4px 7px}
+
+/* MACOS SCALE PRO */
+*{box-sizing:border-box}html,body{max-width:100vw;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.sidebar{width:clamp(248px,22vw,320px);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%)}
+.main{min-width:0}.thread,.welcome{width:100%;max-width:780px;margin-inline:auto;padding-inline:clamp(14px,3vw,28px)}
+.composer{width:100%;max-width:780px}
+.bubble{max-width:min(640px,86%);overflow-wrap:anywhere}
+button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(255,138,0,.45);outline-offset:2px}
+.newChat,.buyBtn,.sendBtn,.iconBtn{transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s}
+.newChat:active,.buyBtn:active,.sendBtn:active{transform:scale(.97)}
+.modalCard{width:min(480px,calc(100vw - 28px));backdrop-filter:blur(30px) saturate(160%)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(255,140,40,.35);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+@media(min-width:1600px){.thread,.welcome,.composer{max-width:860px}.bubble{font-size:16.5px}}
+@media(max-width:1100px){.sidebar{width:264px}}
+@media(max-width:860px){.sidebar{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:60;transform:translateX(-105%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
+ body.sideOpen .sidebar{transform:none;box-shadow:30px 0 80px rgba(0,0,0,.45)}
+ .bubble{max-width:88%}.welcome h1{font-size:clamp(34px,10vw,48px)}
+ .composerWrap{padding-inline:10px}.iconBtn,.sendBtn{flex-basis:42px;width:42px;height:42px}}
+@media(max-width:480px){.topbar{padding-inline:12px}.chips{gap:8px}.chip{font-size:13.5px;padding:10px 13px}
+ .plan{padding:20px}.msgRow{gap:9px}.avatar{width:28px;height:28px;flex-basis:28px}
+ .composer{border-radius:24px;padding-left:8px}.composer textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
 <div class="app">
@@ -189,7 +212,7 @@ html[data-theme="dark"] .chip{background:linear-gradient(180deg,#241407,#1a0f06)
 <div class="chatList" id="chatList"></div>
 <div class="buyBox"><b>🪙 Credits</b><p id="buyText">1 free chat every week. Need another website sooner? Extra chats cost 1 credit ($1).</p>
 <button class="buyBtn" id="buyBtn" type="button">Buy credits</button></div>
-<div class="buyBox" id="refBox" style="display:none"><b>🎁 Invite & earn</b><p>1 friend joins = <b style="color:#ff9a3c">1 credit</b> free. Share your link:</p><button class="buyBtn" id="refBtn" type="button">Copy invite link</button></div>
+<div class="buyBox" id="refBox" style="display:none"><b>Invite & earn</b><p>1 friend joins = <b style="color:#ff9a3c">1 credit</b> free. Share your link:</p><button class="buyBtn" id="refBtn" type="button">Copy invite link</button></div>
 <div class="account" id="accountBox"></div>
 </aside>
 <main class="main">
@@ -205,7 +228,7 @@ html[data-theme="dark"] .chip{background:linear-gradient(180deg,#241407,#1a0f06)
 <button type="button" id="lockBuy">Buy credits</button></div>
 <div class="composer">
 <button class="iconBtn" id="attachBtn" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*" hidden><textarea id="composer" rows="1" maxlength="2000" placeholder="Describe your business… e.g. I run a salon in Dubai, I need bookings online"></textarea>
-<button class="iconBtn" id="micBtn" type="button" aria-label="Voice input" title="Speak">🎤</button><button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
+<button class="iconBtn" id="micBtn" type="button" aria-label="Voice input" title="Speak" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700">Voice</button><button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
 </div>
 <div id="attachPreview"></div><p class="composerNote">Free chat every week · Preview before you say yes · 1 year free maintenance</p>
 </div>
@@ -248,8 +271,8 @@ $('fileInput').onchange=()=>{const f=$('fileInput').files[0];if(!f)return;
 $('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){alert('Voice input is not supported in this browser — try Chrome.');return}
  const rec=new SR();rec.lang='en-US';rec.interimResults=false;$('micBtn').textContent='●';
- rec.onresult=e=>{$('composer').value+=e.results[0][0].transcript;$('micBtn').textContent='🎤';autoGrow()};
- rec.onerror=()=>$('micBtn').textContent='🎤';rec.onend=()=>$('micBtn').textContent='🎤';rec.start()};
+ rec.onresult=e=>{$('composer').value+=e.results[0][0].transcript;$('micBtn').textContent='Mic';autoGrow()};
+ rec.onerror=()=>$('micBtn').textContent='Mic';rec.onend=()=>$('micBtn').textContent='Mic';rec.start()};
 const _renderChatList=renderChatList;
 renderChatList=function(){_renderChatList();
  const q=($('chatSearch')?.value||'').toLowerCase();
