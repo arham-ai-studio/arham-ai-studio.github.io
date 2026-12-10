@@ -518,7 +518,7 @@ async function syncChats(){if(!account)return;try{const res=await authRequest({a
 function saveAccount(){try{localStorage.setItem('fwg-account',JSON.stringify(account))}catch(e){}renderAccount()}
 function renderAccount(){
  const box=$('accountBox');
- if(!account){box.innerHTML='<button class="signBtn" type="button" id="openAuth">Continue with Google</button>';
+ if(!account){box.innerHTML='<button class="signBtn" type="button" id="openAuth" title="Continue with Google" aria-label="Continue with Google">G</button>';
   $('openAuth').onclick=()=>openAuth();
   $('buyText').textContent='1 free chat every week. Need another website sooner? Extra chats cost 1 credit ($1).';return}
  const role=account.role==='owner'?'Owner':'Member';
