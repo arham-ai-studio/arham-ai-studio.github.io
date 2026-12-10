@@ -273,6 +273,20 @@ html[data-theme="dark"] .thinkBox{background:#141414;border-color:#262626}
 html[data-theme="dark"] .sendBtn{background:#ececec!important;color:#0c0c0c!important}
 html[data-theme="dark"] .welcome h1 em{color:#e08a3c;-webkit-text-fill-color:#e08a3c}
 .logo{display:flex;gap:11px;align-items:center}.logoMark{flex:0 0 34px;line-height:0}.logoMark svg{border:1px solid #2c2c2c;border-radius:12px}
+
+/* PROFILE PANEL */
+.buyBox{display:none!important}
+.account{cursor:pointer}
+.account:hover{background:#1d1d1d}
+#profilePanel{position:fixed;left:16px;bottom:86px;width:min(340px,calc(100vw - 32px));background:#161616;border:1px solid #2c2c2c;border-radius:18px;padding:18px;z-index:120;box-shadow:0 24px 64px rgba(0,0,0,.55);display:none;color:#ececec}
+#profilePanel.open{display:block}
+#profilePanel h3{margin:0 0 4px;font-size:16px}
+#profilePanel p{color:#9a9a9a;font-size:13px;line-height:1.55;margin:6px 0}
+#profilePanel .row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #262626;font-size:13.5px}
+#profilePanel button{width:100%;margin-top:10px;background:transparent;border:1px solid #3a3a3a;color:#ececec;padding:11px;border-radius:12px;font-weight:650;cursor:pointer}
+#profilePanel button:hover{border-color:#d97706}
+#profilePanel .primary{background:#ececec;color:#0c0c0c;border:0}
+.chatList{min-height:120px}
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23161616'/%3E%3Ctext x='24' y='32' font-family='Arial' font-size='24' font-weight='bold' fill='%23ececec' text-anchor='middle'%3EC%3C/text%3E%3Ccircle cx='37' cy='35' r='3.2' fill='%23e08a3c'/%3E%3C/svg%3E"></head>
 <body>
 <div class="app">
@@ -285,7 +299,13 @@ html[data-theme="dark"] .welcome h1 em{color:#e08a3c;-webkit-text-fill-color:#e0
 <div class="buyBox"><b>Credits</b><p id="buyText">1 free chat every week. Need another website sooner? Extra chats cost 1 credit ($1).</p>
 <button class="buyBtn" id="buyBtn" type="button">Buy credits</button></div>
 <div class="buyBox" id="refBox" style="display:none"><b>Invite & earn</b><p>1 friend joins = <b style="color:#ff9a3c">1 credit</b> free. Share your link:</p><button class="buyBtn" id="refBtn" type="button">Copy invite link</button></div>
-<div class="account" id="accountBox"></div>
+<div class="account" id="accountBox"></div><div id="profilePanel"><h3>Credits</h3><p id="ppText">1 free chat every week. Extra chat = 1 credit ($1).</p>
+<div class="row"><span>Balance</span><b id="ppBalance">—</b></div>
+<div class="row"><span>Referrals</span><b id="ppRefs">0</b></div>
+<button class="primary" id="ppBuy" type="button">Buy credits</button>
+<button id="ppRef" type="button">Copy invite link · 1 friend = 1 credit</button>
+<button id="ppOut" type="button">Sign out</button></div>
+
 </aside>
 <main class="main">
 <div class="topbar">
@@ -419,8 +439,6 @@ function renderThread(){
    md.src=m.attach;md.className=m.attach.startsWith('data:video')?'attVid':'attImg';
    if(md.tagName==='VIDEO')md.controls=true;bub.appendChild(md)}
   const tx=document.createElement('span');linkify(tx,m.text||'');bub.appendChild(tx);
-  if(m.from!=='visitor'&&m.text){const tn=document.createElement('div');tn.className='tokenNote';
-   tn.textContent='≈ '+Math.max(1,Math.round(m.text.length/4)).toLocaleString()+' tokens';bub.appendChild(tn)}
   const cp=document.createElement('button');cp.className='copyBtn';cp.textContent='⧉';cp.title='Copy';
   cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(m.text||'');cp.textContent='✓';setTimeout(()=>cp.textContent='⧉',1200)};
   row.append(av,bub,cp);el.appendChild(row);
@@ -431,7 +449,7 @@ function renderThread(){
    const ul=row.querySelector('.thinkSteps');let si=0;
    const tick=()=>{if(!typing||!document.body.contains(ul))return;
     if(si>0&&ul.children[si-1])ul.children[si-1].className='done';
-    if(si<steps.length){const li=document.createElement('li');li.className='active';li.textContent=steps[si];ul.appendChild(li);si++;setTimeout(tick,2600)}};tick()}
+    if(si<steps.length){const li=document.createElement('li');li.className='active';li.textContent=steps[si];ul.appendChild(li);si++;setTimeout(tick,4200)}else{const li=document.createElement('li');li.className='active';li.textContent='Working on it…';ul.appendChild(li)}};tick()}
  $('scroll').scrollTop=$('scroll').scrollHeight;renderLock();
 }
 function renderLock(){
@@ -512,7 +530,7 @@ function sendMessage(text){
   mid:'m-'+Math.random().toString(36).slice(2,12),ts:Date.now(),
   name:account?account.name||'':'',email:account?account.email:'',token:account?account.token:'',contact:account?account.email:''});
  pendingAttach='';$('attachPreview').innerHTML='';
- setTimeout(()=>{if(typing){typing=false;renderThread()}},45000);
+ setTimeout(()=>{if(typing){typing=false;renderThread()}},300000);
 }
 function autoGrow(){const c=$('composer');c.style.height='auto';c.style.height=Math.min(c.scrollHeight,150)+'px'}
 $('composer').addEventListener('input',autoGrow);
@@ -593,5 +611,25 @@ renderChatList=function(){_renderChatList();
    el.appendChild(b)}})};
 $('chatSearch')&&($('chatSearch').oninput=()=>renderChatList());
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();startNewChat()}});
+
+// PROFILE PANEL JS
+(function(){
+ const acc=$('accountBox'); if(!acc) return;
+ acc.title='Credits, referral and account';
+ acc.addEventListener('click',e=>{
+  if(e.target.closest('button')&&e.target.id==='openAuth')return;
+  if(!account){openAuth();return}
+  const p=$('profilePanel'); p.classList.toggle('open');
+  $('ppBalance').textContent=account.role==='Owner'?'Unlimited (Owner)':(account.credits||0)+' credits';
+  $('ppRefs').textContent=account.referrals||0;
+ });
+ $('ppBuy').onclick=()=>{$('profilePanel').classList.remove('open');openBuy()};
+ $('ppRef').onclick=()=>{if(account&&account.refCode){const link=location.origin+location.pathname+'?ref='+account.refCode;
+  navigator.clipboard&&navigator.clipboard.writeText(link);$('ppRef').textContent='Copied ✓ '+account.refCode;
+  setTimeout(()=>$('ppRef').textContent='Copy invite link · 1 friend = 1 credit',2200)}};
+ $('ppOut').onclick=()=>{account=null;try{localStorage.removeItem('fwg-account')}catch(e){};location.reload()};
+ document.addEventListener('click',e=>{const p=$('profilePanel');
+  if(p.classList.contains('open')&&!p.contains(e.target)&&!acc.contains(e.target))p.classList.remove('open')});
+})();
 </script>
 </body></html>
