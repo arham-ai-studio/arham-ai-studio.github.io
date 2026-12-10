@@ -247,6 +247,74 @@ img,svg{max-width:100%}
 .lockBar span{color:#555;flex:1;min-width:220px}
 body.locked .marquee,body.locked .cards,body.locked .panel,body.locked .foot{filter:blur(5px);pointer-events:none;user-select:none}
 body.locked #chatFab{opacity:.45}
+
+/* ===== UI v2 premium ===== */
+:root{--bg:#f4f4f2;--panel:#fff;--fg:#0b0b0c;--muted:#6b6b70;--line:#e7e7e3;--soft:#f0f0ed;--lime:#c8f169}
+html[data-theme="dark"]{--bg:#0a0a0b;--panel:#141416;--fg:#f5f5f3;--muted:#a1a1a6;--line:#26262a;--soft:#1b1b1e}
+body{background:var(--bg);background-image:none;-webkit-font-smoothing:antialiased}
+.side{background:#0b0b0c;padding:26px 18px}
+.side .logo b{font-family:Inter,system-ui,sans-serif;font-weight:850;font-size:21px;letter-spacing:-.4px;line-height:1.05;text-transform:uppercase}
+.side .logo b br{display:none}
+.side .logo small{letter-spacing:3px;font-size:10px;color:#8e8e93}
+.nav{gap:4px;margin-top:8px}
+.nav button{border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:600;color:#c9c9ce;transition:.15s}
+.nav button:hover{background:#1d1d20;color:#fff;transform:translateX(2px)}
+.nav button.on{background:var(--lime);color:#0b0b0c}
+.quota{background:#17171a;border:1px solid #2a2a2e;border-radius:16px;padding:16px}
+.quota b{color:#fff}
+.side .btn{border-radius:999px}
+.main{padding:34px 38px 100px;max-width:1240px}
+.top h1{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-1.6px;font-size:clamp(32px,4vw,46px)}
+.top p{font-size:15px}
+.toggle{padding:10px 18px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.hero{background:radial-gradient(900px 500px at 90% -10%,#2c331f 0,#0b0b0c 55%);border:0;border-radius:28px;padding:56px 52px;box-shadow:0 30px 70px rgba(0,0,0,.22);margin-bottom:22px}
+.hero:before{background:radial-gradient(circle at 85% 0,rgba(200,241,105,.22),transparent 45%)}
+.eyebrow{color:var(--lime);letter-spacing:3.5px;font-weight:700}
+.hero h2{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-2.2px;font-size:clamp(42px,5.2vw,68px);line-height:.98}
+.hero h2 em{font-style:normal;color:var(--lime)}
+.hero p{font-size:17px;color:#d7d7da}
+.hero .btn{background:var(--lime);color:#0b0b0c;border-color:var(--lime);box-shadow:0 10px 26px rgba(200,241,105,.25)}
+.hero .btn.ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.25);box-shadow:none}
+.btn{border-radius:999px;padding:13px 24px;font-weight:750;transition:.15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(0,0,0,.16)}
+.heroCard{border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(1deg)}
+.hcTitle{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-1.2px}
+.hcBtn{background:#0b0b0c}
+.hcBadge{background:var(--lime);color:#0b0b0c;border-radius:999px;font-weight:800;transform:rotate(-2deg)}
+.lockBar{border:0;border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.12);padding:22px 26px}
+.lockBar b{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-.6px;font-size:23px}
+.lockBar .btn{background:#0b0b0c;color:#fff;border-color:#0b0b0c}
+.marquee{border:0;border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:11px 0}
+.cards{border:0;gap:14px;background:transparent}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 8px 28px rgba(0,0,0,.045)}
+.card:last-child{border-right:1px solid var(--line)}
+.card .v{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-1.4px;font-size:38px}
+.panel{border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.055);padding:30px}
+.panel h2{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-.8px;font-size:26px}
+input[type=text],input[type=email],input[type=password],select,textarea{border-radius:14px;padding:13px 15px;background:var(--soft);border-color:transparent;transition:.15s}
+input:focus,select:focus,textarea:focus{outline:2px solid #0b0b0c;outline-offset:1px;background:var(--panel)}
+html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{outline-color:var(--lime)}
+.checks label{border-radius:999px;background:var(--soft);border-color:transparent;padding:9px 14px;font-weight:600}
+.swatch{border-radius:14px}
+.browser{border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 54px rgba(0,0,0,.13)}
+.pvHero h3{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-1px}
+.flow{gap:8px}
+.flow div{border:0;border-radius:14px;background:var(--soft);font-family:Inter,system-ui,sans-serif;font-weight:700;padding:14px 8px}
+.flow div:first-child,.flow div:last-child{border-radius:14px}
+.price .card{padding:26px}
+.price .card.on{border:2px solid #0b0b0c;background:#0b0b0c;color:#fff}
+.price .card.on .k,.price .card.on ul{color:#c9c9ce}
+.price .card.on li:before{color:var(--lime)}
+.price .card.on .v{color:var(--lime)}
+.sheet{border-radius:26px;padding:32px;box-shadow:0 34px 80px rgba(0,0,0,.35)}
+.sheet h2{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-.8px;font-size:26px}
+#chatFab{background:#0b0b0c;color:#fff;padding:16px 24px;box-shadow:0 18px 42px rgba(0,0,0,.3)}
+#chatBox{border-radius:24px;border:0;box-shadow:0 34px 80px rgba(0,0,0,.32)}
+#chatHead{background:#0b0b0c;padding:18px 20px}
+.foot{border-top:1px solid var(--line)}
+.foot b{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-.5px}
+@media(max-width:900px){.main{padding:22px 16px 96px}.hero{padding:38px 26px;border-radius:24px}.panel{padding:24px 20px;box-shadow:0 10px 30px rgba(0,0,0,.05)}.side{padding:18px 16px}}
+@media(max-width:560px){.hero h2{font-size:40px}.top h1{letter-spacing:-1px}}
 </style>
 </head>
 <body>
