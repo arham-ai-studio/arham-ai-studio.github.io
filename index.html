@@ -505,6 +505,8 @@ let account = null;
 try { account = JSON.parse(localStorage.getItem('fwg-account') || 'null'); } catch(e) {}
 function saveAccount(){ try{ localStorage.setItem('fwg-account', JSON.stringify(account)); }catch(e){} renderAccount(); }
 function renderAccount(){
+  document.body.classList.toggle('locked', !account);
+  const lb = $('lockBar'); if (lb) lb.style.display = account ? 'none' : 'flex';
   const box = $('accountBox');
   if (!account) {
     box.innerHTML = '<button class="btn wide" type="button" id="openAuth">Sign up free</button>' +
@@ -795,6 +797,11 @@ if (GOOGLE_CLIENT_ID) {
       }
     }});
     googleReady = true;
+    const holder = document.createElement('div');
+    holder.id = 'googleOfficial';
+    holder.style.cssText = 'display:flex;justify-content:center;margin-top:12px';
+    $('googleBtn').after(holder);
+    google.accounts.id.renderButton(holder, { theme:'outline', size:'large', shape:'pill', text:'continue_with', width:320 });
   };
   document.head.appendChild(gs);
 }
