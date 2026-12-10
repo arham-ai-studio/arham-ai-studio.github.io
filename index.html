@@ -356,7 +356,7 @@ body{font-family:-apple-system,"Segoe UI",Inter,Roboto,sans-serif!important;back
 .profileBtn{border-top:1px solid #262625!important}
 .iconBtn{background:transparent!important;border:0!important;color:#a3a29c!important}
 .sendBtn{background:#f0efe9!important;color:#171717!important;border:0!important}
-.planCard{display:none!important}
+.planCard,.planRow{display:none!important}
 html[data-theme="light"] body{background:#f5f4f0!important;color:#1c1c1b!important}
 html[data-theme="light"] .sidebar{background:#efeee9!important}
 html[data-theme="light"] .main{background:#f5f4f0!important}
@@ -376,7 +376,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 <div class="app">
 <div class="scrim" id="scrim"></div>
 <aside class="side">
-<div class="logo" id="logo"><b>Cheap<i>·</i>Website</b><small>Chat Studio</small></div>
+<div class="logo" id="logo"><b>Arham<i> </i>AI</b><small>Chat Studio</small></div>
 <button class="newChat" id="newChatBtn" type="button"><span>+</span> New chat</button>
 <input id="chatSearch" placeholder="Search chats…" autocomplete="off"><div class="sideLabel">Your chats</div>
 <div class="chatList" id="chatList"></div>
@@ -508,7 +508,7 @@ function renderThread(){
   '<div class="chips"></div><div class="planRow" style="grid-template-columns:1fr;max-width:460px">'+
   '<div class="plan dark"><div class="k">Free chat</div><div class="v">FREE</div><p>One chat every week. Build one website, chat locks, fresh free chat unlocks after 7 days.</p></div>'+
   '</div>';
-  const chips=['💈 A salon with online bookings','🍔 A restaurant with menu & orders','🏋️ A gym with memberships','🛍️ A shop that sells online'];
+  const chips=['A salon with online bookings','A restaurant with menu & orders','A gym with memberships','A shop that sells online'];
   const box=w.querySelector('.chips');
   for(const c of chips){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;
    b.onclick=()=>{$('composer').value='I want a website for '+c.replace(/^[^A-Za-z]+/,'').trim().toLowerCase()+'. ';$('composer').focus();autoGrow()};box.appendChild(b)}
