@@ -767,7 +767,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 })();
 
 // ATTACH MENU
-(function(){
+document.addEventListener('DOMContentLoaded',function(){
  const menu=$('attachMenu'),btn=$('attachBtn');if(!menu||!btn)return;
  btn.onclick=e=>{e.stopPropagation();const r=btn.getBoundingClientRect();
   menu.style.left=Math.max(12,r.left-10)+'px';menu.style.bottom=(innerHeight-r.top+12)+'px';
@@ -776,7 +776,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
   if(b.dataset.skill){const c=$('composer');c.value=b.dataset.skill;c.focus();autoGrow();return}
   const fi=$('fileInput');fi.accept=b.dataset.kind;fi.click()});
  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.classList.remove('open')});
-})();
+});
 </script>
 <div id="callOverlay"><div id="callOrb">●</div><div id="callStatus">Voice chat</div><div id="callText">Speak — I will listen, reply, and speak back.</div><button id="callEnd" type="button">End call</button></div>
 <div id="attachMenu">
