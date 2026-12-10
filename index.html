@@ -745,6 +745,7 @@ function toast(msg){let t=$('toast');if(!t){t=document.createElement('div');t.id
    clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity='0',2600)}
 function openAuth(){$('authModal').classList.add('open');initGoogle()}
 $('authClose').onclick=()=>$('authModal').classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['authModal','buyModal'].forEach(id=>{var el=$(id);if(el)el.classList.remove('open')})}});
 $('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))$('authModal').classList.remove('open')});
 let googleReady=false;
 function initGoogle(){
