@@ -735,7 +735,7 @@ $('designForm').addEventListener('submit', async e => {
     if (!use.ok) {
       if (use.error === 'payment_required') {
         msg.innerHTML = 'Your free website is used. This next website is <b>$0.99</b> — ' +
-          'pay securely here: <a href='https://whop.com/cheap-website/cheap-website-extra-website/' target='_blank' rel='noopener'><b>Pay $0.99</b></a>, then tell us in chat with your payment email and we open your credit right away.';
+          'pay securely here: <a href="https://whop.com/cheap-website/cheap-website-extra-website/" target="_blank" rel="noopener"><b>Pay $0.99</b></a>, then tell us in chat with your payment email and we open your credit right away.';
         msg.className = 'msg err';
         sendChat('I want another website for ' + $('fBusiness').value.trim() +
           '. Please send me the $0.99 payment link.', { kind:'payment', business:$('fBusiness').value.trim(),
