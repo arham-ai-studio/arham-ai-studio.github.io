@@ -405,7 +405,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-
 .chatItem,.newChatBtn{border-radius:10px!important}
 button{transition:all .15s ease}
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
-</style><style id="clean-welcome">.welcome p,.chips,.chipRow{display:none!important}.welcome h1{font-size:42px!important}</style><style id="final-fix">:root{--side:#161616!important;--side2:#222!important}.side,.sidebar{background:#161616!important}</style></head>
+</style><style id="clean-welcome">.welcome p,.chips,.chipRow{display:none!important}.welcome h1{font-size:42px!important}</style><style id="final-fix">:root{--side:#161616!important;--side2:#222!important}.side,.sidebar{background:#161616!important}</style><style id="muse-app-ui">
+body{background:#111!important}
+.side{width:72px!important;flex:0 0 72px!important;background:#161616!important;padding:16px 10px!important;align-items:center}
+.side .logo b,.side .logo small,.side .searchBox,.side .chatsLabel,.side .emptyChats,.side .profileName{display:none!important}
+.side .newChatBtn{width:44px;height:44px;border-radius:12px;padding:0;font-size:0}
+.side .newChatBtn::before{content:"+";font-size:24px}
+.welcome{padding-top:12vh}
+.welcome::before{content:"A";display:flex;align-items:center;justify-content:center;width:72px;height:72px;margin:0 auto 14px;background:#f0efe9;color:#111;border-radius:50%;font-size:36px;font-weight:800}
+.welcome h1{font-size:28px!important;font-weight:600!important}
+.composerBox{border-radius:999px!important;max-width:760px;margin:0 auto}
+#composer::placeholder{color:#888}
+</style></head>
 <body>
 <div class="app">
 <div class="scrim" id="scrim"></div>
@@ -438,7 +449,7 @@ button{transition:all .15s ease}
 <div class="lockBanner" id="lockBanner"><b>🔒 This chat is locked</b><span id="lockText"></span>
 <button type="button" id="lockBuy">Buy credits</button></div>
 <div class="composer">
-<button class="iconBtn" id="attachBtn" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*" hidden><textarea id="composer" rows="1" maxlength="2000" placeholder="Describe your business… e.g. I run a salon in Dubai, I need bookings online"></textarea>
+<button class="iconBtn" id="attachBtn" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*" hidden><textarea id="composer" rows="1" maxlength="2000" placeholder="Message"></textarea>
 <button class="iconBtn" id="micBtn" type="button" aria-label="Voice input" title="Speak" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700">🎙️</button><button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
 </div>
 <div id="attachPreview"></div><p class="composerNote">Free chat every week · Preview before you say yes · 1 year free maintenance</p>
@@ -587,7 +598,7 @@ function renderLock(){
  $('lockBanner').classList.toggle('show',!!locked);
  if(locked)$('lockText').textContent='Your website from this chat is done. This chat unlocks '+fmtDate(chat.lockedUntil)+' with a fresh free chat — or buy a new chat now.';
  $('composer').disabled=!!locked;$('sendBtn').disabled=!!locked;
- $('composer').placeholder=locked?'This chat is locked until '+fmtDate(chat.lockedUntil)+'…':'Describe your business… e.g. I run a salon in Dubai, I need bookings online';
+ $('composer').placeholder=locked?'This chat is locked until '+fmtDate(chat.lockedUntil)+'…':'Message';
 }
 function renderAll(){renderAccount();renderChatList();loadThread();renderThread()}
 let client=null,connected=false,subscribed=null;const outbox=[],authWaiters={};
