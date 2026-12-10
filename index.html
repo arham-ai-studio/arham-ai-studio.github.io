@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' wss://broker.emqx.io:8084 https://accounts.google.com; frame-src https://accounts.google.com; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Cheap Website — Chat. Build. Done. | Free Chat Every Week</title>
-<meta property="og:title" content="Cheap Website — Your Website, Built in Chat">
+<title>Dash AI — Chat. Build. Done. | Free Chat Every Week</title>
+<meta property="og:title" content="Dash AI — Your Website, Built in Chat">
 <meta property="og:description" content="One free chat every week. Describe your business, we build your website in chat. Extra chats $0.99.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://cheap-website.github.io/">
 <meta name="description" content="Chat with us and get your website built. One free chat every week, extra chats 1 credit. Preview before you say yes.">
@@ -332,6 +332,7 @@ html[data-theme="dark"] .composer{background:#2b2b2a;border-color:#3a3a38}
 #attachMenu button{display:flex;width:100%;gap:12px;align-items:center;background:transparent;border:0;color:#f0efe9;padding:12px;border-radius:10px;cursor:pointer;text-align:left;font-size:14.5px}
 #attachMenu button:hover{background:#333331}
 #attachMenu small{display:block;color:#a3a29c;font-size:12px;margin-top:2px}
+/* NO TOPBAR */.topbar{display:none!important}
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23161616'/%3E%3Ctext x='24' y='32' font-family='Arial' font-size='24' font-weight='bold' fill='%23ececec' text-anchor='middle'%3EC%3C/text%3E%3Ccircle cx='37' cy='35' r='3.2' fill='%23e08a3c'/%3E%3C/svg%3E"></head>
 <body>
 <div class="app">
@@ -356,7 +357,7 @@ html[data-theme="dark"] .composer{background:#2b2b2a;border-color:#3a3a38}
 <main class="main">
 <div class="topbar">
 <button class="menuBtn" id="menuBtn" type="button" aria-label="Menu">☰</button>
-<div class="model"><span class="dot"></span>Cheap Website AI <small>replies 24/7</small></div>
+<div class="model"><span class="dot"></span>Dash AI <small>replies 24/7</small></div>
 <div class="topRight"><button class="pillBtn" id="themeBtn" type="button">Dark</button>
 </div>
 </div>
@@ -464,7 +465,7 @@ function renderThread(){
  if(!chat||!thread.length){
   const w=document.createElement('div');w.className='welcome';
   const first=account&&account.name?', '+account.name.split(' ')[0].replace(/[<>&]/g,''):'';
-  w.innerHTML='<div class="kicker">Cheap Website — Chat Studio</div><h1>What website shall<br>we build<em>'+first+'</em>?</h1>'+
+  w.innerHTML='<div class="kicker">Dash AI — Chat Studio</div><h1>What website shall<br>we build<em>'+first+'</em>?</h1>'+
   '<p>Tell us about your business in one message. We build your website right here in chat — preview first, and it is only final when you say <b>yes</b>.</p>'+
   '<div class="chips"></div><div class="planRow" style="grid-template-columns:1fr;max-width:460px">'+
   '<div class="plan dark"><div class="k">Free chat</div><div class="v">FREE</div><p>One chat every week. Build one website, chat locks, fresh free chat unlocks after 7 days.</p></div>'+
