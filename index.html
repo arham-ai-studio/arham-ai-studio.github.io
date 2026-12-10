@@ -161,7 +161,7 @@ body.sideOpen .scrim{opacity:1;pointer-events:auto}
 <div class="modal" id="buyModal"><div class="sheet">
 <button class="closeX" id="buyClose" type="button">✕</button>
 <h2>🪙 Buy credits</h2>
-<p class="sub" id="buySub">Your free weekly chat is used. 1 credit = 1 new chat = 1 full website.</p>
+<p class="sub" id="buySub">1 credit = 1 new chat = 1 full website. Or invite a friend and earn a credit free.</p>
 <div class="buyPrice"><b>$1</b><span>= 1 credit · 1 credit = 1 chat</span></div><div style="display:flex;gap:9px;margin:14px 0 4px"><span class="chip">1 credit · $1</span><span class="chip">5 credits · $5</span><span class="chip">10 credits · $10</span></div>
 <ul class="buyList"><li>One full website, built in chat</li><li>Preview first — final only when you say yes</li><li>1 year free maintenance</li><li>Your free weekly chat keeps coming too</li></ul>
 <a class="bigBtn" href="https://whop.com/cheap-website/cheap-website-extra-website/" target="_blank" rel="noopener">Buy credits securely</a>
@@ -341,7 +341,7 @@ $('sendBtn').onclick=submitComposer;
 function submitComposer(){
  const text=$('composer').value.trim();if(!text)return;
  $('composer').value='';autoGrow();
- if(!account){pendingFirstMessage=text;openAuth();return}
+ if(!account){pendingFirstMessage=text;toast('Message saved — sign in and it sends itself');openAuth();return}
  const chat=activeChat();
  if(!chat){startNewChat(text);return}
  if(chat.lockedUntil&&Date.now()<chat.lockedUntil){openBuy();return}
