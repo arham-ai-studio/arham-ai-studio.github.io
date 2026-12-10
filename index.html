@@ -449,7 +449,7 @@ body{background:#111!important}
 <div class="lockBanner" id="lockBanner"><b>🔒 This chat is locked</b><span id="lockText"></span>
 <button type="button" id="lockBuy">Buy credits</button></div>
 <div class="composer">
-<button class="iconBtn" id="attachBtn" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*" hidden><textarea id="composer" rows="1" maxlength="2000" placeholder="Message"></textarea>
+<button class="iconBtn" id="attachBtn" onclick="event.stopPropagation();var m=document.getElementById('attachMenu');var r=this.getBoundingClientRect();m.style.left=Math.max(12,r.left-10)+'px';m.style.bottom=(innerHeight-r.top+12)+'px';m.classList.toggle('open')" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*" hidden><textarea id="composer" rows="1" maxlength="2000" placeholder="Message"></textarea>
 <button class="iconBtn" id="micBtn" type="button" aria-label="Voice input" title="Speak" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700">🎙️</button><button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
 </div>
 <div id="attachPreview"></div><p class="composerNote">Free chat every week · Preview before you say yes · 1 year free maintenance</p>
