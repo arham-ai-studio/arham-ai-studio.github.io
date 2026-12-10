@@ -201,6 +201,42 @@ button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-vi
  .plan{padding:20px}.msgRow{gap:9px}.avatar{width:28px;height:28px;flex-basis:28px}
  .composer{border-radius:24px;padding-left:8px}.composer textarea{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* BILLION CLASSIC */
+:root{--bg:#f5f1ea;--panel:#fffdf9;--fg:#1c1917;--muted:#78716c;--line:#e7dfd3;--soft:#efe8dc}
+body{background:var(--bg)}
+.sidebar{background:#171310;border-right:1px solid #2a211a}
+.logo b{background:none;color:#faf6ef;-webkit-text-fill-color:#faf6ef;font-weight:750;letter-spacing:.01em}
+.logo b i{background:none;color:#f59e0b;-webkit-text-fill-color:#f59e0b}
+.newChat{background:#faf6ef;color:#171310;box-shadow:none;font-weight:700}
+.newChat:hover{background:#fff;transform:none;box-shadow:none}
+#chatSearch{background:#221b16;border-color:#33291f;color:#faf6ef}
+.buyBox{background:transparent;border:0;border-top:1px solid #2a211a;border-radius:0;padding:16px 2px;backdrop-filter:none}
+.buyBox b{color:#faf6ef;font-size:14px}.buyBox p{color:#a89f94}
+.buyBtn{background:#f59e0b;color:#1c1206;box-shadow:none}
+.buyBtn:hover{background:#fbbf24}
+.main{background:var(--bg)}
+html[data-theme="dark"] .main{background:#171310}
+html[data-theme="dark"]{--bg:#171310;--panel:#201914;--fg:#faf6ef;--muted:#a89f94;--line:#33291f;--soft:#2a211a}
+.topbar{background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:1px solid var(--line)}
+.welcome h1{font-weight:500;color:var(--fg)}
+.welcome h1 em{background:none;color:#d97706;-webkit-text-fill-color:#d97706;font-style:italic}
+.chip{background:var(--panel);border:1px solid var(--line);box-shadow:none;color:var(--fg)}
+.chip:hover{transform:none;border-color:#d97706;box-shadow:none}
+.plan{box-shadow:none;border:1px solid var(--line);border-radius:20px}
+.plan.dark{background:#171310}
+.msgRow.me .bubble{background:#ece4d6;color:#1c1917;box-shadow:none;border-radius:20px}
+html[data-theme="dark"] .msgRow.me .bubble{background:#2e241b;color:#faf6ef}
+.avatar{background:#171310;color:#f59e0b;box-shadow:none;border:1px solid #33291f}
+.msgRow.me .avatar{background:#ece4d6;color:#92400e;border-color:var(--line)}
+.composer{background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 40px rgba(60,40,10,.08)}
+.composer:focus-within{border-color:#d97706;box-shadow:0 12px 40px rgba(60,40,10,.10)}
+.sendBtn{background:#171310!important;color:#faf6ef!important;box-shadow:none}
+.iconBtn{border-color:var(--line)}
+.chatItem.active{background:#2a211a;border-color:#3a2d21}
+.badge{background:#f59e0b;color:#1c1206}
+.bigBtn{background:#171310!important;color:#faf6ef!important;box-shadow:none}
+.modalCard{box-shadow:0 30px 80px rgba(30,20,5,.25)}
 </style></head>
 <body>
 <div class="app">
@@ -210,7 +246,7 @@ button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-vi
 <button class="newChat" id="newChatBtn" type="button"><span>+</span> New chat</button>
 <input id="chatSearch" placeholder="Search chats…" autocomplete="off"><div class="sideLabel">Your chats</div>
 <div class="chatList" id="chatList"></div>
-<div class="buyBox"><b>🪙 Credits</b><p id="buyText">1 free chat every week. Need another website sooner? Extra chats cost 1 credit ($1).</p>
+<div class="buyBox"><b>Credits</b><p id="buyText">1 free chat every week. Need another website sooner? Extra chats cost 1 credit ($1).</p>
 <button class="buyBtn" id="buyBtn" type="button">Buy credits</button></div>
 <div class="buyBox" id="refBox" style="display:none"><b>Invite & earn</b><p>1 friend joins = <b style="color:#ff9a3c">1 credit</b> free. Share your link:</p><button class="buyBtn" id="refBtn" type="button">Copy invite link</button></div>
 <div class="account" id="accountBox"></div>
@@ -247,7 +283,7 @@ button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-vi
 
 <div class="modal" id="buyModal"><div class="sheet">
 <button class="closeX" id="buyClose" type="button">✕</button>
-<h2>🪙 Buy credits</h2>
+<h2>Buy credits</h2>
 <p class="sub" id="buySub">1 credit = 1 new chat = 1 full website. Or invite a friend and earn a credit free.</p>
 <div class="buyPrice"><b>$1</b><span>= 1 credit · 1 credit = 1 chat</span></div><div style="display:flex;gap:9px;margin:14px 0 4px"><span class="chip">1 credit · $1</span><span class="chip">5 credits · $5</span><span class="chip">10 credits · $10</span></div>
 <ul class="buyList"><li>One full website, built in chat</li><li>Preview first — final only when you say yes</li><li>1 year free maintenance</li><li>Your free weekly chat keeps coming too</li></ul>
@@ -320,7 +356,7 @@ function renderAccount(){
  box.querySelector('.who').append(n,b);box.querySelector('small').textContent=account.email;
  $('logout').onclick=()=>{account=null;activeId=null;saveAccount();loadChats();renderAll()};
  if(account.role==='owner')$('buyText').textContent='Owner account — unlimited chats. Members get 1 free chat every week, extra chats 1 credit.';
- else if((account.credits||0)>0)$('buyText').textContent='🪙 '+account.credits+' credit'+(account.credits>1?'s':'')+' in your balance. 1 credit = 1 new chat.';
+ else if((account.credits||0)>0)$('buyText').textContent=''+account.credits+' credit'+(account.credits>1?'s':'')+' in your balance. 1 credit = 1 new chat.';
  else if(account.freeUnlockAt&&Date.now()<account.freeUnlockAt)$('buyText').textContent='Free chat unlocks '+fmtDate(account.freeUnlockAt)+'. Extra chats cost 1 credit ($1).';
  else $('buyText').textContent='Your FREE weekly chat is ready. Tap New chat to start.';
 }
