@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="MjoDIWjFoC6Xc7OqR4W5Hncqligwlf4XkbDkdEoH_6I">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' wss://broker.emqx.io:8084 https://accounts.google.com; frame-src https://accounts.google.com; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheap Website — Workspace | First Website Free, Then $1</title>
+<meta name="description" content="Sign up, design your website in the workspace, see the preview, say yes — done. First website free, then $1 per website. Chat 24/7.">
+<style>
+:root{--bg:#f7f7f5;--panel:#ffffff;--fg:#0a0a0a;--muted:#666;--line:#e4e4e0;--soft:#efefec;--inv-bg:#0a0a0a;--inv-fg:#fff;--accent:#0a0a0a}
+html[data-theme="dark"]{--bg:#000;--panel:#0d0d0d;--fg:#fff;--muted:#a3a3a3;--line:#262626;--soft:#161616;--inv-bg:#fff;--inv-fg:#000;--accent:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+button{font-family:inherit;cursor:pointer}
+.app{display:flex;min-height:100vh}
+/* sidebar */
+.side{width:248px;flex:0 0 248px;background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.logo{padding:2px 10px 18px}
+.logo b{font-size:19px;letter-spacing:-.3px}
+.logo small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;color:var(--muted);padding:10px 12px;border-radius:10px;font-size:14.5px;font-weight:550}
+.nav button:hover{background:var(--soft);color:var(--fg)}
+.nav button.on{background:var(--inv-bg);color:var(--inv-fg)}
+.side .sp{flex:1}
+.quota{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}
+.quota b{font-size:15px}
+.quota p{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.45}
+.account{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.account .who{font-size:14px;font-weight:650;word-break:break-all}
+.badge{display:inline-block;background:var(--inv-bg);color:var(--inv-fg);font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin-left:6px;vertical-align:2px}
+.account small{color:var(--muted);display:block;margin-top:2px;font-size:12px;word-break:break-all}
+.btn{display:inline-block;background:var(--inv-bg);color:var(--inv-fg);border:2px solid var(--inv-bg);padding:12px 22px;border-radius:12px;font-weight:700;font-size:14.5px;text-decoration:none;text-align:center}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.55;cursor:wait}
+/* main */
+.main{flex:1;min-width:0;padding:26px 30px 90px;max-width:1180px;margin:0 auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.top h1{font-size:27px;letter-spacing:-.5px}
+.top p{color:var(--muted);font-size:14.5px;margin-top:3px}
+.toggle{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:650;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .k{color:var(--muted);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
+.card .v{font-size:30px;font-weight:750;letter-spacing:-.5px;margin:6px 0 2px}
+.card p{color:var(--muted);font-size:13.5px;line-height:1.5}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:18px}
+.panel h2{font-size:20px;letter-spacing:-.3px}
+.panel .sub{color:var(--muted);font-size:14px;margin:5px 0 20px;line-height:1.55}
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
+label:first-child{margin-top:0}
+input[type=text],input[type=email],input[type=password],select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--fg);font-size:14.5px;font-family:inherit}
+textarea{min-height:84px;resize:vertical}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}
+.swatch{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatch.on{border-color:var(--fg);outline:2px solid var(--fg);outline-offset:2px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{margin:0;font-weight:550;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;font-size:13.5px;background:var(--bg)}
+.checks input{accent-color:var(--fg);margin-right:6px}
+/* live preview */
+.previewWrap{position:sticky;top:26px}
+.browser{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;color:#0a0a0a;box-shadow:0 18px 44px rgba(0,0,0,.10)}
+.browserBar{display:flex;align-items:center;gap:7px;background:#f0f0ee;padding:10px 13px;border-bottom:1px solid #e2e2de}
+.browserBar i{width:11px;height:11px;border-radius:50%;background:#c9c9c4;display:block}
+.browserBar span{flex:1;background:#fff;border:1px solid #e2e2de;border-radius:8px;font-size:12px;color:#777;padding:5px 10px;margin-left:6px;white-space:nowrap;overflow:hidden}
+.pv{--pv:#0a0a0a;--pvfg:#fff;padding:0}
+.pvHead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #eee}
+.pvHead b{font-size:16px}
+.pvHead span{font-size:12px;color:#888}
+.pvHero{padding:38px 22px;text-align:center;background:var(--pv);color:var(--pvfg)}
+.pvHero h3{font-family:Georgia,serif;font-weight:400;font-size:31px;line-height:1.15}
+.pvHero p{opacity:.78;font-size:14px;margin:11px auto 18px;max-width:330px}
+.pvBtn{display:inline-block;background:var(--pvfg);color:var(--pv);border-radius:999px;padding:10px 20px;font-size:13px;font-weight:750}
+.pvSecs{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:18px}
+.pvSec{border:1px solid #e7e7e3;border-radius:12px;padding:14px;font-size:13px}
+.pvSec b{display:block;font-size:14px;margin-bottom:3px}
+.pvSec span{color:#888}
+.flow{display:flex;gap:0;margin-top:16px;flex-wrap:wrap}
+.flow div{flex:1;min-width:130px;text-align:center;padding:13px 8px;border:1px solid var(--line);background:var(--soft);font-size:13px;font-weight:650}
+.flow div:first-child{border-radius:12px 0 0 12px}
+.flow div:last-child{border-radius:0 12px 12px 0}
+.flow small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+.project{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:11px;background:var(--bg);flex-wrap:wrap}
+.project b{font-size:15.5px}
+.project p{color:var(--muted);font-size:13px;margin-top:2px}
+.status{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--panel)}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.price .card.on{border:2px solid var(--fg)}
+.price ul{list-style:none;margin-top:12px;color:var(--muted);font-size:13.5px;line-height:1.9}
+.price li:before{content:"✓ ";color:var(--fg);font-weight:800}
+.note{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.55}
+.msg{border-radius:12px;padding:13px 16px;font-size:14px;margin-top:14px;display:none;line-height:1.5}
+.msg.ok{display:block;background:#e9f7ee;color:#14532d;border:1px solid #bfe6cc}
+.msg.err{display:block;background:#fdecec;color:#7f1d1d;border:1px solid #f5c2c2}
+html[data-theme="dark"] .msg.ok{background:#0c2416;color:#bbf7d0;border-color:#14532d}
+html[data-theme="dark"] .msg.err{background:#2a0f0f;color:#fecaca;border-color:#7f1d1d}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.sheet{background:var(--panel);color:var(--fg);border-radius:20px;padding:28px;width:min(420px,100%);max-height:92vh;overflow:auto}
+.sheet h2{font-size:22px}
+.sheet .sub{color:var(--muted);font-size:14px;margin:6px 0 18px;line-height:1.55}
+.tabs{display:flex;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font-weight:700;color:var(--muted)}
+.tabs button.on{background:var(--panel);color:var(--fg);box-shadow:0 1px 5px rgba(0,0,0,.12)}
+.closeX{float:right;background:none;border:0;font-size:22px;color:var(--muted)}
+/* chat */
+#chatFab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--inv-bg);color:var(--inv-fg);border:0;border-radius:999px;padding:15px 22px;font-weight:750;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+#chatFab .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:8px}
+#chatBox{position:fixed;right:18px;bottom:82px;z-index:61;width:min(380px,calc(100vw - 36px));height:min(540px,calc(100vh - 120px));background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
+#chatBox.open{display:flex}
+#chatHead{background:var(--inv-bg);color:var(--inv-fg);padding:15px 18px}
+#chatHead b{font-size:16px}
+#chatHead span{display:block;font-size:12px;opacity:.75}
+#chatMsgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:9px;background:var(--soft)}
+.m{max-width:84%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.m.visitor{background:var(--inv-bg);color:var(--inv-fg);align-self:flex-end;border-bottom-right-radius:4px}
+.m.bro,.m.admin{background:var(--panel);color:var(--fg);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.m.auto{background:transparent;color:var(--muted);align-self:center;font-size:12.5px;text-align:center}
+#chatBar{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--panel)}
+#chatInput{flex:1;padding:12px 15px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--fg);font-size:15px}
+#chatSend{background:var(--inv-bg);color:var(--inv-fg);border:0;border-radius:999px;padding:12px 19px;font-weight:750}
+@media(max-width:900px){
+  .app{flex-direction:column}
+  .side{width:100%;flex:none;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .side .sp{display:none}
+  .studio{grid-template-columns:1fr}
+  .previewWrap{position:static}
+  .main{padding:20px 16px 90px}
+}
+
+/* identity layer */
+body{background-image:radial-gradient(var(--line) 1px, transparent 1px);background-size:22px 22px}
+.side{background:#0a0a0a;color:#fff;border-right:0}
+.side .logo b{font-family:Georgia,serif;font-weight:400;font-size:30px;line-height:.98;letter-spacing:.5px}
+.side .logo small{color:#9a9a9a;margin-top:8px}
+.nav button{color:#bdbdbd;border-radius:4px}
+.nav button:hover{background:#1c1c1c;color:#fff}
+.nav button.on{background:#fff;color:#000}
+.quota{background:#141414;border-color:#2a2a2a;border-radius:6px}
+.quota p{color:#a8a8a8}
+.account{border-top-color:#2a2a2a}
+.account small{color:#9a9a9a}
+.side .badge{background:#fff;color:#000}
+.side .btn{background:#fff;color:#000;border-color:#fff}
+.side .btn.ghost{background:transparent;color:#fff;border-color:#444}
+.side .note{color:#9a9a9a}
+.side .note a{color:#fff}
+.top h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,54px);line-height:1.04;letter-spacing:-.5px}
+.marquee{overflow:hidden;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg);padding:9px 0;margin-bottom:18px;background:var(--panel)}
+.marqueeTrack{display:flex;gap:26px;white-space:nowrap;width:max-content;animation:mq 26s linear infinite;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:700;letter-spacing:2px}
+.marqueeTrack i{font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marqueeTrack{animation:none}}
+.cards{gap:0;border:1px solid var(--fg);background:var(--panel)}
+.card{border:0;border-radius:0;border-right:1px solid var(--line)}
+.card:last-child{border-right:0}
+.card .v{font-family:Georgia,serif;font-weight:400;font-size:40px}
+.card .k{font-family:ui-monospace,Consolas,monospace}
+.panel{border:1px solid var(--fg);border-radius:6px;box-shadow:7px 7px 0 var(--fg)}
+.panel h2{font-family:Georgia,serif;font-weight:400;font-size:27px}
+.btn{border-radius:999px;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(0,0,0,.85)}
+.btn:active{transform:translate(0,0);box-shadow:none}
+.browser{border:2px solid #0a0a0a;border-radius:8px;box-shadow:10px 10px 0 #0a0a0a}
+.flow div{background:var(--panel);font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.googleBtn{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;padding:13px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:999px;font-size:15px;font-weight:600;min-height:48px}
+.googleBtn:hover{background:#f8f9fa;box-shadow:0 1px 6px rgba(0,0,0,.14)}
+.orRow{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12.5px;margin:16px 0 4px}
+.orRow span{flex:1;height:1px;background:var(--line)}
+/* responsive: every device */
+html,body{overflow-x:hidden}
+img,svg{max-width:100%}
+@media(max-width:1100px){.cards{grid-template-columns:1fr 1fr}.card{border-bottom:1px solid var(--line)}}
+@media(max-width:900px){
+  .side{padding:16px}
+  .side .logo b{font-size:22px}
+  .side .logo br{display:none}
+  .nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .nav button{white-space:nowrap;min-height:44px}
+  .quota{margin-top:10px}
+  .panel{box-shadow:5px 5px 0 var(--fg);padding:20px 16px}
+  .browser{box-shadow:6px 6px 0 #0a0a0a}
+  #chatBox{right:10px;left:10px;width:auto;bottom:78px;height:min(560px,calc(100dvh - 100px))}
+  #chatFab{right:12px;bottom:12px}
+}
+@media(max-width:560px){
+  .cards{grid-template-columns:1fr 1fr}
+  .card{padding:16px}
+  .card .v{font-size:31px}
+  .flow div{min-width:46%}
+  .pvSecs{grid-template-columns:1fr}
+  .checks label{min-height:44px;display:inline-flex;align-items:center}
+  .swatch{width:48px;height:48px}
+  input[type=text],input[type=email],select,textarea{font-size:16px}
+  .btn{min-height:48px}
+  .project{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:360px){.cards{grid-template-columns:1fr}.top h1{font-size:31px}}
+.authNote{color:var(--muted);font-size:13.5px;text-align:center;margin:14px 0 2px}
+
+/* premium layer */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;background:#0a0a0a;color:#fff;border:2px solid #0a0a0a;border-radius:10px;padding:44px 40px;margin-bottom:20px;box-shadow:10px 10px 0 rgba(10,10,10,.28);overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.16),transparent 42%)}
+.heroCopy,.heroCard{position:relative}
+.eyebrow{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;letter-spacing:3px;color:#bdbdbd;margin-bottom:16px}
+.hero h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,4.8vw,62px);line-height:1.02;letter-spacing:-.5px;margin:0 0 18px}
+.hero h2 em{font-style:italic}
+.hero p{color:#cfcfcf;font-size:16.5px;line-height:1.65;max-width:520px;margin:0 0 26px}
+.heroCtas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{background:#fff;color:#000;border-color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:#555}
+.btn.big{padding:15px 26px;font-size:15.5px}
+.heroTrust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:#a8a8a8;font-size:13px}
+.heroTrust span:before{content:"✓ ";color:#fff}
+.heroCard{background:#fff;color:#0a0a0a;border-radius:10px;box-shadow:12px 12px 0 rgba(255,255,255,.22);transform:rotate(1.2deg)}
+.hcTop{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid #e5e5e5}
+.hcTop i{width:10px;height:10px;border-radius:50%;background:#0a0a0a}
+.hcTop span{margin-left:10px;background:#f1f1f1;border-radius:999px;padding:4px 14px;font-size:12.5px;color:#555}
+.hcBody{padding:30px 30px 26px}
+.hcKicker{font-family:ui-monospace,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#777}
+.hcTitle{font-family:Georgia,serif;font-size:36px;line-height:1.08;margin:12px 0 18px}
+.hcLine{height:9px;background:#e8e8e8;border-radius:99px;margin:9px 0}
+.hcLine.short{width:58%}
+.hcBtn{display:inline-block;background:#0a0a0a;color:#fff;border-radius:999px;padding:12px 26px;font-weight:700;margin:16px 0 24px}
+.hcStats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #e5e5e5;padding-top:18px;gap:10px}
+.hcStats b{font-family:Georgia,serif;font-weight:400;font-size:25px;display:block}
+.hcStats small{color:#777;font-size:12px}
+.hcBadge{position:absolute;right:-8px;bottom:22px;background:#0a0a0a;color:#fff;font-family:ui-monospace,Consolas,monospace;font-size:11px;letter-spacing:1.5px;padding:9px 14px;transform:rotate(-3deg)}
+.foot{margin-top:34px;border-top:2px solid var(--fg);padding:30px 4px 8px}
+.foot b{font-family:Georgia,serif;font-weight:400;font-size:24px;letter-spacing:1px}
+.foot p{color:var(--muted);margin:8px 0 24px}
+.footCols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:26px}
+.footCols small{font-family:ui-monospace,Consolas,monospace;letter-spacing:2px;color:var(--muted);display:block;margin-bottom:12px}
+.footCols a,.footCols span{display:block;color:var(--fg);text-decoration:none;margin:8px 0;font-size:14.5px}
+.footBase{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;padding:34px 24px}.heroCard{transform:none}}
+@media(max-width:560px){.footCols{grid-template-columns:1fr}.heroCtas .btn{width:100%}.hcTitle{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><b>CHEAP<br>WEBSITE</b><small>Workspace</small></div>
+    <nav class="nav">
+      <button class="on" data-go="studio">▦&ensp;Design studio</button>
+      <button data-go="projects">▤&ensp;My websites</button>
+      <button data-go="pricing">$&ensp;Pricing</button>
+      <button id="navChat">◍&ensp;Chat 24/7</button>
+    </nav>
+    <div class="sp"></div>
+    <div class="quota">
+      <b id="quotaTitle">First website FREE</b>
+      <p id="quotaText">Sign up, design it here, see the preview, say yes — done. After that, $1 per website.</p>
+    </div>
+    <div class="account" id="accountBox"></div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div>
+        <h1 id="hello">Your first website is on us.</h1>
+        <p>Design it here. We build the real preview. You say yes — then it's done.</p>
+      </div>
+      <button class="toggle" id="themeBtn" type="button">Dark</button>
+    </div>
+
+    <section class="hero">
+      <div class="heroCopy">
+        <div class="eyebrow">CHEAP WEBSITE — WEBSITE STUDIO</div>
+        <h2>We build it.<br>You approve it.<br><em>Then</em> it's yours.</h2>
+        <p>Your first website is completely free. Design it in the studio, see the real preview, and only say yes when you love it. Every website after that is just $1.</p>
+        <div class="heroCtas">
+          <button class="btn big" id="heroStart" type="button">Start my free website</button>
+          <button class="btn big ghost" id="heroChat" type="button">Chat with us — 24/7</button>
+        </div>
+        <div class="heroTrust"><span>No card needed</span><span>Preview before yes</span><span>1 year free maintenance</span></div>
+      </div>
+      <div class="heroCard" aria-hidden="true">
+        <div class="hcTop"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
+        <div class="hcBody">
+          <div class="hcKicker">YOUR BUSINESS</div>
+          <div class="hcTitle">A website that<br>looks expensive.</div>
+          <div class="hcLine"></div><div class="hcLine short"></div>
+          <div class="hcBtn">Book now</div>
+          <div class="hcStats"><div><b>FREE</b><small>first website</small></div><div><b>$1</b><small>every next one</small></div><div><b>24/7</b><small>live chat</small></div></div>
+        </div>
+        <div class="hcBadge">APPROVED BY YOU ✓</div>
+      </div>
+    </section>
+    <div class="marquee" aria-hidden="true"><div class="marqueeTrack">
+      <span>FIRST WEBSITE FREE</span><i>✦</i><span>THEN $1 PER WEBSITE</span><i>✦</i><span>PREVIEW BEFORE YOU SAY YES</span><i>✦</i><span>CHAT 24/7</span><i>✦</i>
+      <span>FIRST WEBSITE FREE</span><i>✦</i><span>THEN $1 PER WEBSITE</span><i>✦</i><span>PREVIEW BEFORE YOU SAY YES</span><i>✦</i><span>CHAT 24/7</span><i>✦</i>
+    </div></div>
+    <div class="cards">
+      <div class="card"><div class="k">First website</div><div class="v">FREE</div><p>One full website, no card needed.</p></div>
+      <div class="card"><div class="k">Every next website</div><div class="v">$1</div><p>Flat $1 per website. No monthly fee.</p></div>
+      <div class="card"><div class="k">Support chat</div><div class="v">24/7</div><p>Real replies day and night, right here.</p></div>
+      <div class="card"><div class="k">Maintenance</div><div class="v">1 year</div><p>Free maintenance included.</p></div>
+    </div>
+
+    <section class="panel" id="studio">
+      <h2>Design studio</h2>
+      <p class="sub">Fill this in and watch your website design update live. When it looks right, request it — we build the real preview and send the link in chat. You say <b>yes</b>, then it's done.</p>
+      <div class="studio">
+        <form id="designForm">
+          <label for="fBusiness">Business name</label>
+          <input type="text" id="fBusiness" required maxlength="120" placeholder="e.g. Sara's Salon">
+          <label for="fType">What does your business do?</label>
+          <input type="text" id="fType" maxlength="160" placeholder="e.g. Ladies salon — hair, makeup, bridal">
+          <label for="fHeadline">Headline</label>
+          <input type="text" id="fHeadline" maxlength="80" placeholder="e.g. Look beautiful, feel confident">
+          <label>Colour</label>
+          <div class="swatches" id="swatches"></div>
+          <label>Sections</label>
+          <div class="checks" id="fNeeds">
+            <label><input type="checkbox" value="Services & prices" checked>Services &amp; prices</label>
+            <label><input type="checkbox" value="Online booking" checked>Online booking</label>
+            <label><input type="checkbox" value="Online shop">Online shop</label>
+            <label><input type="checkbox" value="Photo gallery" checked>Photo gallery</label>
+            <label><input type="checkbox" value="WhatsApp button">WhatsApp button</label>
+            <label><input type="checkbox" value="Location & timings">Location &amp; timings</label>
+          </div>
+          <label for="fContact">Your WhatsApp or email</label>
+          <input type="text" id="fContact" required maxlength="120" placeholder="So we can send your website link">
+          <label for="fMore">Anything else?</label>
+          <textarea id="fMore" maxlength="1500" placeholder="Pages, examples you like, deadline…"></textarea>
+          <input type="text" id="fWebsite" style="display:none" tabindex="-1" autocomplete="off">
+          <button class="btn wide" type="submit" id="requestBtn" style="margin-top:22px">Request this design — FREE</button>
+          <div class="msg" id="formMsg"></div>
+          <p class="note">First website free for every member. After that, $1 per website — we send the payment link in chat before building.</p>
+        </form>
+
+        <div class="previewWrap">
+          <div class="browser">
+            <div class="browserBar"><i></i><i></i><i></i><span id="pvUrl">your-business.website</span></div>
+            <div class="pv" id="pv">
+              <div class="pvHead"><b id="pvName">Your Business</b><span>Home · Services · Contact</span></div>
+              <div class="pvHero">
+                <h3 id="pvHeadline">Your headline here</h3>
+                <p id="pvType">Tell customers what you do, in one clear line.</p>
+                <span class="pvBtn">Book now</span>
+              </div>
+              <div class="pvSecs" id="pvSecs"></div>
+            </div>
+          </div>
+          <div class="flow">
+            <div>1 · Design<small>you, here</small></div>
+            <div>2 · Preview<small>we build it</small></div>
+            <div>3 · You say YES<small>in chat</small></div>
+            <div>4 · Done<small>website live</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="projects">
+      <h2>My websites</h2>
+      <p class="sub">Your requested websites and where each one stands.</p>
+      <div id="projectList"><p class="note">No websites yet. Design your first one above — it's free.</p></div>
+    </section>
+
+    <section class="panel" id="pricing">
+      <h2>Pricing</h2>
+      <p class="sub">Simple and honest. No monthly fee, no hidden charges.</p>
+      <div class="price">
+        <div class="card on">
+          <div class="k">First website</div><div class="v">FREE</div>
+          <ul><li>Full business website</li><li>Preview before you say yes</li><li>1 year free maintenance</li><li>24/7 chat support</li></ul>
+        </div>
+        <div class="card">
+          <div class="k">Every next website</div><div class="v">$1</div>
+          <ul><li>Same full website</li><li>Preview before you say yes</li><li>1 year free maintenance</li><li>Pay only when you request</li></ul>
+        </div>
+      </div>
+      <p class="note">By Arham — Software Designer · Websites · Apps · Games · Software</p>
+    </section>
+    <footer class="foot">
+      <div><b>CHEAP WEBSITE</b><p>First website free. Then $1. Preview before you say yes.</p></div>
+      <div class="footCols">
+        <div><small>STUDIO</small><a href="#studio">Design studio</a><a href="#mine">My websites</a><a href="#pricing">Pricing</a></div>
+        <div><small>SUPPORT</small><a href="#" id="footChat">Live chat 24/7</a><span>Reply in your language</span><span>1 year free maintenance</span></div>
+        <div><small>PRICE</small><span>First website — $0</span><span>Every next — $1</span><span>No card to start</span></div>
+      </div>
+      <div class="footBase">© Cheap Website — built for small businesses everywhere.</div>
+    </footer>
+  </main>
+</div>
+
+<div class="modal" id="authModal">
+  <div class="sheet">
+    <button class="closeX" id="authClose" type="button">×</button>
+    <h2 id="authTitle">Continue with Google</h2>
+    <p class="sub">Sign up to claim your <b>first website free</b>. After that, $1 per website.</p>
+    <div class="tabs" style="display:none">
+      <button id="tabSignup" class="on" type="button">Sign up</button>
+      <button id="tabLogin" type="button">Log in</button>
+    </div>
+    <button class="googleBtn" id="googleBtn" type="button">
+      <svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+      Continue with Google
+    </button>
+    <p class="authNote">One tap with your Google account. No password, nothing to remember.</p>
+    <form id="authForm" style="display:none">
+      <div id="nameRow">
+        <label for="aName">Your name</label>
+        <input type="text" id="aName" maxlength="80" placeholder="e.g. Sara Khan">
+      </div>
+      <label for="aEmail">Email</label>
+      <input type="email" id="aEmail" required maxlength="120" placeholder="you@email.com">
+      <div id="claimRow" style="display:none">
+        <label for="aClaim">Owner claim code</label>
+        <input type="text" id="aClaim" maxlength="64" placeholder="Owner only">
+      </div>
+      <button class="btn wide" type="submit" id="authBtn" style="margin-top:22px">Sign up — first website free</button>
+      <div class="msg" id="authMsg"></div>
+      <p class="note">No password needed — your account stays saved on this device. Members get 1 free website, then $1 per website.</p>
+    </form>
+  </div>
+</div>
+
+<button id="chatFab" type="button" onclick="toggleChat()"><span class="dot"></span>Chat — we reply 24/7</button>
+<div id="chatBox">
+  <div id="chatHead"><b>Cheap Website</b><span>Online — replies 24/7, usually within minutes</span></div>
+  <div id="chatMsgs"></div>
+  <div id="chatBar">
+    <input id="chatInput" placeholder="Type your message…" maxlength="2000">
+    <button id="chatSend" type="button">Send</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+// Theme: white first, dark toggle.
+function setTheme(t){ document.documentElement.dataset.theme = t;
+  $('themeBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
+  try{ localStorage.setItem('fwg-theme', t); }catch(e){} }
+setTheme((()=>{ try{ return localStorage.getItem('fwg-theme') || 'light'; }catch(e){ return 'light'; } })());
+$('themeBtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+document.querySelectorAll('.nav button[data-go]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.nav button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  $(b.dataset.go).scrollIntoView({ behavior:'smooth' });
+});
+$('navChat').onclick = () => openChat();
+
+// ---------- live design preview ----------
+const PALETTES = [
+  ['Black & white','#0a0a0a','#ffffff'], ['Deep teal','#0e5f56','#ffffff'],
+  ['Royal blue','#1d4ed8','#ffffff'], ['Wine','#7f1d3a','#ffffff'],
+  ['Forest','#14532d','#ffffff'], ['Charcoal gold','#1c1917','#f5d98b'],
+  ['Soft cream','#faf7f2','#141210'], ['Blush','#f7e3e3','#3a1d1d'],
+];
+let palette = PALETTES[0];
+const sw = $('swatches');
+PALETTES.forEach((p,i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'swatch' + (i===0?' on':'');
+  b.title = p[0]; b.style.background = p[1];
+  b.onclick = () => { palette = p;
+    sw.querySelectorAll('.swatch').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); renderPreview(); };
+  sw.appendChild(b);
+});
+function renderPreview(){
+  const name = $('fBusiness').value.trim() || 'Your Business';
+  $('pvName').textContent = name;
+  $('pvUrl').textContent = name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.website';
+  $('pvHeadline').textContent = $('fHeadline').value.trim() || 'Your headline here';
+  $('pvType').textContent = $('fType').value.trim() || 'Tell customers what you do, in one clear line.';
+  $('pv').style.setProperty('--pv', palette[1]);
+  $('pv').style.setProperty('--pvfg', palette[2]);
+  const needs = [...document.querySelectorAll('#fNeeds input:checked')].map(i=>i.value);
+  $('pvSecs').innerHTML = needs.length ? '' : '<div class="pvSec"><b>Your sections</b><span>Pick sections on the left</span></div>';
+  for (const n of needs) {
+    const d = document.createElement('div'); d.className='pvSec';
+    d.innerHTML = '<b></b><span>Designed for your business</span>';
+    d.querySelector('b').textContent = n;
+    $('pvSecs').appendChild(d);
+  }
+}
+['fBusiness','fType','fHeadline'].forEach(id => $(id).addEventListener('input', renderPreview));
+document.querySelectorAll('#fNeeds input').forEach(i => i.addEventListener('change', renderPreview));
+renderPreview();
+
+// ---------- account ----------
+let account = null;
+try { account = JSON.parse(localStorage.getItem('fwg-account') || 'null'); } catch(e) {}
+function saveAccount(){ try{ localStorage.setItem('fwg-account', JSON.stringify(account)); }catch(e){} renderAccount(); }
+function renderAccount(){
+  const box = $('accountBox');
+  if (!account) {
+    box.innerHTML = '<button class="btn wide" type="button" id="openAuth">Sign up free</button>' +
+      '<p class="note" style="text-align:center">Already a member? <a href="#" id="openLogin">Log in</a></p>';
+    $('openAuth').onclick = () => openAuth('signup');
+    $('openLogin').onclick = e => { e.preventDefault(); openAuth('login'); };
+    $('quotaTitle').textContent = 'First website FREE';
+    $('quotaText').textContent = 'Sign up, design it here, see the preview, say yes — done. After that, $1 per website.';
+    $('requestBtn').textContent = 'Sign up & request — FREE';
+    $('hello').textContent = 'Design your website';
+    return;
+  }
+  const role = account.role === 'owner' ? 'Owner' : 'Member';
+  box.innerHTML = '<div class="who"></div><small></small>' +
+    '<button class="btn ghost wide" type="button" id="logout" style="margin-top:10px">Log out</button>';
+  box.querySelector('.who').innerHTML = '';
+  const nameSpan = document.createElement('span');
+  nameSpan.textContent = account.name || account.email;
+  const badge = document.createElement('span'); badge.className='badge'; badge.textContent = role;
+  box.querySelector('.who').append(nameSpan, badge);
+  box.querySelector('small').textContent = account.email;
+  $('logout').onclick = () => { account = null; saveAccount(); };
+  $('hello').textContent = 'Welcome' + (account.name ? ', ' + account.name.split(' ')[0] : '');
+  if (account.role === 'owner') {
+    $('quotaTitle').textContent = 'Owner account';
+    $('quotaText').textContent = 'Unlimited websites. Members get 1 free, then $1 each.';
+    $('requestBtn').textContent = 'Request this design';
+  } else if ((account.freeUsed || 0) < 1) {
+    $('quotaTitle').textContent = 'Your FREE website is ready';
+    $('quotaText').textContent = 'Design it, request it, see the preview, say yes — done.';
+    $('requestBtn').textContent = 'Request this design — FREE';
+  } else if ((account.credits || 0) > 0) {
+    $('quotaTitle').textContent = account.credits + ' website credit' + (account.credits>1?'s':'');
+    $('quotaText').textContent = 'Each credit builds one more website.';
+    $('requestBtn').textContent = 'Request this design — 1 credit';
+  } else {
+    $('quotaTitle').textContent = 'Next website: $1';
+    $('quotaText').textContent = 'Your free website is used. Each next website is just $1.';
+    $('requestBtn').textContent = 'Request this design — $1';
+  }
+}
+
+// ---------- chat + server link (no account needed for chat) ----------
+let sessionId;
+try {
+  sessionId = localStorage.getItem('fwg-session');
+  if (!sessionId || sessionId.length < 20) { sessionId = 'v-' + [...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    localStorage.setItem('fwg-session', sessionId); }
+} catch(e) { sessionId = 'v-' + Math.random().toString(36).slice(2,12); }
+const msgsEl = $('chatMsgs');
+let thread = [];
+try { thread = JSON.parse(localStorage.getItem('fwg-thread') || '[]'); } catch(e) {}
+function renderChat(){
+  msgsEl.innerHTML = '';
+  if (!thread.length) {
+    const d = document.createElement('div'); d.className='m auto';
+    d.textContent = 'Hi! Ask us anything — we reply here 24/7.';
+    msgsEl.appendChild(d);
+  }
+  for (const m of thread) {
+    const d = document.createElement('div');
+    d.className = 'm ' + (m.from || 'bro'); d.textContent = m.text;
+    msgsEl.appendChild(d);
+  }
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+  try{ localStorage.setItem('fwg-thread', JSON.stringify(thread.slice(-60))); }catch(e){}
+}
+renderChat();
+let client = null, connected = false;
+const outbox = [], authWaiters = {};
+function connect(){
+  if (typeof mqtt === 'undefined') { setTimeout(connect, 1500); return; }
+  client = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
+    clientId: 'fwg-' + sessionId, reconnectPeriod: 4000, connectTimeout: 15000 });
+  client.on('connect', () => {
+    connected = true;
+    client.subscribe('fwg1/out/' + sessionId, { qos:1 });
+    while (outbox.length) { const [t,p] = outbox.shift(); client.publish(t, p, { qos:1 }); }
+  });
+  client.on('close', () => connected = false);
+  client.on('message', (topic, buf) => {
+    try {
+      const data = JSON.parse(buf.toString());
+      if (topic.startsWith('fwg1/authout/')) {
+        const reqId = topic.split('/')[2];
+        if (authWaiters[reqId]) { authWaiters[reqId](data); delete authWaiters[reqId]; }
+        return;
+      }
+      if (Array.isArray(data.messages) && data.messages.length) { thread = data.messages; renderChat(); }
+    } catch(e) {}
+  });
+}
+connect();
+function publish(topic, payload){
+  const raw = JSON.stringify(payload);
+  if (client && connected) client.publish(topic, raw, { qos:1 });
+  else outbox.push([topic, raw]);
+}
+function authRequest(data){
+  return new Promise((resolve, reject) => {
+    const reqId = 'r-' + [...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    const timer = setTimeout(() => { delete authWaiters[reqId];
+      reject(new Error('Connection is slow — please try again in a few seconds.')); }, 20000);
+    authWaiters[reqId] = res => { clearTimeout(timer); resolve(res); };
+    const sub = () => {
+      if (client && connected) {
+        client.subscribe('fwg1/authout/' + reqId, { qos:1 }, () =>
+          client.publish('fwg1/auth/' + reqId, JSON.stringify(data), { qos:1 }));
+      } else setTimeout(sub, 600);
+    };
+    sub();
+  });
+}
+async function sha256(text){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+}
+function sendChat(text, extra){
+  const payload = Object.assign({ sessionId, text, kind:'chat',
+    mid:'m-' + Math.random().toString(36).slice(2,12), ts:Date.now() }, extra || {});
+  thread.push({ from:'visitor', text });
+  if (thread.filter(m=>m.from==='visitor').length === 1)
+    thread.push({ from:'auto', text:'Thanks for reaching out! Your message is with us — we reply here 24/7, usually within a few minutes.' });
+  renderChat();
+  publish('fwg1/in/' + sessionId, payload);
+}
+function openChat(){ $('chatBox').classList.add('open'); $('chatInput').focus(); renderChat(); }
+function toggleChat(){ $('chatBox').classList.toggle('open'); renderChat(); }
+const chatInput = $('chatInput');
+function sendFromInput(){ const t = chatInput.value.trim(); if(!t) return; chatInput.value=''; sendChat(t); }
+$('chatSend').onclick = sendFromInput;
+chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendFromInput(); });
+
+// ---------- auth UI ----------
+let authMode = 'signup', pendingDesign = false;
+function openAuth(mode){
+  authMode = mode;
+  $('authModal').classList.add('open');
+  $('tabSignup').classList.toggle('on', mode==='signup');
+  $('tabLogin').classList.toggle('on', mode==='login');
+  $('nameRow').style.display = mode==='signup' ? 'block' : 'none';
+  $('authTitle').textContent = mode==='signup' ? 'Create your account' : 'Welcome back';
+  $('authBtn').textContent = mode==='signup' ? 'Sign up — first website free' : 'Log in';
+  $('authMsg').className = 'msg';
+  updateClaimRow();
+}
+async function updateClaimRow(){
+  const email = $('aEmail').value.trim().toLowerCase();
+  const hash = email ? await sha256(email) : '';
+  $('claimRow').style.display =
+    (authMode==='signup' && hash === '69fc5bc41498cf8773a07dc9d85050df12e6a71ffb4790e1ab717e677e6545fe') ? 'block' : 'none';
+}
+$('aEmail').addEventListener('input', updateClaimRow);
+$('tabSignup').onclick = () => openAuth('signup');
+$('tabLogin').onclick = () => { openAuth('signup');
+  const m = $('authMsg');
+  m.textContent = 'Your account stays saved on the device you signed up on. On a new device, sign up with the same email is not needed — chat with us and we will restore your account.';
+  m.className = 'msg ok'; };
+$('authClose').onclick = () => $('authModal').classList.remove('open');
+$('authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('authBtn'), msg = $('authMsg');
+  btn.disabled = true; msg.className = 'msg';
+  try {
+    const email = $('aEmail').value.trim().toLowerCase();
+    const passHash = '';
+    const res = await authRequest({ action: authMode, email, passHash,
+      name: $('aName').value.trim(), claimCode: $('aClaim').value.trim() });
+    if (!res.ok) throw new Error(res.error || 'Something went wrong.');
+    account = res; saveAccount();
+    $('authModal').classList.remove('open');
+    sendChat((authMode==='signup' ? 'I just signed up' : 'I logged in') +
+      ' as ' + email + ' (' + (res.role === 'owner' ? 'Owner' : 'Member') + ').',
+      { kind:'account', name: res.name || '', contact: email });
+    if (pendingDesign) { pendingDesign = false; $('designForm').requestSubmit(); }
+  } catch(err) {
+    msg.textContent = err.message; msg.className = 'msg err';
+  } finally { btn.disabled = false; }
+});
+
+// ---------- projects ----------
+let projects = [];
+try { projects = JSON.parse(localStorage.getItem('fwg-projects') || '[]'); } catch(e) {}
+function renderProjects(){
+  const el = $('projectList');
+  if (!projects.length) { el.innerHTML = '<p class="note">No websites yet. Design your first one above — it\'s free.</p>'; return; }
+  el.innerHTML = '';
+  for (const p of projects.slice().reverse()) {
+    const d = document.createElement('div'); d.className='project';
+    const left = document.createElement('div');
+    const b = document.createElement('b'); b.textContent = p.business;
+    const sub = document.createElement('p');
+    sub.textContent = p.plan + ' · requested ' + new Date(p.ts).toLocaleDateString();
+    left.append(b, sub);
+    const right = document.createElement('div');
+    const st = document.createElement('span'); st.className='status'; st.textContent = p.status;
+    right.appendChild(st);
+    if (p.status !== 'Done — live') {
+      const yes = document.createElement('button');
+      yes.className='btn'; yes.style.marginLeft='10px'; yes.textContent = 'Say YES — make it final';
+      yes.onclick = () => {
+        p.status = 'Done — live';
+        try{ localStorage.setItem('fwg-projects', JSON.stringify(projects)); }catch(e){}
+        renderProjects();
+        sendChat('YES — I approve the preview for ' + p.business + '. Please make it final and live.',
+          { kind:'approval', business:p.business });
+        openChat();
+      };
+      right.appendChild(yes);
+    }
+    d.append(left, right);
+    el.appendChild(d);
+  }
+}
+renderProjects();
+
+// ---------- design request ----------
+$('designForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if ($('fWebsite').value) return;
+  const msg = $('formMsg'); msg.className='msg';
+  if (!account) { pendingDesign = true; openAuth('signup'); return; }
+  const btn = $('requestBtn'); btn.disabled = true;
+  try {
+    const use = await authRequest({ action:'use', email:account.email, token:account.token });
+    if (!use.ok) {
+      if (use.error === 'payment_required') {
+        msg.innerHTML = 'Your free website is used. This next website is <b>$1</b> — ' +
+          'we just opened chat for you; ask for the $1 payment link there and we start right after payment.';
+        msg.className = 'msg err';
+        sendChat('I want another website for ' + $('fBusiness').value.trim() +
+          '. Please send me the $1 payment link.', { kind:'payment', business:$('fBusiness').value.trim(),
+          name:account.name || '', contact:account.email });
+        openChat();
+        return;
+      }
+      throw new Error(use.error || 'Please log in again.');
+    }
+    account.freeUsed = use.freeUsed; account.credits = use.credits; account.websites = use.websites;
+    saveAccount();
+    const business = $('fBusiness').value.trim();
+    const needs = [...document.querySelectorAll('#fNeeds input:checked')].map(i=>i.value);
+    const plan = use.used === 'free' ? 'FREE website' : use.used === 'owner' ? 'Owner website' : '$1 website (credit)';
+    const lines = [
+      'WEBSITE DESIGN REQUEST (' + plan + ')',
+      'Account: ' + account.email + ' (' + (account.role==='owner'?'Owner':'Member') + ')',
+      'Business: ' + business,
+      $('fType').value.trim() ? 'What we do: ' + $('fType').value.trim() : '',
+      $('fHeadline').value.trim() ? 'Headline: ' + $('fHeadline').value.trim() : '',
+      'Colour: ' + palette[0],
+      needs.length ? 'Sections: ' + needs.join(', ') : '',
+      'Contact: ' + $('fContact').value.trim(),
+      $('fMore').value.trim() ? 'More: ' + $('fMore').value.trim() : '',
+      'Please build the preview and send the link here. I will say YES if I love it.',
+    ].filter(Boolean);
+    sendChat(lines.join('\n'), { kind:'requirements', name:account.name || '',
+      business, contact:$('fContact').value.trim() });
+    projects.push({ business, plan, status:'Preview being built', ts:Date.now() });
+    try{ localStorage.setItem('fwg-projects', JSON.stringify(projects)); }catch(e){}
+    renderProjects();
+    msg.textContent = 'Request sent! We are building your preview — the link will arrive in chat. Say YES there and it goes live.';
+    msg.className = 'msg ok';
+    openChat();
+    $('projects').scrollIntoView({ behavior:'smooth' });
+  } catch(err) {
+    msg.textContent = err.message; msg.className = 'msg err';
+  } finally { btn.disabled = false; renderAccount(); }
+});
+// Continue with Google (needs the owner's Google OAuth client ID).
+const GOOGLE_CLIENT_ID = '565281292622-p8g9bqq4jqfi94oemn2o8cc6atllv5r8.apps.googleusercontent.com';
+let googleReady = false;
+if (GOOGLE_CLIENT_ID) {
+  const gs = document.createElement('script');
+  gs.src = 'https://accounts.google.com/gsi/client';
+  gs.onload = () => {
+    google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: async resp => {
+      try {
+        const res = await authRequest({ action:'google', idToken: resp.credential });
+        if (!res.ok) throw new Error(res.error || 'Google sign-in failed.');
+        account = res; saveAccount();
+        $('authModal').classList.remove('open');
+        sendChat('I signed in with Google as ' + res.email +
+          ' (' + (res.role==='owner'?'Owner':'Member') + ').',
+          { kind:'account', name:res.name || '', contact:res.email });
+        if (pendingDesign) { pendingDesign = false; $('designForm').requestSubmit(); }
+      } catch(err) {
+        const m = $('authMsg'); m.textContent = err.message; m.className = 'msg err';
+      }
+    }});
+    googleReady = true;
+  };
+  document.head.appendChild(gs);
+}
+$('googleBtn').onclick = () => {
+  if (googleReady) { google.accounts.id.prompt(); return; }
+  const m = $('authMsg');
+  m.textContent = 'Google sign-in is being switched on right now — try again in a little while.';
+  m.className = 'msg ok';
+};
+$('heroStart').onclick = () => document.getElementById('studio').scrollIntoView({behavior:'smooth'});
+$('heroChat').onclick = () => $('chatFab').click();
+const fc = $('footChat'); if (fc) fc.onclick = e => { e.preventDefault(); $('chatFab').click(); };
+renderAccount();
+</script>
+</body>
+</html>
