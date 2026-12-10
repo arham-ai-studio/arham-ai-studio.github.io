@@ -402,7 +402,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-
 <div class="app">
 <div class="scrim" id="scrim"></div>
 <aside class="side">
-<div class="logo" id="logo"><b>Arham<i> </i>AI</b><small>Chat Studio</small></div>
+<div class="logo" id="logo"><span style="display:inline-flex;width:34px;height:34px;border-radius:10px;background:#f0efe9;color:#171717;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-right:10px;vertical-align:middle">A</span><b>Arham<i> </i>AI</b><small>Chat Studio</small></div>
 <button class="newChat" id="newChatBtn" type="button"><span>+</span> New chat</button>
 <input id="chatSearch" placeholder="Search chats…" autocomplete="off"><div class="sideLabel">Your chats</div>
 <div class="chatList" id="chatList"></div>
@@ -745,7 +745,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 
 // VOICE CALL
 (function(){
- const btn=document.createElement('button');btn.id='callBtn';btn.type='button';btn.textContent='Call';
+ const btn=document.createElement('button');btn.style.display='none';
  const mic=$('micBtn'); if(mic&&mic.parentNode) mic.parentNode.insertBefore(btn,mic);
  let on=false,rec=null,lastSpoken='';
  function speak(text){try{const u=new SpeechSynthesisUtterance(text.replace(/https?:\/\/\S+/g,'link'));u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
