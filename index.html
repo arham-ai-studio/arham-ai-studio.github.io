@@ -397,7 +397,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-
 .emptyChats{color:#8a8a8a!important;font-size:13px!important;line-height:1.55!important;padding:0 8px!important}
 .profileBtn{padding:12px 8px!important}
 </style>
-<style id="no-orange">.sidebar{background:#161616!important}html[data-theme="light"] .sidebar{background:#efeee9!important}.welcome h1 em{background:none!important;color:inherit!important;-webkit-text-fill-color:inherit}.buyBtn{background:#f0efe9!important;color:#111!important;box-shadow:none!important}</style><style id="matte-black">body,.main{background:#1c1c1b!important}.sidebar{background:#161616!important;backdrop-filter:blur(24px) saturate(1.2)}.composerBox,.composer{background:rgba(43,43,42,.92)!important;backdrop-filter:blur(20px)}</style></head>
+<style id="no-orange">.sidebar{background:#161616!important}html[data-theme="light"] .sidebar{background:#efeee9!important}.welcome h1 em{background:none!important;color:inherit!important;-webkit-text-fill-color:inherit}.buyBtn{background:#f0efe9!important;color:#111!important;box-shadow:none!important}</style><style id="matte-black">body,.main{background:#1c1c1b!important}.sidebar{background:#161616!important;backdrop-filter:blur(24px) saturate(1.2)}.composerBox,.composer{background:rgba(43,43,42,.92)!important;backdrop-filter:blur(20px)}</style><style id="macos-final">
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif!important;background:#1c1c1b!important}
+.sidebar{background:rgba(28,28,27,.88)!important;backdrop-filter:blur(28px) saturate(1.6);border-right:1px solid rgba(255,255,255,.08)!important}
+.main{background:#1c1c1b!important}
+.composerBox{background:rgba(44,44,42,.92)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:18px!important;box-shadow:0 12px 40px rgba(0,0,0,.35)!important;backdrop-filter:blur(20px)}
+.chatItem,.newChatBtn{border-radius:10px!important}
+button{transition:all .15s ease}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
+</style></head>
 <body>
 <div class="app">
 <div class="scrim" id="scrim"></div>
@@ -431,7 +439,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-
 <button type="button" id="lockBuy">Buy credits</button></div>
 <div class="composer">
 <button class="iconBtn" id="attachBtn" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*" hidden><textarea id="composer" rows="1" maxlength="2000" placeholder="Describe your business… e.g. I run a salon in Dubai, I need bookings online"></textarea>
-<button class="iconBtn" id="micBtn" type="button" aria-label="Voice input" title="Speak" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700">Voice</button><button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
+<button class="iconBtn" id="micBtn" type="button" aria-label="Voice input" title="Speak" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700">🎙️</button><button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
 </div>
 <div id="attachPreview"></div><p class="composerNote">Free chat every week · Preview before you say yes · 1 year free maintenance</p>
 </div>
@@ -461,6 +469,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js">
 </script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<div id="attachMenu">
+<button type="button" data-kind="image/*"><span>▣</span><span>Upload image<small>Logo, photos, screenshots</small></span></button>
+<button type="button" data-kind="video/*"><span>▷</span><span>Upload video<small>Reference or product video</small></span></button>
+<button type="button" data-kind="image/*,video/*"><span>＋</span><span>Add files<small>Images and videos, max 4 MB</small></span></button>
+<div style="border-top:1px solid #3a3a38;margin:6px 4px;padding:8px 8px 4px;color:#a3a29c;font-size:11px;letter-spacing:.08em">SKILLS</div>
+<button type="button" data-skill="Build a premium landing page for my business: "><span>✦</span><span>Landing page skill</span></button>
+<button type="button" data-skill="Build an online shop website with products, cart and checkout for: "><span>✦</span><span>Ecommerce skill</span></button>
+<button type="button" data-skill="Build a booking website with online appointments for: "><span>✦</span><span>Booking skill</span></button>
+<button type="button" data-skill="Build a portfolio website that shows my work: "><span>✦</span><span>Portfolio skill</span></button>
+<button type="button" data-skill="Redesign my existing website to look premium. My website is: "><span>✦</span><span>Redesign skill</span></button>
+</div>
 <script>
 const $=id=>document.getElementById(id);
 const GOOGLE_CLIENT_ID='565281292622-p8g9bqq4jqfi94oemn2o8cc6atllv5r8.apps.googleusercontent.com';
@@ -707,8 +726,8 @@ $('fileInput').onchange=()=>{const f=$('fileInput').files[0];if(!f)return;
 $('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){alert('Voice input is not supported in this browser — try Chrome.');return}
  toast('Listening… speak now');const rec=new SR();rec.lang='en-US';rec.interimResults=false;$('micBtn').textContent='●';
- rec.onresult=e=>{$('composer').value+=e.results[0][0].transcript;$('micBtn').textContent='Mic';autoGrow()};
- rec.onerror=()=>$('micBtn').textContent='Mic';rec.onend=()=>$('micBtn').textContent='Mic';rec.start()};
+ rec.onresult=e=>{$('composer').value+=e.results[0][0].transcript;$('micBtn').textContent='🎙️';autoGrow()};
+ rec.onerror=()=>$('micBtn').textContent='🎙️';rec.onend=()=>$('micBtn').textContent='🎙️';rec.start()};
 const _renderChatList=renderChatList;
 renderChatList=function(){_renderChatList();
  const q=($('chatSearch')?.value||'').toLowerCase();
@@ -767,8 +786,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 })();
 
 // ATTACH MENU
-document.addEventListener('DOMContentLoaded',function(){
- const menu=$('attachMenu'),btn=$('attachBtn');if(!menu||!btn)return;
+(function(){const menu=document.getElementById('attachMenu'),btn=document.getElementById('attachBtn');if(!menu||!btn)return;
  btn.onclick=e=>{e.stopPropagation();const r=btn.getBoundingClientRect();
   menu.style.left=Math.max(12,r.left-10)+'px';menu.style.bottom=(innerHeight-r.top+12)+'px';
   menu.classList.toggle('open')};
@@ -779,15 +797,5 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 <div id="callOverlay"><div id="callOrb">●</div><div id="callStatus">Voice chat</div><div id="callText">Speak — I will listen, reply, and speak back.</div><button id="callEnd" type="button">End call</button></div>
-<div id="attachMenu">
-<button type="button" data-kind="image/*"><span>▣</span><span>Upload image<small>Logo, photos, screenshots</small></span></button>
-<button type="button" data-kind="video/*"><span>▷</span><span>Upload video<small>Reference or product video</small></span></button>
-<button type="button" data-kind="image/*,video/*"><span>＋</span><span>Add files<small>Images and videos, max 4 MB</small></span></button>
-<div style="border-top:1px solid #3a3a38;margin:6px 4px;padding:8px 8px 4px;color:#a3a29c;font-size:11px;letter-spacing:.08em">SKILLS</div>
-<button type="button" data-skill="Build a premium landing page for my business: "><span>✦</span><span>Landing page skill</span></button>
-<button type="button" data-skill="Build an online shop website with products, cart and checkout for: "><span>✦</span><span>Ecommerce skill</span></button>
-<button type="button" data-skill="Build a booking website with online appointments for: "><span>✦</span><span>Booking skill</span></button>
-<button type="button" data-skill="Build a portfolio website that shows my work: "><span>✦</span><span>Portfolio skill</span></button>
-<button type="button" data-skill="Redesign my existing website to look premium. My website is: "><span>✦</span><span>Redesign skill</span></button>
-</div>
+
 </body></html>
