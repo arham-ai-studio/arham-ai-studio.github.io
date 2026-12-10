@@ -315,6 +315,19 @@ html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[da
 .foot b{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-.5px}
 @media(max-width:900px){.main{padding:22px 16px 96px}.hero{padding:38px 26px;border-radius:24px}.panel{padding:24px 20px;box-shadow:0 10px 30px rgba(0,0,0,.05)}.side{padding:18px 16px}}
 @media(max-width:560px){.hero h2{font-size:40px}.top h1{letter-spacing:-1px}}
+
+/* ===== app pages (Claude/ElevenLabs style) ===== */
+.page{display:none!important}
+.page.on{display:block!important;animation:pgIn .28s ease both}
+.hero.page.on{display:grid!important}
+.cards.page.on{display:grid!important}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#chatPage{padding:0;overflow:hidden}
+#chatPage h2,#chatPage .sub{padding:26px 30px 0}
+#chatPage .sub{padding-top:5px}
+#chatSlot{padding:0 22px 22px}
+#chatSlot #chatBox{position:static;width:100%;height:min(620px,calc(100dvh - 260px));display:flex;box-shadow:none;border:1px solid var(--line)}
+body.onChat #chatFab{display:none}
 </style>
 </head>
 <body>
@@ -322,7 +335,8 @@ html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[da
   <aside class="side">
     <div class="logo"><b>CHEAP<br>WEBSITE</b><small>Workspace</small></div>
     <nav class="nav">
-      <button class="on" data-go="studio">▦&ensp;Design studio</button>
+      <button class="on" data-go="home">⌂&ensp;Home</button>
+      <button data-go="studio">▦&ensp;Design studio</button>
       <button data-go="projects">▤&ensp;My websites</button>
       <button data-go="pricing">$&ensp;Pricing</button>
       <button id="navChat">◍&ensp;Chat 24/7</button>
@@ -344,7 +358,7 @@ html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[da
       <button class="toggle" id="themeBtn" type="button">Dark</button>
     </div>
 
-    <section class="hero">
+    <section class="hero page" data-page="home">
       <div class="heroCopy">
         <div class="eyebrow">CHEAP WEBSITE — WEBSITE STUDIO</div>
         <h2>We build it.<br>You approve it.<br><em>Then</em> it's yours.</h2>
@@ -372,18 +386,18 @@ html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[da
       <span>Continue with Google to unlock the design studio, your websites and live chat. Nothing works before signup.</span>
       <button class="btn" id="lockSignup" type="button">Continue with Google</button>
     </div>
-    <div class="marquee" aria-hidden="true"><div class="marqueeTrack">
+    <div class="marquee page" data-page="home" aria-hidden="true"><div class="marqueeTrack">
       <span>FIRST WEBSITE FREE</span><i>✦</i><span>THEN $0.99 PER WEBSITE</span><i>✦</i><span>PREVIEW BEFORE YOU SAY YES</span><i>✦</i><span>CHAT 24/7</span><i>✦</i>
       <span>FIRST WEBSITE FREE</span><i>✦</i><span>THEN $0.99 PER WEBSITE</span><i>✦</i><span>PREVIEW BEFORE YOU SAY YES</span><i>✦</i><span>CHAT 24/7</span><i>✦</i>
     </div></div>
-    <div class="cards">
+    <div class="cards page" data-page="home">
       <div class="card"><div class="k">First website</div><div class="v">FREE</div><p>One full website, no card needed.</p></div>
       <div class="card"><div class="k">Every next website</div><div class="v">$0.99</div><p>Flat $0.99 per website. No monthly fee.</p></div>
       <div class="card"><div class="k">Support chat</div><div class="v">24/7</div><p>Real replies day and night, right here.</p></div>
       <div class="card"><div class="k">Maintenance</div><div class="v">1 year</div><p>Free maintenance included.</p></div>
     </div>
 
-    <section class="panel" id="studio">
+    <section class="panel page" id="studio" data-page="studio">
       <h2>Design studio</h2>
       <p class="sub">Fill this in and watch your website design update live. When it looks right, request it — we build the real preview and send the link in chat. You say <b>yes</b>, then it's done.</p>
       <div class="studio">
@@ -438,13 +452,13 @@ html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[da
       </div>
     </section>
 
-    <section class="panel" id="projects">
+    <section class="panel page" id="projects" data-page="projects">
       <h2>My websites</h2>
       <p class="sub">Your requested websites and where each one stands.</p>
       <div id="projectList"><p class="note">No websites yet. Design your first one above — it's free.</p></div>
     </section>
 
-    <section class="panel" id="pricing">
+    <section class="panel page" id="pricing" data-page="pricing">
       <h2>Pricing</h2>
       <p class="sub">Simple and honest. No monthly fee, no hidden charges.</p>
       <div class="price">
@@ -459,7 +473,7 @@ html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[da
       </div>
       <p class="note">By Arham — Software Designer · Websites · Apps · Games · Software</p>
     </section>
-    <footer class="foot">
+    <footer class="foot page" data-page="home">
       <div><b>CHEAP WEBSITE</b><p>First website free. Then $0.99. Preview before you say yes.</p></div>
       <div class="footCols">
         <div><small>STUDIO</small><a href="#studio">Design studio</a><a href="#mine">My websites</a><a href="#pricing">Pricing</a></div>
@@ -468,6 +482,7 @@ html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[da
       </div>
       <div class="footBase">© Cheap Website — built for small businesses everywhere.</div>
     </footer>
+  <section class="panel page" id="chatPage" data-page="chat"><h2>Chat</h2><p class="sub">We reply 24/7, usually within minutes.</p><div id="chatSlot"></div></section>
   </main>
 </div>
 
@@ -884,6 +899,26 @@ $('lockSignup').onclick = () => openAuth();
 $('heroChat').onclick = () => { if (!account) { openAuth(); return; } $('chatFab').click(); };
 const fc = $('footChat'); if (fc) fc.onclick = e => { e.preventDefault(); $('chatFab').click(); };
 renderAccount();
+
+// ---------- app page router ----------
+const PAGE_TITLES={home:'Your first website is on us.',studio:'Design studio',projects:'My websites',pricing:'Pricing',chat:'Chat with us'};
+function showPage(name){
+  if(!PAGE_TITLES[name]) name='home';
+  document.querySelectorAll('.page').forEach(el=>el.classList.toggle('on',el.dataset.page===name));
+  document.querySelectorAll('.nav button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===name));
+  $('navChat').classList.toggle('on',name==='chat');
+  document.body.classList.toggle('onChat',name==='chat');
+  const hello=$('hello'); if(hello && !account) hello.textContent=PAGE_TITLES[name];
+  if(name==='chat'){ const box=$('chatBox'); $('chatSlot').appendChild(box); box.classList.add('open'); }
+  try{ history.replaceState(null,'','#'+name); }catch(e){}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav button[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));
+$('navChat').onclick=()=>{ if(!account){ openAuth(); return; } showPage('chat'); };
+const _heroStart=$('heroStart'); if(_heroStart) _heroStart.onclick=()=>{ if(!account){ openAuth(); return; } showPage('studio'); };
+window.toggleChat=()=>{ if(!account){ openAuth('signup'); return; } showPage('chat'); };
+window.openChat=()=>showPage('chat');
+showPage((location.hash||'#home').slice(1));
 </script>
 </body>
 </html>
