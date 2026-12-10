@@ -320,7 +320,7 @@ html[data-theme="dark"] .composer{background:#2b2b2a;border-color:#3a3a38}
 * {--accent:#f0efe9}
 #themeBtn{display:none!important}
 
-#callBtn{background:transparent;border:1px solid #3a3a38;color:inherit;border-radius:999px;padding:0 14px;height:40px;font-weight:650;cursor:pointer}
+#.callBtnRemoved{background:transparent;border:1px solid #3a3a38;color:inherit;border-radius:999px;padding:0 14px;height:40px;font-weight:650;cursor:pointer}
 #callOverlay{position:fixed;inset:0;background:#141413;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#f0efe9;text-align:center;padding:24px}
 #callOverlay.open{display:flex}
 #callOrb{width:150px;height:150px;border-radius:50%;background:#262625;border:1px solid #3a3a38;display:flex;align-items:center;justify-content:center;font-size:44px;animation:tp 1.6s infinite}
@@ -333,7 +333,36 @@ html[data-theme="dark"] .composer{background:#2b2b2a;border-color:#3a3a38}
 #attachMenu button:hover{background:#333331}
 #attachMenu small{display:block;color:#a3a29c;font-size:12px;margin-top:2px}
 /* NO TOPBAR */.topbar{display:none!important}
-</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23161616'/%3E%3Ctext x='24' y='32' font-family='Arial' font-size='24' font-weight='bold' fill='%23ececec' text-anchor='middle'%3EC%3C/text%3E%3Ccircle cx='37' cy='35' r='3.2' fill='%23e08a3c'/%3E%3C/svg%3E"></head>
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23161616'/%3E%3Ctext x='24' y='32' font-family='Arial' font-size='24' font-weight='bold' fill='%23ececec' text-anchor='middle'%3EC%3C/text%3E%3Ccircle cx='37' cy='35' r='3.2' fill='%23e08a3c'/%3E%3C/svg%3E">
+<style id="claude-clean">
+/* Claude-clean final */
+body{font-family:-apple-system,"Segoe UI",Inter,Roboto,sans-serif!important;background:#1c1c1b!important;color:#f0efe9!important}
+.sidebar{background:#171717!important;border-right:1px solid #262625!important}
+.main{background:#1c1c1b!important}
+.welcome{padding-top:18vh!important;text-align:center}
+.welcome .kicker{display:none!important}
+.welcome h1{font-family:Georgia,serif!important;font-size:clamp(30px,4vw,42px)!important;font-weight:500!important;letter-spacing:-.01em!important}
+.welcome p{font-size:15px!important;color:#a3a29c!important;max-width:520px}
+.chips{gap:8px!important;margin-top:24px!important}
+.chip{background:transparent!important;border:1px solid #333331!important;color:#d6d5cf!important;border-radius:999px!important;padding:8px 14px!important;font-size:13.5px!important;box-shadow:none!important}
+.chip:hover{background:#262625!important}
+.composer{background:#2b2b2a!important;border:1px solid #3a3a38!important;border-radius:20px!important;box-shadow:none!important;padding:8px 8px 8px 18px!important}
+.composer textarea{font-size:15.5px!important}
+.composerNote{color:#7a7973!important;font-size:12px!important}
+.chatItem{border-radius:10px!important}
+.chatItem:hover,.chatItem.active{background:#262625!important}
+.newChatBtn{background:#f0efe9!important;color:#171717!important;border:0!important;border-radius:12px!important;font-weight:600!important}
+.searchBox{background:#1c1c1b!important;border:1px solid #2b2b2a!important;border-radius:10px!important}
+.profileBtn{border-top:1px solid #262625!important}
+.iconBtn{background:transparent!important;border:0!important;color:#a3a29c!important}
+.sendBtn{background:#f0efe9!important;color:#171717!important;border:0!important}
+.planCard{display:none!important}
+html[data-theme="light"] body{background:#f5f4f0!important;color:#1c1c1b!important}
+html[data-theme="light"] .sidebar{background:#efeee9!important}
+html[data-theme="light"] .main{background:#f5f4f0!important}
+html[data-theme="light"] .composer{background:#fff!important;border-color:#e3e2dc!important}
+</style>
+</head>
 <body>
 <div class="app">
 <div class="scrim" id="scrim"></div>
