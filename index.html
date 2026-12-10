@@ -1,937 +1,383 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
-<meta name="google-site-verification" content="MjoDIWjFoC6Xc7OqR4W5Hncqligwlf4XkbDkdEoH_6I">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' wss://broker.emqx.io:8084 https://accounts.google.com; frame-src https://accounts.google.com; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cheap Website — Workspace | First Website Free, Then $0.99</title>
-<meta property="og:title" content="Cheap Website — First Website Free, Then $0.99"><meta property="og:description" content="Design your website, see the preview, say yes — done. First website free, then $0.99. 1 year free maintenance, chat 24/7."><meta property="og:type" content="website"><meta property="og:url" content="https://cheap-website.github.io/"><meta name="twitter:card" content="summary"><meta name="description" content="Sign up, design your website in the workspace, see the preview, say yes — done. First website free, then $0.99 per website. Chat 24/7.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cheap Website — Chat. Build. Done. | Free Chat Every Week</title>
+<meta property="og:title" content="Cheap Website — Your Website, Built in Chat">
+<meta property="og:description" content="One free chat every week. Describe your business, we build your website in chat. Extra chats $0.99.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cheap-website.github.io/">
+<meta name="description" content="Chat with us and get your website built. One free chat every week, extra chats 1 credit. Preview before you say yes.">
 <style>
-:root{--bg:#f7f7f5;--panel:#ffffff;--fg:#0a0a0a;--muted:#666;--line:#e4e4e0;--soft:#efefec;--inv-bg:#0a0a0a;--inv-fg:#fff;--accent:#0a0a0a}
-html[data-theme="dark"]{--bg:#000;--panel:#0d0d0d;--fg:#fff;--muted:#a3a3a3;--line:#262626;--soft:#161616;--inv-bg:#fff;--inv-fg:#000;--accent:#fff}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--fg)}
-button{font-family:inherit;cursor:pointer}
-.app{display:flex;min-height:100vh}
-/* sidebar */
-.side{width:248px;flex:0 0 248px;background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
-.logo{padding:2px 10px 18px}
-.logo b{font-size:19px;letter-spacing:-.3px}
-.logo small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:2px}
-.nav{display:flex;flex-direction:column;gap:2px}
-.nav button{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;color:var(--muted);padding:10px 12px;border-radius:10px;font-size:14.5px;font-weight:550}
-.nav button:hover{background:var(--soft);color:var(--fg)}
-.nav button.on{background:var(--inv-bg);color:var(--inv-fg)}
-.side .sp{flex:1}
-.quota{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}
-.quota b{font-size:15px}
-.quota p{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.45}
-.account{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
-.account .who{font-size:14px;font-weight:650;word-break:break-all}
-.badge{display:inline-block;background:var(--inv-bg);color:var(--inv-fg);font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin-left:6px;vertical-align:2px}
-.account small{color:var(--muted);display:block;margin-top:2px;font-size:12px;word-break:break-all}
-.btn{display:inline-block;background:var(--inv-bg);color:var(--inv-fg);border:2px solid var(--inv-bg);padding:12px 22px;border-radius:12px;font-weight:700;font-size:14.5px;text-decoration:none;text-align:center}
-.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
-.btn.wide{width:100%}
-.btn:disabled{opacity:.55;cursor:wait}
-/* main */
-.main{flex:1;min-width:0;padding:26px 30px 90px;max-width:1180px;margin:0 auto;width:100%}
-.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
-.top h1{font-size:27px;letter-spacing:-.5px}
-.top p{color:var(--muted);font-size:14.5px;margin-top:3px}
-.toggle{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:650;font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card .k{color:var(--muted);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
-.card .v{font-size:30px;font-weight:750;letter-spacing:-.5px;margin:6px 0 2px}
-.card p{color:var(--muted);font-size:13.5px;line-height:1.5}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:18px}
-.panel h2{font-size:20px;letter-spacing:-.3px}
-.panel .sub{color:var(--muted);font-size:14px;margin:5px 0 20px;line-height:1.55}
-.studio{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
-label:first-child{margin-top:0}
-input[type=text],input[type=email],input[type=password],select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--fg);font-size:14.5px;font-family:inherit}
-textarea{min-height:84px;resize:vertical}
-.swatches{display:flex;gap:9px;flex-wrap:wrap}
-.swatch{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);cursor:pointer;padding:0}
-.swatch.on{border-color:var(--fg);outline:2px solid var(--fg);outline-offset:2px}
-.checks{display:flex;flex-wrap:wrap;gap:8px}
-.checks label{margin:0;font-weight:550;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;font-size:13.5px;background:var(--bg)}
-.checks input{accent-color:var(--fg);margin-right:6px}
-/* live preview */
-.previewWrap{position:sticky;top:26px}
-.browser{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;color:#0a0a0a;box-shadow:0 18px 44px rgba(0,0,0,.10)}
-.browserBar{display:flex;align-items:center;gap:7px;background:#f0f0ee;padding:10px 13px;border-bottom:1px solid #e2e2de}
-.browserBar i{width:11px;height:11px;border-radius:50%;background:#c9c9c4;display:block}
-.browserBar span{flex:1;background:#fff;border:1px solid #e2e2de;border-radius:8px;font-size:12px;color:#777;padding:5px 10px;margin-left:6px;white-space:nowrap;overflow:hidden}
-.pv{--pv:#0a0a0a;--pvfg:#fff;padding:0}
-.pvHead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #eee}
-.pvHead b{font-size:16px}
-.pvHead span{font-size:12px;color:#888}
-.pvHero{padding:38px 22px;text-align:center;background:var(--pv);color:var(--pvfg)}
-.pvHero h3{font-family:Georgia,serif;font-weight:400;font-size:31px;line-height:1.15}
-.pvHero p{opacity:.78;font-size:14px;margin:11px auto 18px;max-width:330px}
-.pvBtn{display:inline-block;background:var(--pvfg);color:var(--pv);border-radius:999px;padding:10px 20px;font-size:13px;font-weight:750}
-.pvSecs{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:18px}
-.pvSec{border:1px solid #e7e7e3;border-radius:12px;padding:14px;font-size:13px}
-.pvSec b{display:block;font-size:14px;margin-bottom:3px}
-.pvSec span{color:#888}
-.flow{display:flex;gap:0;margin-top:16px;flex-wrap:wrap}
-.flow div{flex:1;min-width:130px;text-align:center;padding:13px 8px;border:1px solid var(--line);background:var(--soft);font-size:13px;font-weight:650}
-.flow div:first-child{border-radius:12px 0 0 12px}
-.flow div:last-child{border-radius:0 12px 12px 0}
-.flow small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
-.project{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:11px;background:var(--bg);flex-wrap:wrap}
-.project b{font-size:15.5px}
-.project p{color:var(--muted);font-size:13px;margin-top:2px}
-.status{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--panel)}
-.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.price .card.on{border:2px solid var(--fg)}
-.price ul{list-style:none;margin-top:12px;color:var(--muted);font-size:13.5px;line-height:1.9}
-.price li:before{content:"✓ ";color:var(--fg);font-weight:800}
-.note{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.55}
-.msg{border-radius:12px;padding:13px 16px;font-size:14px;margin-top:14px;display:none;line-height:1.5}
-.msg.ok{display:block;background:#e9f7ee;color:#14532d;border:1px solid #bfe6cc}
-.msg.err{display:block;background:#fdecec;color:#7f1d1d;border:1px solid #f5c2c2}
-html[data-theme="dark"] .msg.ok{background:#0c2416;color:#bbf7d0;border-color:#14532d}
-html[data-theme="dark"] .msg.err{background:#2a0f0f;color:#fecaca;border-color:#7f1d1d}
-/* modal */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+:root{--bg:#f7f7f5;--panel:#fff;--fg:#0b0b0c;--muted:#6f6f74;--line:#e7e7e2;--soft:#efefec;--lime:#c8f169;--side:#0b0b0c;--side2:#17171a}
+html[data-theme="dark"]{--bg:#0a0a0b;--panel:#151517;--fg:#f4f4f2;--muted:#a2a2a7;--line:#26262a;--soft:#1c1c1f}
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden}
+body{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}.app{display:flex;height:100dvh}
+.side{width:282px;flex:0 0 282px;background:var(--side);color:#fff;display:flex;flex-direction:column;padding:20px 14px 14px;z-index:40}
+.logo{padding:2px 10px 16px;cursor:pointer}.logo b{font-size:19px;font-weight:850;letter-spacing:-.4px;text-transform:uppercase}
+.logo b i{color:var(--lime);font-style:normal}.logo small{display:block;color:#8e8e93;font-size:10.5px;letter-spacing:3px;text-transform:uppercase;margin-top:3px}
+.newChat{display:flex;align-items:center;gap:10px;width:100%;background:var(--lime);color:#0b0b0c;border:0;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:800;transition:.15s}
+.newChat:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(200,241,105,.25)}.newChat span{font-size:19px;line-height:1}
+.sideLabel{color:#8e8e93;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:20px 10px 8px}
+.chatList{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+.chatList::-webkit-scrollbar{width:5px}.chatList::-webkit-scrollbar-thumb{background:#333;border-radius:9px}
+.chatItem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:#d8d8dc;padding:11px 12px;border-radius:12px;font-size:14px;font-weight:550}
+.chatItem:hover{background:var(--side2);color:#fff}.chatItem.on{background:#232327;color:#fff}
+.chatItem .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chatItem .tag{font-size:9.5px;font-weight:850;letter-spacing:1px;padding:3px 7px;border-radius:999px;background:#26262b;color:#a8a8ad;text-transform:uppercase}
+.chatItem .tag.free{background:var(--lime);color:#0b0b0c}.chatItem .tag.lock{background:#3a2b2b;color:#f0b4b4}
+.emptyChats{color:#77777d;font-size:13.5px;line-height:1.55;padding:6px 12px}
+.buyBox{background:var(--side2);border:1px solid #2a2a2e;border-radius:16px;padding:16px;margin-top:12px}
+.buyBox b{font-size:14.5px}.buyBox p{color:#a8a8ad;font-size:12.5px;line-height:1.55;margin:5px 0 12px}
+.buyBtn{width:100%;background:#fff;color:#0b0b0c;border:0;border-radius:999px;padding:12px;font-weight:800;font-size:14px}
+.buyBtn:hover{background:var(--lime)}
+.account{border-top:1px solid #26262a;margin-top:14px;padding-top:14px}
+.account .who{font-size:14px;font-weight:700;word-break:break-all;padding:0 4px}
+.account small{color:#8e8e93;display:block;font-size:12px;margin:2px 4px 10px;word-break:break-all}
+.badge{display:inline-block;background:var(--lime);color:#0b0b0c;font-size:9.5px;font-weight:850;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:3px 8px;margin-left:7px;vertical-align:2px}
+.ghostBtn{width:100%;background:transparent;color:#d8d8dc;border:1px solid #333338;border-radius:999px;padding:11px;font-weight:700;font-size:13.5px}
+.signBtn{width:100%;background:#fff;color:#0b0b0c;border:0;border-radius:999px;padding:13px;font-weight:800;font-size:14.5px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.menuBtn{display:none;background:var(--panel);border:1px solid var(--line);color:var(--fg);border-radius:10px;width:40px;height:40px;font-size:18px}
+.model{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15.5px}
+.model .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.15)}
+.model small{color:var(--muted);font-weight:600;font-size:12.5px}
+.topRight{margin-left:auto;display:flex;gap:9px}
+.pillBtn{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px}
+.pillBtn.buy{background:#0b0b0c;color:#fff;border-color:#0b0b0c}
+html[data-theme="dark"] .pillBtn.buy{background:var(--lime);color:#0b0b0c;border-color:var(--lime)}
+.scroll{flex:1;overflow-y:auto;padding:28px 22px 18px}
+.thread{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.welcome{text-align:center;padding:6vh 10px 10px}
+.welcome .kicker{font-family:ui-monospace,Consolas,monospace;font-size:11px;letter-spacing:3.5px;color:var(--muted);text-transform:uppercase}
+.welcome h1{font-size:clamp(36px,5vw,56px);font-weight:850;letter-spacing:-2px;line-height:1.02;margin:16px 0 14px}
+.welcome h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
+html[data-theme="dark"] .welcome h1 em{background:linear-gradient(transparent 62%,#4a5a22 62%)}
+.welcome p{color:var(--muted);font-size:16.5px;line-height:1.65;max-width:560px;margin:0 auto}
+.chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:11px 17px;font-size:13.5px;font-weight:650}
+.chip:hover{border-color:var(--fg);transform:translateY(-1px)}
+.planRow{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:34px auto 0;text-align:left}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.plan.dark{background:#0b0b0c;color:#fff;border-color:#0b0b0c}
+.plan .k{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.plan.dark .k{color:#a8a8ad}.plan .v{font-size:32px;font-weight:850;letter-spacing:-1px;margin:7px 0 5px}
+.plan.dark .v{color:var(--lime)}.plan p{font-size:13.5px;color:var(--muted);line-height:1.6}.plan.dark p{color:#c9c9ce}
+.msgRow{display:flex;gap:13px;animation:pgIn .25s ease both}
+@keyframes pgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.avatar{flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:#0b0b0c;color:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:850;font-size:14px;margin-top:2px}
+.msgRow.me{flex-direction:row-reverse}.msgRow.me .avatar{background:var(--lime);color:#0b0b0c}
+.bubble{max-width:min(620px,84%);font-size:15.5px;line-height:1.68;white-space:pre-wrap;word-break:break-word;padding-top:6px}
+.msgRow.me .bubble{background:var(--panel);border:1px solid var(--line);border-radius:20px;border-bottom-right-radius:6px;padding:13px 17px;box-shadow:0 6px 20px rgba(0,0,0,.04)}
+.bubble a{color:inherit;font-weight:750;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px}
+.sysNote{align-self:center;background:var(--soft);color:var(--muted);font-size:12.5px;border-radius:999px;padding:8px 16px;text-align:center;max-width:92%}
+.typing{display:flex;gap:5px;padding:14px 4px}.typing i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:tp 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.composerWrap{padding:12px 22px calc(18px + env(safe-area-inset-bottom))}
+.composer{max-width:760px;margin:0 auto;background:var(--panel);border:1.5px solid var(--line);border-radius:26px;padding:10px 10px 10px 20px;display:flex;align-items:flex-end;gap:10px;box-shadow:0 18px 44px rgba(0,0,0,.08)}
+.composer:focus-within{border-color:var(--fg)}
+.composer textarea{flex:1;border:0;outline:0;background:transparent;color:var(--fg);font-family:inherit;font-size:16px;line-height:1.5;resize:none;max-height:150px;padding:9px 0}
+.sendBtn{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:0;background:#0b0b0c;color:#fff;font-size:19px}
+.sendBtn:disabled{opacity:.35}html[data-theme="dark"] .sendBtn{background:var(--lime);color:#0b0b0c}
+.composerNote{max-width:760px;margin:10px auto 0;text-align:center;color:var(--muted);font-size:12.5px}
+.lockBanner{max-width:760px;margin:0 auto 12px;background:#0b0b0c;color:#fff;border-radius:18px;padding:16px 20px;display:none;align-items:center;gap:14px;flex-wrap:wrap}
+.lockBanner.show{display:flex}.lockBanner span{color:#c9c9ce;font-size:13.5px;flex:1;min-width:200px;line-height:1.5}
+.lockBanner button{background:var(--lime);color:#0b0b0c;border:0;border-radius:999px;padding:11px 19px;font-weight:850;font-size:13.5px}
+.modal{position:fixed;inset:0;background:rgba(5,5,6,.6);backdrop-filter:blur(4px);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
 .modal.open{display:flex}
-.sheet{background:var(--panel);color:var(--fg);border-radius:20px;padding:28px;width:min(420px,100%);max-height:92vh;overflow:auto}
-.sheet h2{font-size:22px}
-.sheet .sub{color:var(--muted);font-size:14px;margin:6px 0 18px;line-height:1.55}
-.tabs{display:flex;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:18px}
-.tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font-weight:700;color:var(--muted)}
-.tabs button.on{background:var(--panel);color:var(--fg);box-shadow:0 1px 5px rgba(0,0,0,.12)}
-.closeX{float:right;background:none;border:0;font-size:22px;color:var(--muted)}
-/* chat */
-#chatFab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--inv-bg);color:var(--inv-fg);border:0;border-radius:999px;padding:15px 22px;font-weight:750;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
-#chatFab .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:8px}
-#chatBox{position:fixed;right:18px;bottom:82px;z-index:61;width:min(380px,calc(100vw - 36px));height:min(540px,calc(100vh - 120px));background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
-#chatBox.open{display:flex}
-#chatHead{background:var(--inv-bg);color:var(--inv-fg);padding:15px 18px}
-#chatHead b{font-size:16px}
-#chatHead span{display:block;font-size:12px;opacity:.75}
-#chatMsgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:9px;background:var(--soft)}
-.m{max-width:84%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
-.m.visitor{background:var(--inv-bg);color:var(--inv-fg);align-self:flex-end;border-bottom-right-radius:4px}
-.m.bro,.m.admin{background:var(--panel);color:var(--fg);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
-.m.auto{background:transparent;color:var(--muted);align-self:center;font-size:12.5px;text-align:center}
-#chatBar{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--panel)}
-#chatInput{flex:1;padding:12px 15px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--fg);font-size:15px}
-#chatSend{background:var(--inv-bg);color:var(--inv-fg);border:0;border-radius:999px;padding:12px 19px;font-weight:750}
-@media(max-width:900px){
-  .app{flex-direction:column}
-  .side{width:100%;flex:none;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}
-  .nav{flex-direction:row;flex-wrap:wrap}
-  .side .sp{display:none}
-  .studio{grid-template-columns:1fr}
-  .previewWrap{position:static}
-  .main{padding:20px 16px 90px}
-}
-
-/* identity layer */
-body{background-image:radial-gradient(var(--line) 1px, transparent 1px);background-size:22px 22px}
-.side{background:#0a0a0a;color:#fff;border-right:0}
-.side .logo b{font-family:Georgia,serif;font-weight:400;font-size:30px;line-height:.98;letter-spacing:.5px}
-.side .logo small{color:#9a9a9a;margin-top:8px}
-.nav button{color:#bdbdbd;border-radius:4px}
-.nav button:hover{background:#1c1c1c;color:#fff}
-.nav button.on{background:#fff;color:#000}
-.quota{background:#141414;border-color:#2a2a2a;border-radius:6px}
-.quota p{color:#a8a8a8}
-.account{border-top-color:#2a2a2a}
-.account small{color:#9a9a9a}
-.side .badge{background:#fff;color:#000}
-.side .btn{background:#fff;color:#000;border-color:#fff}
-.side .btn.ghost{background:transparent;color:#fff;border-color:#444}
-.side .note{color:#9a9a9a}
-.side .note a{color:#fff}
-.top h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,54px);line-height:1.04;letter-spacing:-.5px}
-.marquee{overflow:hidden;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg);padding:9px 0;margin-bottom:18px;background:var(--panel)}
-.marqueeTrack{display:flex;gap:26px;white-space:nowrap;width:max-content;animation:mq 26s linear infinite;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:700;letter-spacing:2px}
-.marqueeTrack i{font-style:normal}
-@keyframes mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.marqueeTrack{animation:none}}
-.cards{gap:0;border:1px solid var(--fg);background:var(--panel)}
-.card{border:0;border-radius:0;border-right:1px solid var(--line)}
-.card:last-child{border-right:0}
-.card .v{font-family:Georgia,serif;font-weight:400;font-size:40px}
-.card .k{font-family:ui-monospace,Consolas,monospace}
-.panel{border:1px solid var(--fg);border-radius:6px;box-shadow:7px 7px 0 var(--fg)}
-.panel h2{font-family:Georgia,serif;font-weight:400;font-size:27px}
-.btn{border-radius:999px;transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(0,0,0,.85)}
-.btn:active{transform:translate(0,0);box-shadow:none}
-.browser{border:2px solid #0a0a0a;border-radius:8px;box-shadow:10px 10px 0 #0a0a0a}
-.flow div{background:var(--panel);font-family:ui-monospace,Consolas,monospace;font-size:12px}
-.googleBtn{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;padding:13px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:999px;font-size:15px;font-weight:600;min-height:48px}
-.googleBtn:hover{background:#f8f9fa;box-shadow:0 1px 6px rgba(0,0,0,.14)}
-.orRow{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12.5px;margin:16px 0 4px}
-.orRow span{flex:1;height:1px;background:var(--line)}
-/* responsive: every device */
-html,body{overflow-x:hidden}
-img,svg{max-width:100%}
-@media(max-width:1100px){.cards{grid-template-columns:1fr 1fr}.card{border-bottom:1px solid var(--line)}}
-@media(max-width:900px){
-  .side{padding:16px}
-  .side .logo b{font-size:22px}
-  .side .logo br{display:none}
-  .nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-  .nav button{white-space:nowrap;min-height:44px}
-  .quota{margin-top:10px}
-  .panel{box-shadow:5px 5px 0 var(--fg);padding:20px 16px}
-  .browser{box-shadow:6px 6px 0 #0a0a0a}
-  #chatBox{right:10px;left:10px;width:auto;bottom:78px;height:min(560px,calc(100dvh - 100px))}
-  #chatFab{right:12px;bottom:12px}
-}
-@media(max-width:560px){
-  .cards{grid-template-columns:1fr 1fr}
-  .card{padding:16px}
-  .card .v{font-size:31px}
-  .flow div{min-width:46%}
-  .pvSecs{grid-template-columns:1fr}
-  .checks label{min-height:44px;display:inline-flex;align-items:center}
-  .swatch{width:48px;height:48px}
-  input[type=text],input[type=email],select,textarea{font-size:16px}
-  .btn{min-height:48px}
-  .project{align-items:flex-start;flex-direction:column}
-}
-@media(max-width:360px){.cards{grid-template-columns:1fr}.top h1{font-size:31px}}
-.authNote{color:var(--muted);font-size:13.5px;text-align:center;margin:14px 0 2px}
-
-/* premium layer */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;background:#0a0a0a;color:#fff;border:2px solid #0a0a0a;border-radius:10px;padding:44px 40px;margin-bottom:20px;box-shadow:10px 10px 0 rgba(10,10,10,.28);overflow:hidden;position:relative}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.16),transparent 42%)}
-.heroCopy,.heroCard{position:relative}
-.eyebrow{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;letter-spacing:3px;color:#bdbdbd;margin-bottom:16px}
-.hero h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,4.8vw,62px);line-height:1.02;letter-spacing:-.5px;margin:0 0 18px}
-.hero h2 em{font-style:italic}
-.hero p{color:#cfcfcf;font-size:16.5px;line-height:1.65;max-width:520px;margin:0 0 26px}
-.heroCtas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .btn{background:#fff;color:#000;border-color:#fff}
-.hero .btn.ghost{background:transparent;color:#fff;border-color:#555}
-.btn.big{padding:15px 26px;font-size:15.5px}
-.heroTrust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:#a8a8a8;font-size:13px}
-.heroTrust span:before{content:"✓ ";color:#fff}
-.heroCard{background:#fff;color:#0a0a0a;border-radius:10px;box-shadow:12px 12px 0 rgba(255,255,255,.22);transform:rotate(1.2deg)}
-.hcTop{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid #e5e5e5}
-.hcTop i{width:10px;height:10px;border-radius:50%;background:#0a0a0a}
-.hcTop span{margin-left:10px;background:#f1f1f1;border-radius:999px;padding:4px 14px;font-size:12.5px;color:#555}
-.hcBody{padding:30px 30px 26px}
-.hcKicker{font-family:ui-monospace,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#777}
-.hcTitle{font-family:Georgia,serif;font-size:36px;line-height:1.08;margin:12px 0 18px}
-.hcLine{height:9px;background:#e8e8e8;border-radius:99px;margin:9px 0}
-.hcLine.short{width:58%}
-.hcBtn{display:inline-block;background:#0a0a0a;color:#fff;border-radius:999px;padding:12px 26px;font-weight:700;margin:16px 0 24px}
-.hcStats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #e5e5e5;padding-top:18px;gap:10px}
-.hcStats b{font-family:Georgia,serif;font-weight:400;font-size:25px;display:block}
-.hcStats small{color:#777;font-size:12px}
-.hcBadge{position:absolute;right:-8px;bottom:22px;background:#0a0a0a;color:#fff;font-family:ui-monospace,Consolas,monospace;font-size:11px;letter-spacing:1.5px;padding:9px 14px;transform:rotate(-3deg)}
-.foot{margin-top:34px;border-top:2px solid var(--fg);padding:30px 4px 8px}
-.foot b{font-family:Georgia,serif;font-weight:400;font-size:24px;letter-spacing:1px}
-.foot p{color:var(--muted);margin:8px 0 24px}
-.footCols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:26px}
-.footCols small{font-family:ui-monospace,Consolas,monospace;letter-spacing:2px;color:var(--muted);display:block;margin-bottom:12px}
-.footCols a,.footCols span{display:block;color:var(--fg);text-decoration:none;margin:8px 0;font-size:14.5px}
-.footBase{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
-@media(max-width:1000px){.hero{grid-template-columns:1fr;padding:34px 24px}.heroCard{transform:none}}
-@media(max-width:560px){.footCols{grid-template-columns:1fr}.heroCtas .btn{width:100%}.hcTitle{font-size:30px}}
-
-.lockBar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;color:#0a0a0a;border:2px solid #0a0a0a;border-radius:10px;padding:18px 22px;margin-bottom:20px;box-shadow:7px 7px 0 #0a0a0a}
-.lockBar b{font-family:Georgia,serif;font-weight:400;font-size:22px}
-.lockBar span{color:#555;flex:1;min-width:220px}
-body.locked .marquee,body.locked .cards,body.locked .panel,body.locked .foot{filter:blur(5px);pointer-events:none;user-select:none}
-body.locked #chatFab{opacity:.45}
-
-/* ===== UI v2 premium ===== */
-:root{--bg:#f4f4f2;--panel:#fff;--fg:#0b0b0c;--muted:#6b6b70;--line:#e7e7e3;--soft:#f0f0ed;--lime:#c8f169}
-html[data-theme="dark"]{--bg:#0a0a0b;--panel:#141416;--fg:#f5f5f3;--muted:#a1a1a6;--line:#26262a;--soft:#1b1b1e}
-body{background:var(--bg);background-image:none;-webkit-font-smoothing:antialiased}
-.side{background:#0b0b0c;padding:26px 18px}
-.side .logo b{font-family:Inter,system-ui,sans-serif;font-weight:850;font-size:21px;letter-spacing:-.4px;line-height:1.05;text-transform:uppercase}
-.side .logo b br{display:none}
-.side .logo small{letter-spacing:3px;font-size:10px;color:#8e8e93}
-.nav{gap:4px;margin-top:8px}
-.nav button{border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:600;color:#c9c9ce;transition:.15s}
-.nav button:hover{background:#1d1d20;color:#fff;transform:translateX(2px)}
-.nav button.on{background:var(--lime);color:#0b0b0c}
-.quota{background:#17171a;border:1px solid #2a2a2e;border-radius:16px;padding:16px}
-.quota b{color:#fff}
-.side .btn{border-radius:999px}
-.main{padding:34px 38px 100px;max-width:1240px}
-.top h1{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-1.6px;font-size:clamp(32px,4vw,46px)}
-.top p{font-size:15px}
-.toggle{padding:10px 18px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.hero{background:radial-gradient(900px 500px at 90% -10%,#2c331f 0,#0b0b0c 55%);border:0;border-radius:28px;padding:56px 52px;box-shadow:0 30px 70px rgba(0,0,0,.22);margin-bottom:22px}
-.hero:before{background:radial-gradient(circle at 85% 0,rgba(200,241,105,.22),transparent 45%)}
-.eyebrow{color:var(--lime);letter-spacing:3.5px;font-weight:700}
-.hero h2{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-2.2px;font-size:clamp(42px,5.2vw,68px);line-height:.98}
-.hero h2 em{font-style:normal;color:var(--lime)}
-.hero p{font-size:17px;color:#d7d7da}
-.hero .btn{background:var(--lime);color:#0b0b0c;border-color:var(--lime);box-shadow:0 10px 26px rgba(200,241,105,.25)}
-.hero .btn.ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.25);box-shadow:none}
-.btn{border-radius:999px;padding:13px 24px;font-weight:750;transition:.15s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(0,0,0,.16)}
-.heroCard{border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(1deg)}
-.hcTitle{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-1.2px}
-.hcBtn{background:#0b0b0c}
-.hcBadge{background:var(--lime);color:#0b0b0c;border-radius:999px;font-weight:800;transform:rotate(-2deg)}
-.lockBar{border:0;border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.12);padding:22px 26px}
-.lockBar b{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-.6px;font-size:23px}
-.lockBar .btn{background:#0b0b0c;color:#fff;border-color:#0b0b0c}
-.marquee{border:0;border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:11px 0}
-.cards{border:0;gap:14px;background:transparent}
-.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 8px 28px rgba(0,0,0,.045)}
-.card:last-child{border-right:1px solid var(--line)}
-.card .v{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-1.4px;font-size:38px}
-.panel{border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.055);padding:30px}
-.panel h2{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-.8px;font-size:26px}
-input[type=text],input[type=email],input[type=password],select,textarea{border-radius:14px;padding:13px 15px;background:var(--soft);border-color:transparent;transition:.15s}
-input:focus,select:focus,textarea:focus{outline:2px solid #0b0b0c;outline-offset:1px;background:var(--panel)}
-html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{outline-color:var(--lime)}
-.checks label{border-radius:999px;background:var(--soft);border-color:transparent;padding:9px 14px;font-weight:600}
-.swatch{border-radius:14px}
-.browser{border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 54px rgba(0,0,0,.13)}
-.pvHero h3{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-1px}
-.flow{gap:8px}
-.flow div{border:0;border-radius:14px;background:var(--soft);font-family:Inter,system-ui,sans-serif;font-weight:700;padding:14px 8px}
-.flow div:first-child,.flow div:last-child{border-radius:14px}
-.price .card{padding:26px}
-.price .card.on{border:2px solid #0b0b0c;background:#0b0b0c;color:#fff}
-.price .card.on .k,.price .card.on ul{color:#c9c9ce}
-.price .card.on li:before{color:var(--lime)}
-.price .card.on .v{color:var(--lime)}
-.sheet{border-radius:26px;padding:32px;box-shadow:0 34px 80px rgba(0,0,0,.35)}
-.sheet h2{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-.8px;font-size:26px}
-#chatFab{background:#0b0b0c;color:#fff;padding:16px 24px;box-shadow:0 18px 42px rgba(0,0,0,.3)}
-#chatBox{border-radius:24px;border:0;box-shadow:0 34px 80px rgba(0,0,0,.32)}
-#chatHead{background:#0b0b0c;padding:18px 20px}
-.foot{border-top:1px solid var(--line)}
-.foot b{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-.5px}
-@media(max-width:900px){.main{padding:22px 16px 96px}.hero{padding:38px 26px;border-radius:24px}.panel{padding:24px 20px;box-shadow:0 10px 30px rgba(0,0,0,.05)}.side{padding:18px 16px}}
-@media(max-width:560px){.hero h2{font-size:40px}.top h1{letter-spacing:-1px}}
-
-/* ===== app pages (Claude/ElevenLabs style) ===== */
-.page{display:none!important}
-.page.on{display:block!important;animation:pgIn .28s ease both}
-.hero.page.on{display:grid!important}
-.cards.page.on{display:grid!important}
-@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-#chatPage{padding:0;overflow:hidden}
-#chatPage h2,#chatPage .sub{padding:26px 30px 0}
-#chatPage .sub{padding-top:5px}
-#chatSlot{padding:0 22px 22px}
-#chatSlot #chatBox{position:static;width:100%;height:min(620px,calc(100dvh - 260px));display:flex;box-shadow:none;border:1px solid var(--line)}
-body.onChat #chatFab{display:none}
-
-.side{align-self:flex-start;position:sticky;top:0;height:100dvh;overflow:auto}
-#chatHead{color:#fff!important}
-#chatFab{color:#fff}
-.logo{cursor:pointer}
-@media(max-width:900px){.side{position:static;height:auto}}
-</style>
-</head>
+.sheet{background:var(--panel);color:var(--fg);border-radius:28px;padding:34px;width:min(440px,100%);max-height:92dvh;overflow:auto;box-shadow:0 40px 90px rgba(0,0,0,.4)}
+.sheet h2{font-size:27px;font-weight:850;letter-spacing:-.9px}
+.sheet .sub{color:var(--muted);font-size:14.5px;margin:9px 0 22px;line-height:1.6}
+.closeX{float:right;background:var(--soft);border:0;width:36px;height:36px;border-radius:50%;font-size:17px;color:var(--fg)}
+.googleBtn{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;padding:14px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:999px;font-size:15px;font-weight:650;min-height:50px}
+#googleOfficial{display:flex;justify-content:center}
+.authNote{color:var(--muted);font-size:13px;text-align:center;margin-top:16px;line-height:1.6}
+.msg{border-radius:14px;padding:13px 16px;font-size:14px;margin-top:14px;display:none;line-height:1.55}
+.msg.err{display:block;background:#fdecec;color:#7f1d1d;border:1px solid #f5c2c2}
+.buyPrice{display:flex;align-items:baseline;gap:10px}.buyPrice b{font-size:46px;font-weight:850;letter-spacing:-1.6px}
+.buyPrice span{color:var(--muted);font-size:14px}
+.buyList{list-style:none;margin:16px 0 22px;color:var(--muted);font-size:14.5px;line-height:2}
+.buyList li:before{content:"✓ ";color:var(--fg);font-weight:850}
+.bigBtn{display:block;width:100%;text-align:center;background:#0b0b0c;color:#fff;border:0;border-radius:999px;padding:16px;font-weight:850;font-size:15.5px;text-decoration:none}
+html[data-theme="dark"] .bigBtn{background:var(--lime);color:#0b0b0c}
+.scrim{display:none}
+@media(max-width:860px){
+.side{position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);transition:.25s;box-shadow:30px 0 70px rgba(0,0,0,.35)}
+body.sideOpen .side{transform:none}
+.scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:35;opacity:0;pointer-events:none;transition:.2s}
+body.sideOpen .scrim{opacity:1;pointer-events:auto}
+.menuBtn{display:block}.planRow{grid-template-columns:1fr}
+.scroll{padding:20px 16px 12px}.composerWrap{padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
+.topbar{padding:12px 14px}.model small{display:none}}
+</style></head>
 <body>
 <div class="app">
-  <aside class="side">
-    <div class="logo"><b>CHEAP<br>WEBSITE</b><small>Workspace</small></div>
-    <nav class="nav">
-      <button class="on" data-go="home">⌂&ensp;Home</button>
-      <button data-go="studio">▦&ensp;Design studio</button>
-      <button data-go="projects">▤&ensp;My websites</button>
-      <button data-go="pricing">$&ensp;Pricing</button>
-      <button id="navChat">◍&ensp;Chat 24/7</button>
-    </nav>
-    <div class="sp"></div>
-    <div class="quota">
-      <b id="quotaTitle">First website FREE</b>
-      <p id="quotaText">Sign up, design it here, see the preview, say yes — done. After that, $0.99 per website.</p>
-    </div>
-    <div class="account" id="accountBox"></div>
-  </aside>
-
-  <main class="main">
-    <div class="top">
-      <div>
-        <h1 id="hello">Your first website is on us.</h1>
-        <p>Design it here. We build the real preview. You say yes — then it's done.</p>
-      </div>
-      <button class="toggle" id="themeBtn" type="button">Dark</button>
-    </div>
-
-    <section class="hero page" data-page="home">
-      <div class="heroCopy">
-        <div class="eyebrow">CHEAP WEBSITE — WEBSITE STUDIO</div>
-        <h2>We build it.<br>You approve it.<br><em>Then</em> it's yours.</h2>
-        <p>Your first website is completely free. Design it in the studio, see the real preview, and only say yes when you love it. Every website after that is just $0.99.</p>
-        <div class="heroCtas">
-          <button class="btn big" id="heroStart" type="button">Start my free website</button>
-          <button class="btn big ghost" id="heroChat" type="button">Chat with us — 24/7</button>
-        </div>
-        <div class="heroTrust"><span>No card needed</span><span>Preview before yes</span><span>1 year free maintenance</span></div>
-      </div>
-      <div class="heroCard" aria-hidden="true">
-        <div class="hcTop"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
-        <div class="hcBody">
-          <div class="hcKicker">YOUR BUSINESS</div>
-          <div class="hcTitle">A website that<br>looks expensive.</div>
-          <div class="hcLine"></div><div class="hcLine short"></div>
-          <div class="hcBtn">Book now</div>
-          <div class="hcStats"><div><b>FREE</b><small>first website</small></div><div><b>$0.99</b><small>every next one</small></div><div><b>24/7</b><small>live chat</small></div></div>
-        </div>
-        <div class="hcBadge">APPROVED BY YOU ✓</div>
-      </div>
-    </section>
-    <div class="lockBar" id="lockBar">
-      <b>Sign up first — it's free.</b>
-      <span>Continue with Google to unlock the design studio, your websites and live chat. Nothing works before signup.</span>
-      <button class="btn" id="lockSignup" type="button">Continue with Google</button>
-    </div>
-    <div class="marquee page" data-page="home" aria-hidden="true"><div class="marqueeTrack">
-      <span>FIRST WEBSITE FREE</span><i>✦</i><span>THEN $0.99 PER WEBSITE</span><i>✦</i><span>PREVIEW BEFORE YOU SAY YES</span><i>✦</i><span>CHAT 24/7</span><i>✦</i>
-      <span>FIRST WEBSITE FREE</span><i>✦</i><span>THEN $0.99 PER WEBSITE</span><i>✦</i><span>PREVIEW BEFORE YOU SAY YES</span><i>✦</i><span>CHAT 24/7</span><i>✦</i>
-    </div></div>
-    <div class="cards page" data-page="home">
-      <div class="card"><div class="k">First website</div><div class="v">FREE</div><p>One full website, no card needed.</p></div>
-      <div class="card"><div class="k">Every next website</div><div class="v">$0.99</div><p>Flat $0.99 per website. No monthly fee.</p></div>
-      <div class="card"><div class="k">Support chat</div><div class="v">24/7</div><p>Real replies day and night, right here.</p></div>
-      <div class="card"><div class="k">Maintenance</div><div class="v">1 year</div><p>Free maintenance included.</p></div>
-    </div>
-
-    <section class="panel page" id="studio" data-page="studio">
-      <h2>Design studio</h2>
-      <p class="sub">Fill this in and watch your website design update live. When it looks right, request it — we build the real preview and send the link in chat. You say <b>yes</b>, then it's done.</p>
-      <div class="studio">
-        <form id="designForm">
-          <label for="fBusiness">Business name</label>
-          <input type="text" id="fBusiness" required maxlength="120" placeholder="e.g. Sara's Salon">
-          <label for="fType">What does your business do?</label>
-          <input type="text" id="fType" maxlength="160" placeholder="e.g. Ladies salon — hair, makeup, bridal">
-          <label for="fHeadline">Headline</label>
-          <input type="text" id="fHeadline" maxlength="80" placeholder="e.g. Look beautiful, feel confident">
-          <label>Colour</label>
-          <div class="swatches" id="swatches"></div>
-          <label>Sections</label>
-          <div class="checks" id="fNeeds">
-            <label><input type="checkbox" value="Services & prices" checked>Services &amp; prices</label>
-            <label><input type="checkbox" value="Online booking" checked>Online booking</label>
-            <label><input type="checkbox" value="Online shop">Online shop</label>
-            <label><input type="checkbox" value="Photo gallery" checked>Photo gallery</label>
-            <label><input type="checkbox" value="WhatsApp button">WhatsApp button</label>
-            <label><input type="checkbox" value="Location & timings">Location &amp; timings</label>
-          </div>
-          <label for="fContact">Your WhatsApp or email</label>
-          <input type="text" id="fContact" required maxlength="120" placeholder="So we can send your website link">
-          <label for="fMore">Anything else?</label>
-          <textarea id="fMore" maxlength="1500" placeholder="Pages, examples you like, deadline…"></textarea>
-          <input type="text" id="fWebsite" style="display:none" tabindex="-1" autocomplete="off">
-          <button class="btn wide" type="submit" id="requestBtn" style="margin-top:22px">Request this design — FREE</button>
-          <div class="msg" id="formMsg"></div>
-          <p class="note">First website free for every member. After that, $0.99 per website — secure payment link is in Pricing below.</p>
-        </form>
-
-        <div class="previewWrap">
-          <div class="browser">
-            <div class="browserBar"><i></i><i></i><i></i><span id="pvUrl">your-business.website</span></div>
-            <div class="pv" id="pv">
-              <div class="pvHead"><b id="pvName">Your Business</b><span>Home · Services · Contact</span></div>
-              <div class="pvHero">
-                <h3 id="pvHeadline">Your headline here</h3>
-                <p id="pvType">Tell customers what you do, in one clear line.</p>
-                <span class="pvBtn">Book now</span>
-              </div>
-              <div class="pvSecs" id="pvSecs"></div>
-            </div>
-          </div>
-          <div class="flow">
-            <div>1 · Design<small>you, here</small></div>
-            <div>2 · Preview<small>we build it</small></div>
-            <div>3 · You say YES<small>in chat</small></div>
-            <div>4 · Done<small>website live</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel page" id="projects" data-page="projects">
-      <h2>My websites</h2>
-      <p class="sub">Your requested websites and where each one stands.</p>
-      <div id="projectList"><p class="note">No websites yet. Design your first one above — it's free.</p></div>
-    </section>
-
-    <section class="panel page" id="pricing" data-page="pricing">
-      <h2>Pricing</h2>
-      <p class="sub">Simple and honest. No monthly fee, no hidden charges.</p>
-      <div class="price">
-        <div class="card on">
-          <div class="k">First website</div><div class="v">FREE</div>
-          <ul><li>Full business website</li><li>Preview before you say yes</li><li>1 year free maintenance</li><li>24/7 chat support</li></ul>
-        </div>
-        <div class="card">
-          <div class="k">Every next website</div><div class="v">$0.99</div>
-          <ul><li>Same full website</li><li>Preview before you say yes</li><li>1 year free maintenance</li><li>Pay only when you request</li></ul><a class="btn wide" style="margin-top:16px;text-align:center;text-decoration:none" href="https://whop.com/cheap-website/cheap-website-extra-website/" target="_blank" rel="noopener">Pay $0.99 securely</a>
-        </div>
-      </div>
-      <p class="note">By Arham — Software Designer · Websites · Apps · Games · Software</p>
-    </section>
-    <footer class="foot page" data-page="home">
-      <div><b>CHEAP WEBSITE</b><p>First website free. Then $0.99. Preview before you say yes.</p></div>
-      <div class="footCols">
-        <div><small>STUDIO</small><a href="#studio">Design studio</a><a href="#mine">My websites</a><a href="#pricing">Pricing</a></div>
-        <div><small>SUPPORT</small><a href="#" id="footChat">Live chat 24/7</a><span>Reply in your language</span><span>1 year free maintenance</span></div>
-        <div><small>PRICE</small><span>First website — $0</span><span>Every next — $0.99</span><span>No card to start</span></div>
-      </div>
-      <div class="footBase">© Cheap Website — built for small businesses everywhere.</div>
-    </footer>
-  <section class="panel page" id="chatPage" data-page="chat"><h2>Chat</h2><p class="sub">We reply 24/7, usually within minutes.</p><div id="chatSlot"></div></section>
-  </main>
+<div class="scrim" id="scrim"></div>
+<aside class="side">
+<div class="logo" id="logo"><b>Cheap<i>·</i>Website</b><small>Chat Studio</small></div>
+<button class="newChat" id="newChatBtn" type="button"><span>+</span> New chat</button>
+<div class="sideLabel">Your chats</div>
+<div class="chatList" id="chatList"></div>
+<div class="buyBox"><b>🪙 Credits</b><p id="buyText">1 free chat every week. Need another website sooner? Extra chats cost 1 credit ($1).</p>
+<button class="buyBtn" id="buyBtn" type="button">Buy credits</button></div>
+<div class="buyBox" id="refBox" style="display:none"><b>🎁 Invite & earn</b><p>1 friend joins = <b style="color:#c8f169">1 credit</b> free. Share your link:</p><button class="buyBtn" id="refBtn" type="button">Copy invite link</button></div>
+<div class="account" id="accountBox"></div>
+</aside>
+<main class="main">
+<div class="topbar">
+<button class="menuBtn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+<div class="model"><span class="dot"></span>Cheap Website AI <small>replies 24/7</small></div>
+<div class="topRight"><button class="pillBtn" id="themeBtn" type="button">Dark</button>
+</div>
+</div>
+<div class="scroll" id="scroll"><div class="thread" id="thread"></div></div>
+<div class="composerWrap">
+<div class="lockBanner" id="lockBanner"><b>🔒 This chat is locked</b><span id="lockText"></span>
+<button type="button" id="lockBuy">Buy credits</button></div>
+<div class="composer">
+<textarea id="composer" rows="1" maxlength="2000" placeholder="Describe your business… e.g. I run a salon in Dubai, I need bookings online"></textarea>
+<button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
+</div>
+<p class="composerNote">Free chat every week · Preview before you say yes · 1 year free maintenance</p>
+</div>
+</main>
 </div>
 
-<div class="modal" id="authModal">
-  <div class="sheet">
-    <button class="closeX" id="authClose" type="button">×</button>
-    <h2 id="authTitle">Continue with Google</h2>
-    <p class="sub">Sign up to claim your <b>first website free</b>. After that, $0.99 per website.</p>
-    <div class="tabs" style="display:none">
-      <button id="tabSignup" class="on" type="button">Sign up</button>
-      <button id="tabLogin" type="button">Log in</button>
-    </div>
-    <button class="googleBtn" id="googleBtn" type="button">
-      <svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
-      Continue with Google
-    </button>
-    <p class="authNote">One tap with your Google account. No password, nothing to remember.</p>
-    <form id="authForm" style="display:none">
-      <div id="nameRow">
-        <label for="aName">Your name</label>
-        <input type="text" id="aName" maxlength="80" placeholder="e.g. Sara Khan">
-      </div>
-      <label for="aEmail">Email</label>
-      <input type="email" id="aEmail" required maxlength="120" placeholder="you@email.com">
-      <div id="claimRow" style="display:none">
-        <label for="aClaim">Owner claim code</label>
-        <input type="text" id="aClaim" maxlength="64" placeholder="Owner only">
-      </div>
-      <button class="btn wide" type="submit" id="authBtn" style="margin-top:22px">Sign up — first website free</button>
-      <div class="msg" id="authMsg"></div>
-      <p class="note">No password needed — your account stays saved on this device. Members get 1 free website, then $0.99 per website.</p>
-    </form>
-  </div>
-</div>
+<div class="modal" id="authModal"><div class="sheet">
+<button class="closeX" id="authClose" type="button">✕</button>
+<h2>Start your free chat</h2>
+<p class="sub">Continue with Google — no password, no card. Your chats stay saved here, and a new free chat unlocks every week.</p>
+<button class="googleBtn" id="googleBtn" type="button">Continue with Google</button>
+<div id="googleOfficial"></div>
+<div class="msg" id="authMsg"></div>
+<p class="authNote">By continuing you agree to our <a href="terms.html" style="color:inherit">Terms</a> &amp; <a href="privacy.html" style="color:inherit">Privacy</a>.</p>
+</div></div>
 
-<button id="chatFab" type="button" onclick="toggleChat()"><span class="dot"></span>Chat — we reply 24/7</button>
-<div id="chatBox">
-  <div id="chatHead"><b>Cheap Website</b><span>Online — replies 24/7, usually within minutes</span></div>
-  <div id="chatMsgs"></div>
-  <div id="chatBar">
-    <input id="chatInput" placeholder="Type your message…" maxlength="2000">
-    <button id="chatSend" type="button">Send</button>
-  </div>
-</div>
+<div class="modal" id="buyModal"><div class="sheet">
+<button class="closeX" id="buyClose" type="button">✕</button>
+<h2>🪙 Buy credits</h2>
+<p class="sub" id="buySub">Your free weekly chat is used. 1 credit = 1 new chat = 1 full website.</p>
+<div class="buyPrice"><b>$1</b><span>= 1 credit · 1 credit = 1 chat</span></div><div style="display:flex;gap:9px;margin:14px 0 4px"><span class="chip">1 credit · $1</span><span class="chip">5 credits · $5</span><span class="chip">10 credits · $10</span></div>
+<ul class="buyList"><li>One full website, built in chat</li><li>Preview first — final only when you say yes</li><li>1 year free maintenance</li><li>Your free weekly chat keeps coming too</li></ul>
+<a class="bigBtn" href="https://whop.com/cheap-website/cheap-website-extra-website/" target="_blank" rel="noopener">Buy credits securely</a>
+<p class="authNote">After payment, tell us in any chat with your payment email — we open your new chat right away.</p>
+</div></div>
 
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const $ = id => document.getElementById(id);
-// Theme: white first, dark toggle.
-function setTheme(t){ document.documentElement.dataset.theme = t;
-  $('themeBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
-  try{ localStorage.setItem('fwg-theme', t); }catch(e){} }
-setTheme((()=>{ try{ return localStorage.getItem('fwg-theme') || 'light'; }catch(e){ return 'light'; } })());
-$('themeBtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-document.querySelectorAll('.nav button[data-go]').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.nav button').forEach(x => x.classList.remove('on'));
-  b.classList.add('on');
-  $(b.dataset.go).scrollIntoView({ behavior:'smooth' });
-});
-$('navChat').onclick = () => openChat();
-
-// ---------- live design preview ----------
-const PALETTES = [
-  ['Black & white','#0a0a0a','#ffffff'], ['Deep teal','#0e5f56','#ffffff'],
-  ['Royal blue','#1d4ed8','#ffffff'], ['Wine','#7f1d3a','#ffffff'],
-  ['Forest','#14532d','#ffffff'], ['Charcoal gold','#1c1917','#f5d98b'],
-  ['Soft cream','#faf7f2','#141210'], ['Blush','#f7e3e3','#3a1d1d'],
-];
-let palette = PALETTES[0];
-const sw = $('swatches');
-PALETTES.forEach((p,i) => {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'swatch' + (i===0?' on':'');
-  b.title = p[0]; b.style.background = p[1];
-  b.onclick = () => { palette = p;
-    sw.querySelectorAll('.swatch').forEach(x=>x.classList.remove('on'));
-    b.classList.add('on'); renderPreview(); };
-  sw.appendChild(b);
-});
-function renderPreview(){
-  const name = $('fBusiness').value.trim() || 'Your Business';
-  $('pvName').textContent = name;
-  $('pvUrl').textContent = name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.website';
-  $('pvHeadline').textContent = $('fHeadline').value.trim() || 'Your headline here';
-  $('pvType').textContent = $('fType').value.trim() || 'Tell customers what you do, in one clear line.';
-  $('pv').style.setProperty('--pv', palette[1]);
-  $('pv').style.setProperty('--pvfg', palette[2]);
-  const needs = [...document.querySelectorAll('#fNeeds input:checked')].map(i=>i.value);
-  $('pvSecs').innerHTML = needs.length ? '' : '<div class="pvSec"><b>Your sections</b><span>Pick sections on the left</span></div>';
-  for (const n of needs) {
-    const d = document.createElement('div'); d.className='pvSec';
-    d.innerHTML = '<b></b><span>Designed for your business</span>';
-    d.querySelector('b').textContent = n;
-    $('pvSecs').appendChild(d);
-  }
-}
-['fBusiness','fType','fHeadline'].forEach(id => $(id).addEventListener('input', renderPreview));
-document.querySelectorAll('#fNeeds input').forEach(i => i.addEventListener('change', renderPreview));
-renderPreview();
-
-// ---------- account ----------
-let account = null;
-try { account = JSON.parse(localStorage.getItem('fwg-account') || 'null'); } catch(e) {}
-function saveAccount(){ try{ localStorage.setItem('fwg-account', JSON.stringify(account)); }catch(e){} renderAccount(); }
+const $=id=>document.getElementById(id);
+const GOOGLE_CLIENT_ID='565281292622-p8g9bqq4jqfi94oemn2o8cc6atllv5r8.apps.googleusercontent.com';
+const WEEK=7*24*3600*1000;
+function setTheme(t){document.documentElement.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('cw-theme',t)}catch(e){}}
+setTheme((()=>{try{return localStorage.getItem('cw-theme')||'light'}catch(e){return 'light'}})());
+$('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('menuBtn').onclick=()=>document.body.classList.add('sideOpen');
+$('scrim').onclick=()=>document.body.classList.remove('sideOpen');
+$('logo').onclick=()=>{activeId=null;saveChats();renderAll();document.body.classList.remove('sideOpen')};
+try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('cw-ref',r)}catch(e){}
+let account=null;try{account=JSON.parse(localStorage.getItem('fwg-account')||'null')}catch(e){}
+function fmtDate(ts){return new Date(ts).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}
+function saveAccount(){try{localStorage.setItem('fwg-account',JSON.stringify(account))}catch(e){}renderAccount()}
 function renderAccount(){
-  document.body.classList.toggle('locked', !account);
-  const lb = $('lockBar'); if (lb) lb.style.display = account ? 'none' : 'flex';
-  const box = $('accountBox');
-  if (!account) {
-    box.innerHTML = '<button class="btn wide" type="button" id="openAuth">Sign up free</button>' +
-      '<p class="note" style="text-align:center">Already a member? <a href="#" id="openLogin">Log in</a></p>';
-    $('openAuth').onclick = () => openAuth('signup');
-    $('openLogin').onclick = e => { e.preventDefault(); openAuth('login'); };
-    $('quotaTitle').textContent = 'First website FREE';
-    $('quotaText').textContent = 'Sign up, design it here, see the preview, say yes — done. After that, $0.99 per website.';
-    $('requestBtn').textContent = 'Sign up & request — FREE';
-    $('hello').textContent = 'Design your website';
-    return;
-  }
-  const role = account.role === 'owner' ? 'Owner' : 'Member';
-  box.innerHTML = '<div class="who"></div><small></small>' +
-    '<button class="btn ghost wide" type="button" id="logout" style="margin-top:10px">Log out</button>';
-  box.querySelector('.who').innerHTML = '';
-  const nameSpan = document.createElement('span');
-  nameSpan.textContent = account.name || account.email;
-  const badge = document.createElement('span'); badge.className='badge'; badge.textContent = role;
-  box.querySelector('.who').append(nameSpan, badge);
-  box.querySelector('small').textContent = account.email;
-  $('logout').onclick = () => { account = null; saveAccount(); };
-  $('hello').textContent = 'Welcome' + (account.name ? ', ' + account.name.split(' ')[0] : '');
-  if (account.role === 'owner') {
-    $('quotaTitle').textContent = 'Owner account';
-    $('quotaText').textContent = 'Unlimited websites. Members get 1 free, then $0.99 each.';
-    $('requestBtn').textContent = 'Request this design';
-  } else if ((account.freeUsed || 0) < 1) {
-    $('quotaTitle').textContent = 'Your FREE website is ready';
-    $('quotaText').textContent = 'Design it, request it, see the preview, say yes — done.';
-    $('requestBtn').textContent = 'Request this design — FREE';
-  } else if ((account.credits || 0) > 0) {
-    $('quotaTitle').textContent = account.credits + ' website credit' + (account.credits>1?'s':'');
-    $('quotaText').textContent = 'Each credit builds one more website.';
-    $('requestBtn').textContent = 'Request this design — 1 credit';
-  } else {
-    $('quotaTitle').textContent = 'Next website: $0.99';
-    $('quotaText').textContent = 'Your free website is used. Each next website is just $0.99.';
-    $('requestBtn').textContent = 'Request this design — $0.99';
-  }
+ const box=$('accountBox');
+ if(!account){box.innerHTML='<button class="signBtn" type="button" id="openAuth">Continue with Google</button>';
+  $('openAuth').onclick=()=>openAuth();
+  $('buyText').textContent='1 free chat every week. Need another website sooner? Extra chats cost 1 credit ($1).';return}
+ const role=account.role==='owner'?'Owner':'Member';
+ const rb=$('refBox'); if(rb&&account.refCode){rb.style.display='block';$('refBtn').onclick=()=>{const link=location.origin+location.pathname+'?ref='+account.refCode;navigator.clipboard&&navigator.clipboard.writeText(link);$('refBtn').textContent='Copied ✓ '+account.refCode;setTimeout(()=>$('refBtn').textContent='Copy invite link',2000)}}
+ box.innerHTML='<div class="who"></div><small></small><button class="ghostBtn" type="button" id="logout">Log out</button>';
+ const n=document.createElement('span');n.textContent=account.name||account.email;
+ const b=document.createElement('span');b.className='badge';b.textContent=role;
+ box.querySelector('.who').append(n,b);box.querySelector('small').textContent=account.email;
+ $('logout').onclick=()=>{account=null;activeId=null;saveAccount();loadChats();renderAll()};
+ if(account.role==='owner')$('buyText').textContent='Owner account — unlimited chats. Members get 1 free chat every week, extra chats 1 credit.';
+ else if((account.credits||0)>0)$('buyText').textContent='🪙 '+account.credits+' credit'+(account.credits>1?'s':'')+' in your balance. 1 credit = 1 new chat.';
+ else if(account.freeUnlockAt&&Date.now()<account.freeUnlockAt)$('buyText').textContent='Free chat unlocks '+fmtDate(account.freeUnlockAt)+'. Extra chats cost 1 credit ($1).';
+ else $('buyText').textContent='Your FREE weekly chat is ready. Tap New chat to start.';
 }
-
-// ---------- chat + server link (no account needed for chat) ----------
-let sessionId;
-try {
-  sessionId = localStorage.getItem('fwg-session');
-  if (!sessionId || sessionId.length < 20) { sessionId = 'v-' + [...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
-    localStorage.setItem('fwg-session', sessionId); }
-} catch(e) { sessionId = 'v-' + Math.random().toString(36).slice(2,12); }
-const msgsEl = $('chatMsgs');
-let thread = [];
-try { thread = JSON.parse(localStorage.getItem('fwg-thread') || '[]'); } catch(e) {}
-function renderChat(){
-  msgsEl.innerHTML = '';
-  if (!thread.length) {
-    const d = document.createElement('div'); d.className='m auto';
-    d.textContent = 'Hi! Ask us anything — we reply here 24/7.';
-    msgsEl.appendChild(d);
-  }
-  for (const m of thread) {
-    const d = document.createElement('div');
-    d.className = 'm ' + (m.from || 'bro'); d.textContent = m.text;
-    msgsEl.appendChild(d);
-  }
-  msgsEl.scrollTop = msgsEl.scrollHeight;
-  try{ localStorage.setItem('fwg-thread', JSON.stringify(thread.slice(-60))); }catch(e){}
+let chats=[],activeId=null;
+function chatsKey(){return 'cw-chats-'+(account?account.email:'guest')}
+function loadChats(){try{const d=JSON.parse(localStorage.getItem(chatsKey())||'{}');chats=d.chats||[];activeId=d.activeId||null}catch(e){chats=[];activeId=null}
+ if(!chats.some(c=>c.id===activeId))activeId=chats.length?chats[0].id:null}
+function saveChats(){try{localStorage.setItem(chatsKey(),JSON.stringify({chats,activeId}))}catch(e){}}
+function activeChat(){return chats.find(c=>c.id===activeId)||null}
+function newSessionId(){return 'v-'+[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function renderChatList(){
+ const el=$('chatList');el.innerHTML='';
+ if(!chats.length){el.innerHTML='<div class="emptyChats">No chats yet.<br>Your first chat is free — start one and tell us about your business.</div>';return}
+ for(const c of chats){
+  const locked=c.lockedUntil&&Date.now()<c.lockedUntil;
+  const b=document.createElement('button');b.type='button';b.className='chatItem'+(c.id===activeId?' on':'');
+  const t=document.createElement('span');t.className='t';t.textContent=c.title||'New website chat';
+  const tag=document.createElement('span');tag.className='tag'+(locked?' lock':c.type==='free'?' free':'');
+  tag.textContent=locked?'🔒 Locked':c.type==='free'?'Free':c.type==='owner'?'Owner':'Paid';
+  b.append(t,tag);
+  b.onclick=()=>{activeId=c.id;saveChats();subscribeActive();renderAll();document.body.classList.remove('sideOpen')};
+  el.appendChild(b);
+ }
 }
-renderChat();
-let client = null, connected = false;
-const outbox = [], authWaiters = {};
+let thread=[],typing=false;
+function loadThread(){thread=[];if(activeId){try{thread=JSON.parse(localStorage.getItem('cw-thread-'+activeId)||'[]')}catch(e){}}}
+function saveThread(){if(activeId)try{localStorage.setItem('cw-thread-'+activeId,JSON.stringify(thread.slice(-80)))}catch(e){}}
+function linkify(el,text){for(const p of String(text).split(/(https?:\/\/[^\s]+)/g)){
+ if(/^https?:\/\//.test(p)){const a=document.createElement('a');a.href=p;a.target='_blank';a.rel='noopener';a.textContent=p;el.appendChild(a)}
+ else el.appendChild(document.createTextNode(p))}}
+function renderThread(){
+ const el=$('thread');el.innerHTML='';const chat=activeChat();
+ if(!chat||!thread.length){
+  const w=document.createElement('div');w.className='welcome';
+  const first=account&&account.name?', '+account.name.split(' ')[0].replace(/[<>&]/g,''):'';
+  w.innerHTML='<div class="kicker">Cheap Website — Chat Studio</div><h1>What website shall<br>we build<em>'+first+'</em>?</h1>'+
+  '<p>Tell us about your business in one message. We build your website right here in chat — preview first, and it is only final when you say <b>yes</b>.</p>'+
+  '<div class="chips"></div><div class="planRow" style="grid-template-columns:1fr;max-width:460px">'+
+  '<div class="plan dark"><div class="k">Free chat</div><div class="v">FREE</div><p>One chat every week. Build one website, chat locks, fresh free chat unlocks after 7 days.</p></div>'+
+  '</div>';
+  const chips=['💈 A salon with online bookings','🍔 A restaurant with menu & orders','🏋️ A gym with memberships','🛍️ A shop that sells online'];
+  const box=w.querySelector('.chips');
+  for(const c of chips){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;
+   b.onclick=()=>{$('composer').value='I want a website for '+c.slice(2).trim().toLowerCase()+'. ';$('composer').focus();autoGrow()};box.appendChild(b)}
+  el.appendChild(w);
+ }
+ for(const m of thread){
+  if(m.from==='auto'){const d=document.createElement('div');d.className='sysNote';d.textContent=m.text;el.appendChild(d);continue}
+  const row=document.createElement('div');row.className='msgRow'+(m.from==='visitor'?' me':'');
+  const av=document.createElement('div');av.className='avatar';
+  av.textContent=m.from==='visitor'?(account&&account.name?account.name[0].toUpperCase():'Y'):'C';
+  const bub=document.createElement('div');bub.className='bubble';linkify(bub,m.text);
+  row.append(av,bub);el.appendChild(row);
+ }
+ if(typing){const row=document.createElement('div');row.className='msgRow';
+  row.innerHTML='<div class="avatar">C</div><div class="typing"><i></i><i></i><i></i></div>';el.appendChild(row)}
+ $('scroll').scrollTop=$('scroll').scrollHeight;renderLock();
+}
+function renderLock(){
+ const chat=activeChat();const locked=chat&&chat.lockedUntil&&Date.now()<chat.lockedUntil;
+ $('lockBanner').classList.toggle('show',!!locked);
+ if(locked)$('lockText').textContent='Your website from this chat is done. This chat unlocks '+fmtDate(chat.lockedUntil)+' with a fresh free chat — or buy a new chat now.';
+ $('composer').disabled=!!locked;$('sendBtn').disabled=!!locked;
+ $('composer').placeholder=locked?'This chat is locked until '+fmtDate(chat.lockedUntil)+'…':'Describe your business… e.g. I run a salon in Dubai, I need bookings online';
+}
+function renderAll(){renderAccount();renderChatList();loadThread();renderThread()}
+let client=null,connected=false,subscribed=null;const outbox=[],authWaiters={};
 function connect(){
-  if (typeof mqtt === 'undefined') { setTimeout(connect, 1500); return; }
-  client = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
-    clientId: 'fwg-' + sessionId, reconnectPeriod: 4000, connectTimeout: 15000 });
-  client.on('connect', () => {
-    connected = true;
-    client.subscribe('fwg1/out/' + sessionId, { qos:1 });
-    while (outbox.length) { const [t,p] = outbox.shift(); client.publish(t, p, { qos:1 }); }
-  });
-  client.on('close', () => connected = false);
-  client.on('message', (topic, buf) => {
-    try {
-      const data = JSON.parse(buf.toString());
-      if (topic.startsWith('fwg1/authout/')) {
-        const reqId = topic.split('/')[2];
-        if (authWaiters[reqId]) { authWaiters[reqId](data); delete authWaiters[reqId]; }
-        return;
-      }
-      if (Array.isArray(data.messages) && data.messages.length) { thread = data.messages; renderChat(); }
-    } catch(e) {}
-  });
+ if(typeof mqtt==='undefined'){setTimeout(connect,1500);return}
+ client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'cw-'+Math.random().toString(36).slice(2,12),reconnectPeriod:4000,connectTimeout:15000});
+ client.on('connect',()=>{connected=true;subscribed=null;subscribeActive();
+  while(outbox.length){const[t,p]=outbox.shift();client.publish(t,p,{qos:1})}});
+ client.on('close',()=>connected=false);
+ client.on('message',(topic,buf)=>{try{
+  const data=JSON.parse(buf.toString());
+  if(topic.startsWith('fwg1/authout/')){const reqId=topic.split('/')[2];
+   if(authWaiters[reqId]){authWaiters[reqId](data);delete authWaiters[reqId]}return}
+  if(topic==='fwg1/out/'+activeId&&Array.isArray(data.messages)&&data.messages.length){
+   thread=data.messages;typing=false;saveThread();renderThread();
+   const chat=activeChat();
+   if(chat&&thread.some(m=>/🔒|WEBSITE DONE/i.test(m.text||''))&&!chat.lockedUntil){
+    chat.lockedUntil=Date.now()+WEEK;saveChats();renderChatList();renderLock()}
+  }}catch(e){}});
 }
-connect();
-function publish(topic, payload){
-  const raw = JSON.stringify(payload);
-  if (client && connected) client.publish(topic, raw, { qos:1 });
-  else outbox.push([topic, raw]);
+function subscribeActive(){
+ if(!client||!connected||!activeId)return;
+ if(subscribed&&subscribed!==activeId)client.unsubscribe('fwg1/out/'+subscribed);
+ client.subscribe('fwg1/out/'+activeId,{qos:1});subscribed=activeId;
 }
-function authRequest(data){
-  return new Promise((resolve, reject) => {
-    const reqId = 'r-' + [...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
-    const timer = setTimeout(() => { delete authWaiters[reqId];
-      reject(new Error('Connection is slow — please try again in a few seconds.')); }, 20000);
-    authWaiters[reqId] = res => { clearTimeout(timer); resolve(res); };
-    const sub = () => {
-      if (client && connected) {
-        client.subscribe('fwg1/authout/' + reqId, { qos:1 }, () =>
-          client.publish('fwg1/auth/' + reqId, JSON.stringify(data), { qos:1 }));
-      } else setTimeout(sub, 600);
-    };
-    sub();
-  });
+function publish(topic,payload){const raw=JSON.stringify(payload);
+ if(client&&connected)client.publish(topic,raw,{qos:1});else outbox.push([topic,raw])}
+function authRequest(data){return new Promise((resolve,reject)=>{
+ const reqId='r-'+[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ const timer=setTimeout(()=>{delete authWaiters[reqId];reject(new Error('Connection is slow — try again in a few seconds.'))},20000);
+ authWaiters[reqId]=res=>{clearTimeout(timer);resolve(res)};
+ const sub=()=>{if(client&&connected)client.subscribe('fwg1/authout/'+reqId,{qos:1},()=>
+  client.publish('fwg1/auth/'+reqId,JSON.stringify(data),{qos:1}));else setTimeout(sub,600)};
+ sub();
+})}
+let pendingFirstMessage=null;
+async function startNewChat(firstText){
+ if(!account){pendingFirstMessage=firstText||null;openAuth();return}
+ const btn=$('newChatBtn');btn.disabled=true;btn.style.opacity=.6;
+ try{
+  const preId=newSessionId();
+  const res=await authRequest({action:'newchat',email:account.email,token:account.token,chatId:preId});
+  if(!res.ok){
+   if(res.error==='payment_required'){account.freeUnlockAt=res.freeUnlockAt;saveAccount();
+    $('buySub').textContent='Your free weekly chat is used — it unlocks '+fmtDate(res.freeUnlockAt)+'. One extra chat builds one more full website now.';
+    openBuy();return}
+   throw new Error(res.error||'Please log in again.')}
+  account.credits=res.credits;account.freeUnlockAt=res.freeUnlockAt;saveAccount();
+  const chat={id:preId,title:'New website chat',type:res.type,created:Date.now(),lockedUntil:0};
+  chats.unshift(chat);activeId=chat.id;thread=[];saveChats();subscribeActive();renderAll();
+  document.body.classList.remove('sideOpen');
+  if(firstText)sendMessage(firstText);else $('composer').focus();
+ }catch(e){alert(e.message)}
+ finally{btn.disabled=false;btn.style.opacity=1}
 }
-async function sha256(text){
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+$('newChatBtn').onclick=()=>startNewChat();
+function openBuy(){$('buyModal').classList.add('open')}
+$('buyBtn').onclick=openBuy;$('lockBuy').onclick=openBuy;
+$('buyClose').onclick=()=>$('buyModal').classList.remove('open');
+$('buyModal').addEventListener('click',e=>{if(e.target===$('buyModal'))$('buyModal').classList.remove('open')});
+function sendMessage(text){
+ const chat=activeChat();if(!chat)return;
+ if(!chat.title||chat.title==='New website chat'){chat.title=text.slice(0,42);saveChats();renderChatList()}
+ thread.push({from:'visitor',text});
+ if(thread.filter(m=>m.from==='visitor').length===1)
+  thread.push({from:'auto',text:'Thanks! We reply here 24/7, usually within a few minutes.'});
+ typing=true;saveThread();renderThread();
+ publish('fwg1/in/'+chat.id,{sessionId:chat.id,text,kind:'chat',
+  mid:'m-'+Math.random().toString(36).slice(2,12),ts:Date.now(),
+  name:account?account.name||'':'',email:account?account.email:'',token:account?account.token:'',contact:account?account.email:''});
+ setTimeout(()=>{if(typing){typing=false;renderThread()}},45000);
 }
-function sendChat(text, extra){
-  const payload = Object.assign({ sessionId, text, kind:'chat',
-    mid:'m-' + Math.random().toString(36).slice(2,12), ts:Date.now() }, extra || {});
-  thread.push({ from:'visitor', text });
-  if (thread.filter(m=>m.from==='visitor').length === 1)
-    thread.push({ from:'auto', text:'Thanks for reaching out! Your message is with us — we reply here 24/7, usually within a few minutes.' });
-  renderChat();
-  publish('fwg1/in/' + sessionId, payload);
+function autoGrow(){const c=$('composer');c.style.height='auto';c.style.height=Math.min(c.scrollHeight,150)+'px'}
+$('composer').addEventListener('input',autoGrow);
+$('composer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitComposer()}});
+$('sendBtn').onclick=submitComposer;
+function submitComposer(){
+ const text=$('composer').value.trim();if(!text)return;
+ $('composer').value='';autoGrow();
+ if(!account){pendingFirstMessage=text;openAuth();return}
+ const chat=activeChat();
+ if(!chat){startNewChat(text);return}
+ if(chat.lockedUntil&&Date.now()<chat.lockedUntil){openBuy();return}
+ sendMessage(text);
 }
-function openChat(){ $('chatBox').classList.add('open'); $('chatInput').focus(); renderChat(); }
-function toggleChat(){ if (!account) { openAuth('signup'); return; } $('chatBox').classList.toggle('open'); renderChat(); }
-const chatInput = $('chatInput');
-function sendFromInput(){ const t = chatInput.value.trim(); if(!t) return; chatInput.value=''; sendChat(t); }
-$('chatSend').onclick = sendFromInput;
-chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendFromInput(); });
-
-// ---------- auth UI ----------
-let authMode = 'signup', pendingDesign = false;
-function openAuth(mode){
-  authMode = mode;
-  $('authModal').classList.add('open');
-  $('tabSignup').classList.toggle('on', mode==='signup');
-  $('tabLogin').classList.toggle('on', mode==='login');
-  $('nameRow').style.display = mode==='signup' ? 'block' : 'none';
-  $('authTitle').textContent = mode==='signup' ? 'Create your account' : 'Welcome back';
-  $('authBtn').textContent = mode==='signup' ? 'Sign up — first website free' : 'Log in';
-  $('authMsg').className = 'msg';
-  updateClaimRow();
+function openAuth(){$('authModal').classList.add('open');initGoogle()}
+$('authClose').onclick=()=>$('authModal').classList.remove('open');
+$('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))$('authModal').classList.remove('open')});
+let googleReady=false;
+function initGoogle(){
+ if(googleReady||typeof google==='undefined'||!google.accounts)return;
+ google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogleCredential});
+ const holder=$('googleOfficial');
+ if(holder&&!holder.children.length){$('googleBtn').style.display='none';
+  google.accounts.id.renderButton(holder,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'pill',width:320})}
+ googleReady=true;
 }
-async function updateClaimRow(){
-  const email = $('aEmail').value.trim().toLowerCase();
-  const hash = email ? await sha256(email) : '';
-  $('claimRow').style.display =
-    (authMode==='signup' && hash === '69fc5bc41498cf8773a07dc9d85050df12e6a71ffb4790e1ab717e677e6545fe') ? 'block' : 'none';
+$('googleBtn').onclick=()=>{initGoogle();if(typeof google!=='undefined')google.accounts.id.prompt()};
+async function onGoogleCredential(resp){
+ const msg=$('authMsg');msg.className='msg';
+ try{
+  const res=await authRequest({action:'google',idToken:resp.credential,ref:(()=>{try{return localStorage.getItem('cw-ref')||''}catch(e){return ''}})()});
+  if(!res.ok)throw new Error(res.error||'Google sign-in failed.');
+  account={email:res.email,name:res.name,token:res.token,role:res.role,credits:res.credits,freeUnlockAt:res.freeUnlockAt||0,refCode:res.refCode||'',referrals:res.referrals||0};
+  $('authModal').classList.remove('open');
+  saveAccount();loadChats();subscribeActive();renderAll();
+  const first=pendingFirstMessage;pendingFirstMessage=null;
+  if(first)startNewChat(first);else if(!chats.length)startNewChat();
+ }catch(e){msg.textContent=e.message;msg.className='msg err'}
 }
-$('aEmail').addEventListener('input', updateClaimRow);
-$('tabSignup').onclick = () => openAuth('signup');
-$('tabLogin').onclick = () => { openAuth('signup');
-  const m = $('authMsg');
-  m.textContent = 'Your account stays saved on the device you signed up on. On a new device, sign up with the same email is not needed — chat with us and we will restore your account.';
-  m.className = 'msg ok'; };
-$('authClose').onclick = () => $('authModal').classList.remove('open');
-$('authForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const btn = $('authBtn'), msg = $('authMsg');
-  btn.disabled = true; msg.className = 'msg';
-  try {
-    const email = $('aEmail').value.trim().toLowerCase();
-    const passHash = '';
-    const res = await authRequest({ action: authMode, email, passHash,
-      name: $('aName').value.trim(), claimCode: $('aClaim').value.trim() });
-    if (!res.ok) throw new Error(res.error || 'Something went wrong.');
-    account = res; saveAccount();
-    $('authModal').classList.remove('open');
-    sendChat((authMode==='signup' ? 'I just signed up' : 'I logged in') +
-      ' as ' + email + ' (' + (res.role === 'owner' ? 'Owner' : 'Member') + ').',
-      { kind:'account', name: res.name || '', contact: email });
-    if (pendingDesign) { pendingDesign = false; $('designForm').requestSubmit(); }
-  } catch(err) {
-    msg.textContent = err.message; msg.className = 'msg err';
-  } finally { btn.disabled = false; }
-});
-
-// ---------- projects ----------
-let projects = [];
-try { projects = JSON.parse(localStorage.getItem('fwg-projects') || '[]'); } catch(e) {}
-function renderProjects(){
-  const el = $('projectList');
-  if (!projects.length) { el.innerHTML = '<p class="note">No websites yet. Design your first one above — it\'s free.</p>'; return; }
-  el.innerHTML = '';
-  for (const p of projects.slice().reverse()) {
-    const d = document.createElement('div'); d.className='project';
-    const left = document.createElement('div');
-    const b = document.createElement('b'); b.textContent = p.business;
-    const sub = document.createElement('p');
-    sub.textContent = p.plan + ' · requested ' + new Date(p.ts).toLocaleDateString();
-    left.append(b, sub);
-    const right = document.createElement('div');
-    const st = document.createElement('span'); st.className='status'; st.textContent = p.status;
-    right.appendChild(st);
-    if (p.status !== 'Done — live') {
-      const yes = document.createElement('button');
-      yes.className='btn'; yes.style.marginLeft='10px'; yes.textContent = 'Say YES — make it final';
-      yes.onclick = () => {
-        p.status = 'Done — live';
-        try{ localStorage.setItem('fwg-projects', JSON.stringify(projects)); }catch(e){}
-        renderProjects();
-        sendChat('YES — I approve the preview for ' + p.business + '. Please make it final and live.',
-          { kind:'approval', business:p.business });
-        openChat();
-      };
-      right.appendChild(yes);
-    }
-    d.append(left, right);
-    el.appendChild(d);
-  }
+async function refreshStatus(){
+ if(!account)return;
+ try{const res=await authRequest({action:'status',email:account.email,token:account.token});
+  if(res.ok){account.credits=res.credits;account.freeUnlockAt=res.freeUnlockAt||0;account.refCode=res.refCode||account.refCode;account.referrals=res.referrals||0;saveAccount()}}catch(e){}
 }
-renderProjects();
-
-// ---------- design request ----------
-$('designForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  if ($('fWebsite').value) return;
-  const msg = $('formMsg'); msg.className='msg';
-  if (!account) { pendingDesign = true; openAuth('signup'); return; }
-  const btn = $('requestBtn'); btn.disabled = true;
-  try {
-    const use = await authRequest({ action:'use', email:account.email, token:account.token });
-    if (!use.ok) {
-      if (use.error === 'payment_required') {
-        msg.innerHTML = 'Your free website is used. This next website is <b>$0.99</b> — ' +
-          'pay securely here: <a href="https://whop.com/cheap-website/cheap-website-extra-website/" target="_blank" rel="noopener"><b>Pay $0.99</b></a>, then tell us in chat with your payment email and we open your credit right away.';
-        msg.className = 'msg err';
-        sendChat('I want another website for ' + $('fBusiness').value.trim() +
-          '. Please send me the $0.99 payment link.', { kind:'payment', business:$('fBusiness').value.trim(),
-          name:account.name || '', contact:account.email });
-        openChat();
-        return;
-      }
-      throw new Error(use.error || 'Please log in again.');
-    }
-    account.freeUsed = use.freeUsed; account.credits = use.credits; account.websites = use.websites;
-    saveAccount();
-    const business = $('fBusiness').value.trim();
-    const needs = [...document.querySelectorAll('#fNeeds input:checked')].map(i=>i.value);
-    const plan = use.used === 'free' ? 'FREE website' : use.used === 'owner' ? 'Owner website' : '$0.99 website (credit)';
-    const lines = [
-      'WEBSITE DESIGN REQUEST (' + plan + ')',
-      'Account: ' + account.email + ' (' + (account.role==='owner'?'Owner':'Member') + ')',
-      'Business: ' + business,
-      $('fType').value.trim() ? 'What we do: ' + $('fType').value.trim() : '',
-      $('fHeadline').value.trim() ? 'Headline: ' + $('fHeadline').value.trim() : '',
-      'Colour: ' + palette[0],
-      needs.length ? 'Sections: ' + needs.join(', ') : '',
-      'Contact: ' + $('fContact').value.trim(),
-      $('fMore').value.trim() ? 'More: ' + $('fMore').value.trim() : '',
-      'Please build the preview and send the link here. I will say YES if I love it.',
-    ].filter(Boolean);
-    sendChat(lines.join('\n'), { kind:'requirements', name:account.name || '',
-      business, contact:$('fContact').value.trim() });
-    projects.push({ business, plan, status:'Preview being built', ts:Date.now() });
-    try{ localStorage.setItem('fwg-projects', JSON.stringify(projects)); }catch(e){}
-    renderProjects();
-    msg.textContent = 'Request sent! We are building your preview — the link will arrive in chat. Say YES there and it goes live.';
-    msg.className = 'msg ok';
-    openChat();
-    $('projects').scrollIntoView({ behavior:'smooth' });
-  } catch(err) {
-    msg.textContent = err.message; msg.className = 'msg err';
-  } finally { btn.disabled = false; renderAccount(); }
-});
-// Continue with Google (needs the owner's Google OAuth client ID).
-const GOOGLE_CLIENT_ID = '565281292622-p8g9bqq4jqfi94oemn2o8cc6atllv5r8.apps.googleusercontent.com';
-let googleReady = false;
-if (GOOGLE_CLIENT_ID) {
-  const gs = document.createElement('script');
-  gs.src = 'https://accounts.google.com/gsi/client';
-  gs.onload = () => {
-    google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: async resp => {
-      try {
-        const res = await authRequest({ action:'google', idToken: resp.credential });
-        if (!res.ok) throw new Error(res.error || 'Google sign-in failed.');
-        account = res; saveAccount();
-        $('authModal').classList.remove('open');
-        sendChat('I signed in with Google as ' + res.email +
-          ' (' + (res.role==='owner'?'Owner':'Member') + ').',
-          { kind:'account', name:res.name || '', contact:res.email });
-        if (pendingDesign) { pendingDesign = false; $('designForm').requestSubmit(); }
-      } catch(err) {
-        const m = $('authMsg'); m.textContent = err.message; m.className = 'msg err';
-      }
-    }});
-    googleReady = true;
-    const holder = document.createElement('div');
-    holder.id = 'googleOfficial';
-    holder.style.cssText = 'display:flex;justify-content:center;margin-top:12px';
-    $('googleBtn').after(holder);
-    $('googleBtn').style.display='none'; google.accounts.id.renderButton(holder, { theme:'outline', size:'large', shape:'pill', text:'continue_with', width:320 });
-  };
-  document.head.appendChild(gs);
-}
-$('googleBtn').onclick = () => {
-  if (googleReady) { google.accounts.id.prompt(); return; }
-  const m = $('authMsg');
-  m.textContent = 'Google sign-in is being switched on right now — try again in a little while.';
-  m.className = 'msg ok';
-};
-$('heroStart').onclick = () => { if (!account) { openAuth(); return; } document.getElementById('studio').scrollIntoView({behavior:'smooth'}); };
-$('lockSignup').onclick = () => openAuth();
-$('heroChat').onclick = () => { if (!account) { openAuth(); return; } $('chatFab').click(); };
-const fc = $('footChat'); if (fc) fc.onclick = e => { e.preventDefault(); $('chatFab').click(); };
-renderAccount();
-
-// ---------- app page router ----------
-const PAGE_TITLES={home:'Your first website is on us.',studio:'Design studio',projects:'My websites',pricing:'Pricing',chat:'Chat with us'};
-function showPage(name){
-  if(!PAGE_TITLES[name]) name='home';
-  document.querySelectorAll('.page').forEach(el=>el.classList.toggle('on',el.dataset.page===name));
-  document.querySelectorAll('.nav button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===name));
-  $('navChat').classList.toggle('on',name==='chat');
-  document.body.classList.toggle('onChat',name==='chat');
-  const hello=$('hello'); if(hello && !account) hello.textContent=PAGE_TITLES[name];
-  if(name==='chat'){ const box=$('chatBox'); $('chatSlot').appendChild(box); box.classList.add('open'); }
-  try{ history.replaceState(null,'','#'+name); }catch(e){}
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('.nav button[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));
-$('navChat').onclick=()=>{ if(!account){ openAuth(); return; } showPage('chat'); };
-const _heroStart=$('heroStart'); if(_heroStart) _heroStart.onclick=()=>{ if(!account){ openAuth(); return; } showPage('studio'); };
-window.toggleChat=()=>{ if(!account){ openAuth('signup'); return; } showPage('chat'); };
-window.openChat=()=>showPage('chat');
-
-document.querySelector('.logo').onclick=()=>showPage('home');
-document.querySelectorAll('.footCols a').forEach(a=>{const href=a.getAttribute('href')||'';
- if(href==='#studio')a.onclick=e=>{e.preventDefault();showPage('studio')};
- if(href==='#mine')a.onclick=e=>{e.preventDefault();showPage('projects')};
- if(href==='#pricing')a.onclick=e=>{e.preventDefault();showPage('pricing')};
-});
-showPage((location.hash||'#home').slice(1));
+loadChats();renderAll();connect();refreshStatus();
+setInterval(renderLock,60000);
 </script>
-</body>
-</html>
+</body></html>
