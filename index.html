@@ -250,7 +250,30 @@ html[data-theme="dark"] .msgRow.me .bubble{background:#2e241b;color:#faf6ef}
 .thinkSteps li.done::before{content:'✓';color:#16a34a}
 @keyframes spin{to{transform:rotate(360deg)}}
 .tokenNote{font-size:11.5px;color:var(--muted);margin-top:6px}
-</style></head>
+
+/* SIDEBAR COMPACT PRO */
+.buyBox{padding:14px 2px}
+.buyBox b{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#d6c9b8}
+.buyBox p{font-size:13px;line-height:1.55;margin:6px 0 10px}
+.buyBtn{background:transparent;border:1px solid #4a3826;color:#faf6ef;padding:10px 14px;border-radius:12px;font-size:13.5px;font-weight:650;width:100%}
+.buyBtn:hover{background:#2a211a;border-color:#d97706}
+
+/* MATTE BLACK CLAUDE CODE */
+html[data-theme="dark"]{--bg:#0c0c0c;--panel:#161616;--fg:#ececec;--muted:#9a9a9a;--line:#262626;--soft:#1d1d1d}
+html[data-theme="dark"] .main{background:#0c0c0c}
+html[data-theme="dark"] .sidebar{background:#101010;border-right:1px solid #222}
+html[data-theme="dark"] .topbar{background:rgba(12,12,12,.88);border-bottom:1px solid #222}
+html[data-theme="dark"] .composer{background:#161616;border-color:#2c2c2c;box-shadow:0 16px 48px rgba(0,0,0,.5)}
+html[data-theme="dark"] .composer:focus-within{border-color:#3d3d3d}
+html[data-theme="dark"] .msgRow.me .bubble{background:#262626;color:#ececec}
+html[data-theme="dark"] .chip{background:#161616;border-color:#2c2c2c;color:#ececec}
+html[data-theme="dark"] .chip:hover{border-color:#d97706}
+html[data-theme="dark"] .plan{background:#141414;border-color:#262626}
+html[data-theme="dark"] .thinkBox{background:#141414;border-color:#262626}
+html[data-theme="dark"] .sendBtn{background:#ececec!important;color:#0c0c0c!important}
+html[data-theme="dark"] .welcome h1 em{color:#e08a3c;-webkit-text-fill-color:#e08a3c}
+.logo{display:flex;gap:11px;align-items:center}.logoMark{flex:0 0 34px;line-height:0}.logoMark svg{border:1px solid #2c2c2c;border-radius:12px}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23161616'/%3E%3Ctext x='24' y='32' font-family='Arial' font-size='24' font-weight='bold' fill='%23ececec' text-anchor='middle'%3EC%3C/text%3E%3Ccircle cx='37' cy='35' r='3.2' fill='%23e08a3c'/%3E%3C/svg%3E"></head>
 <body>
 <div class="app">
 <div class="scrim" id="scrim"></div>
@@ -312,7 +335,7 @@ const $=id=>document.getElementById(id);
 const GOOGLE_CLIENT_ID='565281292622-p8g9bqq4jqfi94oemn2o8cc6atllv5r8.apps.googleusercontent.com';
 const WEEK=7*24*3600*1000;
 function setTheme(t){document.documentElement.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('cw-theme',t)}catch(e){}}
-setTheme((()=>{try{return localStorage.getItem('cw-theme')||'light'}catch(e){return 'light'}})());
+setTheme((()=>{try{return localStorage.getItem('cw-theme')||'dark'}catch(e){return 'light'}})());
 $('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('menuBtn').onclick=()=>document.body.classList.add('sideOpen');
 $('scrim').onclick=()=>document.body.classList.remove('sideOpen');
@@ -562,8 +585,8 @@ renderChatList=function(){_renderChatList();
  const q=($('chatSearch')?.value||'').toLowerCase();
  document.querySelectorAll('.chatItem').forEach((el,i)=>{const c=chats[i];if(!c)return;
   el.style.display=(!q||(c.title||'').toLowerCase().includes(q))?'':'none';
-  if(!el.querySelector('.chatMenu')){const b=document.createElement('button');b.className='chatMenu';b.textContent='⋯';b.title='Rename / delete';
-   b.onclick=e=>{e.stopPropagation();const act=prompt('Type R to rename, D to delete this chat:','R');
+  if(!el.querySelector('.chatMenu')){const b=document.createElement('button');b.className='chatMenu';b.textContent='⋯';b.title='Rename';
+   b.onclick=e=>{e.stopPropagation();const act='R';
     if(!act)return;
     if(act.toUpperCase()==='D'){if(confirm('Delete this chat from your list?')){chats=chats.filter(x=>x.id!==c.id);saveChats();renderChatList()}}
     else{const t=prompt('New name:',c.title);if(t){c.title=t.slice(0,60);saveChats();renderChatList()}}};
