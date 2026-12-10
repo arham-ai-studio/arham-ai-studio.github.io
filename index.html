@@ -154,6 +154,18 @@ html[data-theme="dark"] .chip{background:linear-gradient(180deg,#241407,#1a0f06)
 .pack{border:1px solid rgba(255,140,40,.35)!important;border-radius:16px}
 @keyframes floatIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .welcome,.msgRow{animation:floatIn .45s ease both}
+
+/* CLAUDE POLISH */
+.welcome h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.02em}
+.msgRow{gap:14px;margin:22px 0}
+.msgRow:not(.me) .bubble{background:transparent;border:0;box-shadow:none;padding:4px 2px;font-size:16px}
+.msgRow.me .bubble{border-radius:22px;padding:12px 18px;font-size:15.5px}
+.avatar{width:32px;height:32px;border-radius:50%;font-size:13px}
+.thread{max-width:760px}
+.composer{border-radius:28px;padding:10px 10px 10px 22px}
+.sidebar{padding:22px 16px}
+.chatItem{padding:11px 13px;font-size:14px}
+.topbar{border-bottom:1px solid rgba(255,140,40,.10)}
 </style></head>
 <body>
 <div class="app">
@@ -223,6 +235,11 @@ $('logo').onclick=()=>{activeId=null;saveChats();renderAll();document.body.class
 try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('cw-ref',r)}catch(e){}
 let account=null;try{account=JSON.parse(localStorage.getItem('fwg-account')||'null')}catch(e){}
 function fmtDate(ts){return new Date(ts).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}
+async function syncChats(){if(!account)return;try{const res=await authRequest({action:'chats',email:account.email,token:account.token});
+ if(res&&res.ok&&Array.isArray(res.chats)){const local=loadChats();const ids=new Set(local.map(c=>c.id));
+  res.chats.forEach(sc=>{try{localStorage.setItem('cw-thread-'+sc.id,JSON.stringify(sc.messages.map(m=>({from:m.from==='visitor'?'me':'ai',text:m.text}))))}catch(e){}
+   if(!ids.has(sc.id))local.unshift({id:sc.id,title:sc.title,type:account.role==='owner'?'owner':'free',lockedUntil:sc.lockedUntil||0,created:sc.updated||Date.now()})});
+  saveChats(local);renderChats()}}catch(e){}}
 function saveAccount(){try{localStorage.setItem('fwg-account',JSON.stringify(account))}catch(e){}renderAccount()}
 function renderAccount(){
  const box=$('accountBox');
