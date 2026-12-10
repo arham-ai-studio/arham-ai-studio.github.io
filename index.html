@@ -416,7 +416,7 @@ body{background:#111!important}
 .welcome h1{font-size:28px!important;font-weight:600!important}
 .composerBox{border-radius:999px!important;max-width:760px;margin:0 auto}
 #composer::placeholder{color:#888}
-</style></head>
+</style><style id="small-ui">body{font-size:14px!important}.welcome h1{font-size:22px!important}.welcome::before{width:52px;height:52px;font-size:26px}.composerBox{max-width:640px;padding:6px!important}button{font-size:13px!important}</style></head>
 <body>
 <div class="app">
 <div class="scrim" id="scrim"></div>
@@ -805,7 +805,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
   if(b.dataset.skill){const c=$('composer');c.value=b.dataset.skill;c.focus();autoGrow();return}
   const fi=$('fileInput');fi.accept=b.dataset.kind;fi.click()});
  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.classList.remove('open')});
-});
+})();
 </script>
 <div id="callOverlay"><div id="callOrb">●</div><div id="callStatus">Voice chat</div><div id="callText">Speak — I will listen, reply, and speak back.</div><button id="callEnd" type="button">End call</button></div>
 
