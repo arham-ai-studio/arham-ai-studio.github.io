@@ -241,6 +241,12 @@ img,svg{max-width:100%}
 .footBase{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
 @media(max-width:1000px){.hero{grid-template-columns:1fr;padding:34px 24px}.heroCard{transform:none}}
 @media(max-width:560px){.footCols{grid-template-columns:1fr}.heroCtas .btn{width:100%}.hcTitle{font-size:30px}}
+
+.lockBar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;color:#0a0a0a;border:2px solid #0a0a0a;border-radius:10px;padding:18px 22px;margin-bottom:20px;box-shadow:7px 7px 0 #0a0a0a}
+.lockBar b{font-family:Georgia,serif;font-weight:400;font-size:22px}
+.lockBar span{color:#555;flex:1;min-width:220px}
+body.locked .marquee,body.locked .cards,body.locked .panel,body.locked .foot{filter:blur(5px);pointer-events:none;user-select:none}
+body.locked #chatFab{opacity:.45}
 </style>
 </head>
 <body>
@@ -293,6 +299,11 @@ img,svg{max-width:100%}
         <div class="hcBadge">APPROVED BY YOU ✓</div>
       </div>
     </section>
+    <div class="lockBar" id="lockBar">
+      <b>Sign up first — it's free.</b>
+      <span>Continue with Google to unlock the design studio, your websites and live chat. Nothing works before signup.</span>
+      <button class="btn" id="lockSignup" type="button">Continue with Google</button>
+    </div>
     <div class="marquee" aria-hidden="true"><div class="marqueeTrack">
       <span>FIRST WEBSITE FREE</span><i>✦</i><span>THEN $1 PER WEBSITE</span><i>✦</i><span>PREVIEW BEFORE YOU SAY YES</span><i>✦</i><span>CHAT 24/7</span><i>✦</i>
       <span>FIRST WEBSITE FREE</span><i>✦</i><span>THEN $1 PER WEBSITE</span><i>✦</i><span>PREVIEW BEFORE YOU SAY YES</span><i>✦</i><span>CHAT 24/7</span><i>✦</i>
@@ -621,7 +632,7 @@ function sendChat(text, extra){
   publish('fwg1/in/' + sessionId, payload);
 }
 function openChat(){ $('chatBox').classList.add('open'); $('chatInput').focus(); renderChat(); }
-function toggleChat(){ $('chatBox').classList.toggle('open'); renderChat(); }
+function toggleChat(){ if (!account) { openAuth('signup'); return; } $('chatBox').classList.toggle('open'); renderChat(); }
 const chatInput = $('chatInput');
 function sendFromInput(){ const t = chatInput.value.trim(); if(!t) return; chatInput.value=''; sendChat(t); }
 $('chatSend').onclick = sendFromInput;
@@ -793,8 +804,9 @@ $('googleBtn').onclick = () => {
   m.textContent = 'Google sign-in is being switched on right now — try again in a little while.';
   m.className = 'msg ok';
 };
-$('heroStart').onclick = () => document.getElementById('studio').scrollIntoView({behavior:'smooth'});
-$('heroChat').onclick = () => $('chatFab').click();
+$('heroStart').onclick = () => { if (!account) { openAuth(); return; } document.getElementById('studio').scrollIntoView({behavior:'smooth'}); };
+$('lockSignup').onclick = () => openAuth();
+$('heroChat').onclick = () => { if (!account) { openAuth(); return; } $('chatFab').click(); };
 const fc = $('footChat'); if (fc) fc.onclick = e => { e.preventDefault(); $('chatFab').click(); };
 renderAccount();
 </script>
