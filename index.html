@@ -306,7 +306,7 @@ $('fileInput').onchange=()=>{const f=$('fileInput').files[0];if(!f)return;
  else{const r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f)}};
 $('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){alert('Voice input is not supported in this browser — try Chrome.');return}
- const rec=new SR();rec.lang='en-US';rec.interimResults=false;$('micBtn').textContent='●';
+ toast('Listening… speak now');const rec=new SR();rec.lang='en-US';rec.interimResults=false;$('micBtn').textContent='●';
  rec.onresult=e=>{$('composer').value+=e.results[0][0].transcript;$('micBtn').textContent='Mic';autoGrow()};
  rec.onerror=()=>$('micBtn').textContent='Mic';rec.onend=()=>$('micBtn').textContent='Mic';rec.start()};
 const _renderChatList=renderChatList;
@@ -400,7 +400,7 @@ function renderThread(){
   const chips=['💈 A salon with online bookings','🍔 A restaurant with menu & orders','🏋️ A gym with memberships','🛍️ A shop that sells online'];
   const box=w.querySelector('.chips');
   for(const c of chips){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;
-   b.onclick=()=>{$('composer').value='I want a website for '+c.slice(2).trim().toLowerCase()+'. ';$('composer').focus();autoGrow()};box.appendChild(b)}
+   b.onclick=()=>{$('composer').value='I want a website for '+c.replace(/^[^A-Za-z]+/,'').trim().toLowerCase()+'. ';$('composer').focus();autoGrow()};box.appendChild(b)}
   el.appendChild(w);
  }
  for(const m of thread){
@@ -514,6 +514,10 @@ function submitComposer(){
  if(chat.lockedUntil&&Date.now()<chat.lockedUntil){openBuy();return}
  sendMessage(text);
 }
+function toast(msg){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';
+   t.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#171310;color:#faf6ef;padding:12px 20px;border-radius:999px;font-size:14px;z-index:200;box-shadow:0 16px 40px rgba(0,0,0,.3);transition:.25s';
+   document.body.appendChild(t)}t.textContent=msg;t.style.opacity='1';
+   clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity='0',2600)}
 function openAuth(){$('authModal').classList.add('open');initGoogle()}
 $('authClose').onclick=()=>$('authModal').classList.remove('open');
 $('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))$('authModal').classList.remove('open')});
