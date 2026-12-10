@@ -334,8 +334,8 @@ html[data-theme="dark"] .welcome h1 em{color:#e08a3c;-webkit-text-fill-color:#e0
 const $=id=>document.getElementById(id);
 const GOOGLE_CLIENT_ID='565281292622-p8g9bqq4jqfi94oemn2o8cc6atllv5r8.apps.googleusercontent.com';
 const WEEK=7*24*3600*1000;
-function setTheme(t){document.documentElement.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('cw-theme',t)}catch(e){}}
-setTheme((()=>{try{return localStorage.getItem('cw-theme')||'dark'}catch(e){return 'light'}})());
+function setTheme(t){document.documentElement.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('cw-theme2',t)}catch(e){}}
+setTheme((()=>{try{return localStorage.getItem('cw-theme2')||'dark'}catch(e){return 'light'}})());
 $('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('menuBtn').onclick=()=>document.body.classList.add('sideOpen');
 $('scrim').onclick=()=>document.body.classList.remove('sideOpen');
