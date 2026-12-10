@@ -237,6 +237,19 @@ html[data-theme="dark"] .msgRow.me .bubble{background:#2e241b;color:#faf6ef}
 .badge{background:#f59e0b;color:#1c1206}
 .bigBtn{background:#171310!important;color:#faf6ef!important;box-shadow:none}
 .modalCard{box-shadow:0 30px 80px rgba(30,20,5,.25)}
+
+.thinkBox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 18px;min-width:min(340px,80vw)}
+.thinkHead{font-weight:700;font-size:14px;color:var(--fg)}
+.thinkHead .dots::after{content:'';animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.thinkSteps{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px;color:var(--muted)}
+.thinkSteps li{padding:3px 0 3px 24px;position:relative}
+.thinkSteps li::before{content:'○';position:absolute;left:2px}
+.thinkSteps li.active{color:var(--fg)}
+.thinkSteps li.active::before{content:'◐';color:#d97706;animation:spin 1s linear infinite}
+.thinkSteps li.done::before{content:'✓';color:#16a34a}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tokenNote{font-size:11.5px;color:var(--muted);margin-top:6px}
 </style></head>
 <body>
 <div class="app">
@@ -292,36 +305,6 @@ html[data-theme="dark"] .msgRow.me .bubble{background:#2e241b;color:#faf6ef}
 </div></div>
 
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js">
-// FEATURES JS
-$('attachBtn').onclick=()=>$('fileInput').click();
-$('fileInput').onchange=()=>{const f=$('fileInput').files[0];if(!f)return;
- if(f.size>4000000){alert('File too big — max 4 MB. Short video or image please.');return}
- const done=data=>{pendingAttach=data;
-  $('attachPreview').innerHTML='<span class="att">'+(data.startsWith('data:video')?'<video src="'+data+'" muted></video>':'<img src="'+data+'">')+f.name.replace(/[<>&]/g,'')+' <button type="button" onclick="pendingAttach=\'\';document.getElementById(\'attachPreview\').innerHTML=\'\'">✕</button></span>';
-  $('composer').focus()};
- if(f.type.startsWith('image/')){const img=new Image();img.onload=()=>{const sc=Math.min(1,1280/Math.max(img.width,img.height));
-  const cv=document.createElement('canvas');cv.width=img.width*sc;cv.height=img.height*sc;
-  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);done(cv.toDataURL('image/jpeg',.78))};
-  img.src=URL.createObjectURL(f)}
- else{const r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f)}};
-$('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){alert('Voice input is not supported in this browser — try Chrome.');return}
- toast('Listening… speak now');const rec=new SR();rec.lang='en-US';rec.interimResults=false;$('micBtn').textContent='●';
- rec.onresult=e=>{$('composer').value+=e.results[0][0].transcript;$('micBtn').textContent='Mic';autoGrow()};
- rec.onerror=()=>$('micBtn').textContent='Mic';rec.onend=()=>$('micBtn').textContent='Mic';rec.start()};
-const _renderChatList=renderChatList;
-renderChatList=function(){_renderChatList();
- const q=($('chatSearch')?.value||'').toLowerCase();
- document.querySelectorAll('.chatItem').forEach((el,i)=>{const c=chats[i];if(!c)return;
-  el.style.display=(!q||(c.title||'').toLowerCase().includes(q))?'':'none';
-  if(!el.querySelector('.chatMenu')){const b=document.createElement('button');b.className='chatMenu';b.textContent='⋯';b.title='Rename / delete';
-   b.onclick=e=>{e.stopPropagation();const act=prompt('Type R to rename, D to delete this chat:','R');
-    if(!act)return;
-    if(act.toUpperCase()==='D'){if(confirm('Delete this chat from your list?')){chats=chats.filter(x=>x.id!==c.id);saveChats();renderChatList()}}
-    else{const t=prompt('New name:',c.title);if(t){c.title=t.slice(0,60);saveChats();renderChatList()}}};
-   el.appendChild(b)}})};
-$('chatSearch')&&($('chatSearch').oninput=()=>renderChatList());
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();startNewChat()}});
 </script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
@@ -413,12 +396,19 @@ function renderThread(){
    md.src=m.attach;md.className=m.attach.startsWith('data:video')?'attVid':'attImg';
    if(md.tagName==='VIDEO')md.controls=true;bub.appendChild(md)}
   const tx=document.createElement('span');linkify(tx,m.text||'');bub.appendChild(tx);
+  if(m.from!=='visitor'&&m.text){const tn=document.createElement('div');tn.className='tokenNote';
+   tn.textContent='≈ '+Math.max(1,Math.round(m.text.length/4)).toLocaleString()+' tokens';bub.appendChild(tn)}
   const cp=document.createElement('button');cp.className='copyBtn';cp.textContent='⧉';cp.title='Copy';
   cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(m.text||'');cp.textContent='✓';setTimeout(()=>cp.textContent='⧉',1200)};
   row.append(av,bub,cp);el.appendChild(row);
  }
  if(typing){const row=document.createElement('div');row.className='msgRow';
-  row.innerHTML='<div class="avatar">C</div><div class="typing"><i></i><i></i><i></i></div>';el.appendChild(row)}
+  row.innerHTML='<div class="avatar">C</div><div class="thinkBox"><div class="thinkHead">Thinking<span class="dots"></span></div><ul class="thinkSteps"></ul></div>';el.appendChild(row);
+   const steps=['Reading your request','Planning your website','Designing the layout','Building the preview','Checking every button'];
+   const ul=row.querySelector('.thinkSteps');let si=0;
+   const tick=()=>{if(!typing||!document.body.contains(ul))return;
+    if(si>0&&ul.children[si-1])ul.children[si-1].className='done';
+    if(si<steps.length){const li=document.createElement('li');li.className='active';li.textContent=steps[si];ul.appendChild(li);si++;setTimeout(tick,2600)}};tick()}
  $('scroll').scrollTop=$('scroll').scrollHeight;renderLock();
 }
 function renderLock(){
@@ -550,5 +540,35 @@ async function refreshStatus(){
 }
 loadChats();renderAll();connect();refreshStatus();
 setInterval(renderLock,60000);
+// FEATURES JS
+$('attachBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=()=>{const f=$('fileInput').files[0];if(!f)return;
+ if(f.size>4000000){alert('File too big — max 4 MB. Short video or image please.');return}
+ const done=data=>{pendingAttach=data;
+  $('attachPreview').innerHTML='<span class="att">'+(data.startsWith('data:video')?'<video src="'+data+'" muted></video>':'<img src="'+data+'">')+f.name.replace(/[<>&]/g,'')+' <button type="button" onclick="pendingAttach=\'\';document.getElementById(\'attachPreview\').innerHTML=\'\'">✕</button></span>';
+  $('composer').focus()};
+ if(f.type.startsWith('image/')){const img=new Image();img.onload=()=>{const sc=Math.min(1,1280/Math.max(img.width,img.height));
+  const cv=document.createElement('canvas');cv.width=img.width*sc;cv.height=img.height*sc;
+  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);done(cv.toDataURL('image/jpeg',.78))};
+  img.src=URL.createObjectURL(f)}
+ else{const r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f)}};
+$('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert('Voice input is not supported in this browser — try Chrome.');return}
+ toast('Listening… speak now');const rec=new SR();rec.lang='en-US';rec.interimResults=false;$('micBtn').textContent='●';
+ rec.onresult=e=>{$('composer').value+=e.results[0][0].transcript;$('micBtn').textContent='Mic';autoGrow()};
+ rec.onerror=()=>$('micBtn').textContent='Mic';rec.onend=()=>$('micBtn').textContent='Mic';rec.start()};
+const _renderChatList=renderChatList;
+renderChatList=function(){_renderChatList();
+ const q=($('chatSearch')?.value||'').toLowerCase();
+ document.querySelectorAll('.chatItem').forEach((el,i)=>{const c=chats[i];if(!c)return;
+  el.style.display=(!q||(c.title||'').toLowerCase().includes(q))?'':'none';
+  if(!el.querySelector('.chatMenu')){const b=document.createElement('button');b.className='chatMenu';b.textContent='⋯';b.title='Rename / delete';
+   b.onclick=e=>{e.stopPropagation();const act=prompt('Type R to rename, D to delete this chat:','R');
+    if(!act)return;
+    if(act.toUpperCase()==='D'){if(confirm('Delete this chat from your list?')){chats=chats.filter(x=>x.id!==c.id);saveChats();renderChatList()}}
+    else{const t=prompt('New name:',c.title);if(t){c.title=t.slice(0,60);saveChats();renderChatList()}}};
+   el.appendChild(b)}})};
+$('chatSearch')&&($('chatSearch').oninput=()=>renderChatList());
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();startNewChat()}});
 </script>
 </body></html>
