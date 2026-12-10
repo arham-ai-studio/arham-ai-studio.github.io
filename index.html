@@ -801,7 +801,7 @@ if (GOOGLE_CLIENT_ID) {
     holder.id = 'googleOfficial';
     holder.style.cssText = 'display:flex;justify-content:center;margin-top:12px';
     $('googleBtn').after(holder);
-    google.accounts.id.renderButton(holder, { theme:'outline', size:'large', shape:'pill', text:'continue_with', width:320 });
+    $('googleBtn').style.display='none'; google.accounts.id.renderButton(holder, { theme:'outline', size:'large', shape:'pill', text:'continue_with', width:320 });
   };
   document.head.appendChild(gs);
 }
