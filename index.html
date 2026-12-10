@@ -434,6 +434,12 @@ body{background:#111!important}
 <button class="primary" id="ppBuy" type="button">Buy credits</button>
 <button id="ppRef" type="button">Copy invite link · 1 friend = 1 credit</button>
 <button id="ppTheme" type="button">Theme: Dark</button>
+<button type="button" onclick="alert('Memory: your chats and preferences are saved to your account. Tell Arham AI in chat what to remember or forget.')">Memory</button>
+<button type="button" onclick="alert('Device data: chats sync to your Google account across devices. This device: '+navigator.userAgent)">Device data</button>
+<button type="button" onclick="location.href='privacy.html'">Privacy</button>
+<button type="button" onclick="alert('Help: describe your business in chat. Preview first, say yes when ready. Extra chat = 1 credit.')">Help</button>
+<button type="button" onclick="var i=document.getElementById('composer');i.value='Report an issue: ';i.focus();document.getElementById('profilePanel').classList.remove('open')">Report an issue</button>
+<button type="button" onclick="alert('Install skill: paste a skill link or text in chat. Arham AI hack-checks it first. Only safe text skills install — no scripts run.')">Install skill (hack-checked)</button>
 <button id="ppOut" type="button">Sign out</button></div>
 
 </aside>
