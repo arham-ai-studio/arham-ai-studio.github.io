@@ -463,7 +463,17 @@ body{background:#111!important}
 .chip{background:#262625!important;color:#f0efe9!important}
 html[data-theme="dark"] .main{background:#1c1c1b!important}
 html[data-theme="light"] .newChat,html[data-theme="light"] .sendBtn,html[data-theme="light"] .bigBtn,html[data-theme="light"] .msgRow.me .bubble{background:#111!important;color:#f0efe9!important}
-</style></head>
+</style>
+<style id="watchdog-20261211d">
+/* Mobile: topbar was display:none, so no menu button to open side panel / sign in. Show only the menu button. */
+@media(max-width:860px){
+ .topbar{display:flex!important;position:fixed;top:0;left:0;right:0;z-index:55;background:transparent!important;border:0!important;padding:12px 14px!important;pointer-events:none;backdrop-filter:none!important}
+ .topbar .model,.topbar .topRight{display:none!important}
+ .menuBtn{display:flex!important;align-items:center;justify-content:center;pointer-events:auto;background:#262625!important;color:#f0efe9!important;border:1px solid #3a3a38!important;border-radius:12px;width:42px;height:42px;font-size:18px;cursor:pointer}
+ html[data-theme="light"] .menuBtn{background:#efeee9!important;color:#111!important;border-color:#d8d8d2!important}
+}
+</style>
+</head>
 <body>
 <div class="app">
 <div class="scrim" id="scrim"></div>
