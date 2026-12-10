@@ -405,7 +405,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-
 .chatItem,.newChatBtn{border-radius:10px!important}
 button{transition:all .15s ease}
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
-</style><style id="clean-welcome">.welcome p,.chips,.chipRow{display:none!important}.welcome h1{font-size:42px!important}</style></head>
+</style><style id="clean-welcome">.welcome p,.chips,.chipRow{display:none!important}.welcome h1{font-size:42px!important}</style><style id="final-fix">:root{--side:#161616!important;--side2:#222!important}.side,.sidebar{background:#161616!important}</style></head>
 <body>
 <div class="app">
 <div class="scrim" id="scrim"></div>
@@ -712,7 +712,7 @@ async function refreshStatus(){
 loadChats();renderAll();connect();refreshStatus();
 setInterval(renderLock,60000);
 // FEATURES JS
-$('attachBtn').onclick=()=>$('fileInput').click();
+
 $('fileInput').onchange=()=>{const f=$('fileInput').files[0];if(!f)return;
  if(f.size>4000000){alert('File too big — max 4 MB. Short video or image please.');return}
  const done=data=>{pendingAttach=data;
