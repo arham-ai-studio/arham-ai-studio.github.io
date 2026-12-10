@@ -166,6 +166,18 @@ html[data-theme="dark"] .chip{background:linear-gradient(180deg,#241407,#1a0f06)
 .sidebar{padding:22px 16px}
 .chatItem{padding:11px 13px;font-size:14px}
 .topbar{border-bottom:1px solid rgba(255,140,40,.10)}
+
+/* FEATURES CSS */
+.iconBtn{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,140,40,.35);background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.iconBtn:hover{background:rgba(255,140,40,.14)}
+#chatSearch{width:100%;margin:14px 0 4px;padding:11px 14px;border-radius:13px;border:1px solid rgba(255,150,60,.22);background:rgba(255,255,255,.05);color:#fff;outline:0;font-size:14px}
+#attachPreview{max-width:760px;margin:8px auto 0}
+#attachPreview .att{display:inline-flex;gap:10px;align-items:center;background:rgba(255,140,40,.14);border:1px solid rgba(255,140,40,.4);border-radius:14px;padding:7px 12px;font-size:13px}
+#attachPreview img,#attachPreview video{height:44px;border-radius:9px}
+.bubble img.attImg,.bubble video.attVid{max-width:min(420px,100%);border-radius:16px;display:block;margin-bottom:8px}
+.copyBtn{opacity:0;border:0;background:transparent;cursor:pointer;font-size:13px;color:var(--muted);align-self:center}
+.msgRow:hover .copyBtn{opacity:1}
+.chatItem{position:relative}.chatMenu{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#ffb347;cursor:pointer;font-size:16px;padding:4px 7px}
 </style></head>
 <body>
 <div class="app">
@@ -173,7 +185,7 @@ html[data-theme="dark"] .chip{background:linear-gradient(180deg,#241407,#1a0f06)
 <aside class="side">
 <div class="logo" id="logo"><b>Cheap<i>·</i>Website</b><small>Chat Studio</small></div>
 <button class="newChat" id="newChatBtn" type="button"><span>+</span> New chat</button>
-<div class="sideLabel">Your chats</div>
+<input id="chatSearch" placeholder="Search chats…" autocomplete="off"><div class="sideLabel">Your chats</div>
 <div class="chatList" id="chatList"></div>
 <div class="buyBox"><b>🪙 Credits</b><p id="buyText">1 free chat every week. Need another website sooner? Extra chats cost 1 credit ($1).</p>
 <button class="buyBtn" id="buyBtn" type="button">Buy credits</button></div>
@@ -192,10 +204,10 @@ html[data-theme="dark"] .chip{background:linear-gradient(180deg,#241407,#1a0f06)
 <div class="lockBanner" id="lockBanner"><b>🔒 This chat is locked</b><span id="lockText"></span>
 <button type="button" id="lockBuy">Buy credits</button></div>
 <div class="composer">
-<textarea id="composer" rows="1" maxlength="2000" placeholder="Describe your business… e.g. I run a salon in Dubai, I need bookings online"></textarea>
-<button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
+<button class="iconBtn" id="attachBtn" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*" hidden><textarea id="composer" rows="1" maxlength="2000" placeholder="Describe your business… e.g. I run a salon in Dubai, I need bookings online"></textarea>
+<button class="iconBtn" id="micBtn" type="button" aria-label="Voice input" title="Speak">🎤</button><button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
 </div>
-<p class="composerNote">Free chat every week · Preview before you say yes · 1 year free maintenance</p>
+<div id="attachPreview"></div><p class="composerNote">Free chat every week · Preview before you say yes · 1 year free maintenance</p>
 </div>
 </main>
 </div>
@@ -220,7 +232,38 @@ html[data-theme="dark"] .chip{background:linear-gradient(180deg,#241407,#1a0f06)
 <p class="authNote">After payment, tell us in any chat with your payment email — we open your new chat right away.</p>
 </div></div>
 
-<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js">
+// FEATURES JS
+$('attachBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=()=>{const f=$('fileInput').files[0];if(!f)return;
+ if(f.size>4000000){alert('File too big — max 4 MB. Short video or image please.');return}
+ const done=data=>{pendingAttach=data;
+  $('attachPreview').innerHTML='<span class="att">'+(data.startsWith('data:video')?'<video src="'+data+'" muted></video>':'<img src="'+data+'">')+f.name.replace(/[<>&]/g,'')+' <button type="button" onclick="pendingAttach=\'\';document.getElementById(\'attachPreview\').innerHTML=\'\'">✕</button></span>';
+  $('composer').focus()};
+ if(f.type.startsWith('image/')){const img=new Image();img.onload=()=>{const sc=Math.min(1,1280/Math.max(img.width,img.height));
+  const cv=document.createElement('canvas');cv.width=img.width*sc;cv.height=img.height*sc;
+  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);done(cv.toDataURL('image/jpeg',.78))};
+  img.src=URL.createObjectURL(f)}
+ else{const r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f)}};
+$('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert('Voice input is not supported in this browser — try Chrome.');return}
+ const rec=new SR();rec.lang='en-US';rec.interimResults=false;$('micBtn').textContent='●';
+ rec.onresult=e=>{$('composer').value+=e.results[0][0].transcript;$('micBtn').textContent='🎤';autoGrow()};
+ rec.onerror=()=>$('micBtn').textContent='🎤';rec.onend=()=>$('micBtn').textContent='🎤';rec.start()};
+const _renderChatList=renderChatList;
+renderChatList=function(){_renderChatList();
+ const q=($('chatSearch')?.value||'').toLowerCase();
+ document.querySelectorAll('.chatItem').forEach((el,i)=>{const c=chats[i];if(!c)return;
+  el.style.display=(!q||(c.title||'').toLowerCase().includes(q))?'':'none';
+  if(!el.querySelector('.chatMenu')){const b=document.createElement('button');b.className='chatMenu';b.textContent='⋯';b.title='Rename / delete';
+   b.onclick=e=>{e.stopPropagation();const act=prompt('Type R to rename, D to delete this chat:','R');
+    if(!act)return;
+    if(act.toUpperCase()==='D'){if(confirm('Delete this chat from your list?')){chats=chats.filter(x=>x.id!==c.id);saveChats();renderChatList()}}
+    else{const t=prompt('New name:',c.title);if(t){c.title=t.slice(0,60);saveChats();renderChatList()}}};
+   el.appendChild(b)}})};
+$('chatSearch')&&($('chatSearch').oninput=()=>renderChatList());
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();startNewChat()}});
+</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -306,8 +349,14 @@ function renderThread(){
   const row=document.createElement('div');row.className='msgRow'+(m.from==='visitor'?' me':'');
   const av=document.createElement('div');av.className='avatar';
   av.textContent=m.from==='visitor'?(account&&account.name?account.name[0].toUpperCase():'Y'):'C';
-  const bub=document.createElement('div');bub.className='bubble';linkify(bub,m.text);
-  row.append(av,bub);el.appendChild(row);
+  const bub=document.createElement('div');bub.className='bubble';
+  if(m.attach){const md=document.createElement(m.attach.startsWith('data:video')?'video':'img');
+   md.src=m.attach;md.className=m.attach.startsWith('data:video')?'attVid':'attImg';
+   if(md.tagName==='VIDEO')md.controls=true;bub.appendChild(md)}
+  const tx=document.createElement('span');linkify(tx,m.text||'');bub.appendChild(tx);
+  const cp=document.createElement('button');cp.className='copyBtn';cp.textContent='⧉';cp.title='Copy';
+  cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(m.text||'');cp.textContent='✓';setTimeout(()=>cp.textContent='⧉',1200)};
+  row.append(av,bub,cp);el.appendChild(row);
  }
  if(typing){const row=document.createElement('div');row.className='msgRow';
   row.innerHTML='<div class="avatar">C</div><div class="typing"><i></i><i></i><i></i></div>';el.appendChild(row)}
@@ -379,16 +428,18 @@ function openBuy(){$('buyModal').classList.add('open')}
 $('buyBtn').onclick=openBuy;$('lockBuy').onclick=openBuy;
 $('buyClose').onclick=()=>$('buyModal').classList.remove('open');
 $('buyModal').addEventListener('click',e=>{if(e.target===$('buyModal'))$('buyModal').classList.remove('open')});
+let pendingAttach='';
 function sendMessage(text){
  const chat=activeChat();if(!chat)return;
  if(!chat.title||chat.title==='New website chat'){chat.title=text.slice(0,42);saveChats();renderChatList()}
- thread.push({from:'visitor',text});
+ thread.push({from:'visitor',text,attach:pendingAttach});
  if(thread.filter(m=>m.from==='visitor').length===1)
   thread.push({from:'auto',text:'Thanks! We reply here 24/7, usually within a few minutes.'});
  typing=true;saveThread();renderThread();
- publish('fwg1/in/'+chat.id,{sessionId:chat.id,text,kind:'chat',
+ publish('fwg1/in/'+chat.id,{sessionId:chat.id,text,attach:pendingAttach,kind:'chat',
   mid:'m-'+Math.random().toString(36).slice(2,12),ts:Date.now(),
   name:account?account.name||'':'',email:account?account.email:'',token:account?account.token:'',contact:account?account.email:''});
+ pendingAttach='';$('attachPreview').innerHTML='';
  setTimeout(()=>{if(typing){typing=false;renderThread()}},45000);
 }
 function autoGrow(){const c=$('composer');c.style.height='auto';c.style.height=Math.min(c.scrollHeight,150)+'px'}
@@ -396,7 +447,7 @@ $('composer').addEventListener('input',autoGrow);
 $('composer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitComposer()}});
 $('sendBtn').onclick=submitComposer;
 function submitComposer(){
- const text=$('composer').value.trim();if(!text)return;
+ const text=$('composer').value.trim();if(!text&&!pendingAttach)return;
  $('composer').value='';autoGrow();
  if(!account){pendingFirstMessage=text;toast('Message saved — sign in and it sends itself');openAuth();return}
  const chat=activeChat();
