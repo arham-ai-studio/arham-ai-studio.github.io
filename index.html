@@ -653,8 +653,7 @@ renderChatList=function(){_renderChatList();
   if(!el.querySelector('.chatMenu')){const b=document.createElement('button');b.className='chatMenu';b.textContent='✎';b.title='Rename';
    b.onclick=e=>{e.stopPropagation();const act='R';
     if(!act)return;
-    if(act.toUpperCase()==='D'){if(confirm('Delete this chat from your list?')){chats=chats.filter(x=>x.id!==c.id);saveChats();renderChatList()}}
-    else{const t=prompt('New name:',c.title);if(t){c.title=t.slice(0,60);saveChats();renderChatList()}}};
+    {const t=prompt('New name:',c.title);if(t){c.title=t.slice(0,60);saveChats();renderChatList()}}};
    el.appendChild(b)}})};
 $('chatSearch')&&($('chatSearch').oninput=()=>renderChatList());
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();startNewChat()}});
