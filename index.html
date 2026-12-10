@@ -446,6 +446,9 @@ body{background:#111!important}
  body.sideOpen .side{transform:none!important;box-shadow:30px 0 80px rgba(0,0,0,.45)}
  .welcome h1{white-space:normal!important}
 }
+</style><style id="watchdog-20261211b">
+.side .account button.signBtn{width:100%!important;height:42px!important;min-width:0!important;min-height:42px!important;border-radius:999px!important;padding:0 14px!important;overflow:visible!important;white-space:nowrap!important}
+.side .account{overflow:visible!important}
 </style></head>
 <body>
 <div class="app">
@@ -457,12 +460,12 @@ body{background:#111!important}
 <div class="chatList" id="chatList"></div>
 <div class="buyBox"><b>Credits</b><p id="buyText">1 free chat every week. Need another website sooner? Extra chats cost 1 credit ($1).</p>
 <button class="buyBtn" id="buyBtn" type="button">Buy credits</button></div>
-<div class="buyBox" id="refBox" style="display:none"><b>Invite & earn</b><p>1 friend joins = <b style="color:#f0efe9">1 credit</b> free. Share your link:</p><button class="buyBtn" id="refBtn" type="button">Copy invite link</button></div>
+<div class="buyBox" id="refBox" style="display:none"><b>Invite & earn</b><p>1 friend joins = <b style="color:#f0efe9">you both get 1 credit</b> free. Share your link:</p><button class="buyBtn" id="refBtn" type="button">Copy invite link</button></div>
 <div class="account" id="accountBox"></div><div id="profilePanel"><h3>Credits</h3><p id="ppText">1 free chat every week. Extra chat = 1 credit ($1).</p>
 <div class="row"><span>Balance</span><b id="ppBalance">—</b></div>
 <div class="row"><span>Referrals</span><b id="ppRefs">0</b></div>
 <button class="primary" id="ppBuy" type="button">Buy credits</button>
-<button id="ppRef" type="button">Copy invite link · 1 friend = 1 credit</button>
+<button id="ppRef" type="button">Copy invite link · you both get 1 credit</button>
 <button id="ppTheme" type="button">Theme: Dark</button>
 <button type="button" onclick="alert('Memory: your chats and preferences are saved to your account. Tell Arham AI in chat what to remember or forget.')">Memory</button>
 <button type="button" onclick="alert('Device data: chats sync to your Google account across devices. This device: '+navigator.userAgent)">Device data</button>
@@ -506,7 +509,7 @@ body{background:#111!important}
 <div class="modal" id="buyModal"><div class="sheet">
 <button class="closeX" id="buyClose" type="button">×</button>
 <h2>Buy credits</h2>
-<p class="sub" id="buySub">1 credit = 1 new chat = 1 full website. Or invite a friend and earn a credit free.</p>
+<p class="sub" id="buySub">1 credit = 1 new chat = 1 full website. Or invite a friend — you both earn a credit free.</p>
 <div class="buyPrice"><b>$1</b><span>= 1 credit · 1 credit = 1 chat</span></div><div style="display:flex;gap:9px;margin:14px 0 4px"><span class="chip">1 credit · $1</span><span class="chip">5 credits · $5</span><span class="chip">10 credits · $10</span></div>
 <ul class="buyList"><li>One full website, built in chat</li><li>Preview first — final only when you say yes</li><li></li><li>Your free weekly chat keeps coming too</li></ul>
 <a class="bigBtn" href="https://whop.com/cheap-website/cheap-website-extra-website/" target="_blank" rel="noopener">Buy credits securely</a>
@@ -802,7 +805,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
  $('ppBuy').onclick=()=>{$('profilePanel').classList.remove('open');openBuy()};
  $('ppRef').onclick=()=>{if(account&&account.refCode){const link=location.origin+location.pathname+'?ref='+account.refCode;
   navigator.clipboard&&navigator.clipboard.writeText(link);$('ppRef').textContent='Copied ✓ '+account.refCode;
-  setTimeout(()=>$('ppRef').textContent='Copy invite link · 1 friend = 1 credit',2200)}};
+  setTimeout(()=>$('ppRef').textContent='Copy invite link · you both get 1 credit',2200)}};
  $('ppTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(t);$('ppTheme').textContent='Theme: '+(t==='dark'?'Dark':'Light')};
  $('ppOut').onclick=()=>{account=null;try{localStorage.removeItem('fwg-account')}catch(e){};location.reload()};
  document.addEventListener('click',e=>{const p=$('profilePanel');
@@ -855,5 +858,9 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
  var nc=document.getElementById('newChatBtn');if(nc)nc.title='New chat';
  var mic=document.getElementById('micBtn');if(mic)mic.title='Voice input';
  var lg=document.getElementById('logo');if(lg)lg.title='Arham AI — home';
+})();
+</script><script id="watchdog-20261211b-js">
+(function(){var m=document.getElementById('attachMenu');if(!m)return;
+ m.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){m.classList.remove('open');m.style.display='none';});});
 })();
 </script></body></html>
