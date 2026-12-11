@@ -261,7 +261,7 @@ function renderThread(){
   const w=document.createElement('div');w.className='welcome';
   const first=account&&account.name?', '+account.name.split(' ')[0].replace(/[<>&]/g,''):'';
   w.innerHTML='<div class="kicker">Arham AI</div><h1>What website shall we build<em>'+first+'</em>?</h1>'+
-  '<p>Tell us about your business in one message. We build your website right here in chat — preview first, and it is only final when you say <b>yes</b>.</p>'+
+  '<p>Websites are my speciality — preview first, final only when you say <b>yes</b>. But ask me anything: writing, ideas, business, study, code, daily help.</p>'+
   '<div class="chips"></div><div class="planRow" style="grid-template-columns:1fr;max-width:460px">'+
   '<div class="plan dark"><div class="k">Free chat</div><div class="v">FREE</div><p>One chat every week. Build one website, chat locks, fresh free chat unlocks after 7 days.</p></div>'+
   '</div>';
@@ -622,4 +622,4 @@ html[data-theme="light"] .side .newChat{background:#171717!important;color:#fff!
  if(out2&&out)out2.onclick=function(){out.click()};
  var acc=document.getElementById('accountBox');
  if(acc)acc.addEventListener('click',function(){if(menu&&view){menu.style.display='block';view.style.display='none'}},true);
-})();</script></body></html>
+})();</script><style id="clean-fix4">.topRight{display:none!important}.topbar .model small,.topbar .model .dot{display:none!important}</style><script id="topbar-title-js">(function(){function upd(){var m=document.querySelector('.topbar .model');if(!m)return;var t='New chat';try{var c=(typeof activeChat==='function')?activeChat():null;if(c&&c.title)t=c.title}catch(e){}if(m.textContent!==t)m.textContent=t}setInterval(upd,600);upd()})();</script></body></html>
