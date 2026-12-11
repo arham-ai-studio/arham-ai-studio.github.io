@@ -298,7 +298,7 @@ function renderThread(){
 function renderLock(){
  const chat=activeChat();const locked=chat&&chat.lockedUntil&&Date.now()<chat.lockedUntil;
  $('lockBanner').classList.toggle('show',!!locked);
- if(locked)$('lockText').textContent='Your website from this chat is done. This chat unlocks '+fmtDate(chat.lockedUntil)+' with a fresh free chat — or buy a new chat now.';
+ $('lockText').textContent=locked?('Your website from this chat is done. This chat unlocks '+fmtDate(chat.lockedUntil)+' with a fresh free chat — or buy a new chat now.'):'';if(false)$('lockText').textContent='Your website from this chat is done. This chat unlocks '+fmtDate(chat.lockedUntil)+' with a fresh free chat — or buy a new chat now.';
  $('composer').disabled=!!locked;$('sendBtn').disabled=!!locked;
  $('composer').placeholder=locked?'This chat is locked until '+fmtDate(chat.lockedUntil)+'…':'Message';
 }
@@ -600,4 +600,9 @@ html[data-theme="light"] .side .newChat{background:#171717!important;color:#fff!
 #openAuth{font-size:14px!important;color:#111!important}
 #openAuth:after{content:" Continue with Google"}
 #lockBanner[style*="display: none"],#lockBanner[style*="display:none"]{display:none!important}
-</style><style id="clean-fix2">#lockBanner{display:none!important}#lockBanner.show{display:flex!important}</style></body></html>
+</style><style id="clean-fix2">#lockBanner{display:none!important}#lockBanner.show{display:flex!important}</style><style id="clean-fix3">
+#lockBanner.show{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+#lockBanner b{flex:0 0 auto}
+#lockBanner span{flex:1 1 260px;min-width:0!important}
+#lockBanner button{flex:0 0 auto;position:static!important}
+</style></body></html>
