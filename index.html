@@ -503,7 +503,7 @@ html[data-theme="light"] #chatSearch::placeholder{color:#6e6e6e!important}
 <button type="button" onclick="alert('Device data: chats sync to your Google account across devices. This device: '+navigator.userAgent)">Device data</button>
 <button type="button" onclick="location.href='privacy.html'">Privacy</button>
 <button type="button" onclick="alert('Help: describe your business in chat. Preview first, say yes when ready. Extra chat = 1 credit.')">Help</button>
-<button type="button" onclick="var i=document.getElementById('composer');i.value='Report an issue: ';i.focus();document.getElementById('profilePanel').classList.remove('open')">Report an issue</button>
+<button type="button" onclick="var i=document.getElementById('composer');if(!i.value.startsWith('Report an issue:'))i.value='Report an issue: '+i.value;i.focus();document.getElementById('profilePanel').classList.remove('open')">Report an issue</button>
 <button type="button" onclick="alert('Install skill: paste a skill link or text in chat. Arham AI hack-checks it first. Only safe text skills install — no scripts run.')">Install skill (hack-checked)</button>
 <button id="ppOut" type="button">Sign out</button></div>
 
@@ -628,7 +628,7 @@ function renderChatList(){
   el.appendChild(b);
  }
 }
-let thread=[],typing=false;
+let thread=[],typing=false,typingSeq=0;
 function loadThread(){thread=[];if(activeId){try{thread=JSON.parse(localStorage.getItem('cw-thread-'+activeId)||'[]')}catch(e){}}}
 function saveThread(){if(activeId)try{localStorage.setItem('cw-thread-'+activeId,JSON.stringify(thread.slice(-80)))}catch(e){}}
 function linkify(el,text){for(const p of String(text).split(/(https?:\/\/[^\s]+)/g)){
@@ -647,7 +647,7 @@ function renderThread(){
   const chips=['A salon with online bookings','A restaurant with menu & orders','A gym with memberships','A shop that sells online'];
   const box=w.querySelector('.chips');
   for(const c of chips){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;
-   b.onclick=()=>{$('composer').value='I want a website for '+c.replace(/^[^A-Za-z]+/,'').trim().toLowerCase()+'. ';$('composer').focus();autoGrow()};box.appendChild(b)}
+   b.onclick=()=>{const cp=$('composer');const starter='I want a website for '+c.replace(/^[^A-Za-z]+/,'').trim().toLowerCase()+'. ';cp.value=cp.value.trim()?cp.value.replace(/\s+$/,'')+' '+starter:starter;cp.focus();cp.dispatchEvent(new Event('input',{bubbles:true}));autoGrow()};box.appendChild(b)}
   el.appendChild(w);
  }
  for(const m of thread){
@@ -762,12 +762,12 @@ function sendMessage(text){
  thread.push({from:'visitor',text,attach:pendingAttach});
  if(thread.filter(m=>m.from==='visitor').length===1)
   thread.push({from:'auto',text:'Thanks! We reply here 24/7, usually within a few minutes.'});
- typing=true;saveThread();renderThread();
+ typing=true;const mySeq=++typingSeq;saveThread();renderThread();
  publish('fwg1/in/'+chat.id,{sessionId:chat.id,text,attach:pendingAttach,kind:'chat',
   mid:'m-'+Math.random().toString(36).slice(2,12),ts:Date.now(),
   name:account?account.name||'':'',email:account?account.email:'',token:account?account.token:'',contact:account?account.email:''});
  pendingAttach='';$('attachPreview').innerHTML='';
- setTimeout(()=>{if(typing){typing=false;renderThread()}},300000);
+ setTimeout(()=>{if(typing&&mySeq===typingSeq){typing=false;renderThread()}},300000);
 }
 function autoGrow(){const c=$('composer');c.style.height='auto';c.style.height=Math.min(c.scrollHeight,150)+'px'}
 $('composer').addEventListener('input',autoGrow);
@@ -847,7 +847,7 @@ $('fileInput').onchange=()=>{const f=$('fileInput').files[0];if(!f)return;
 $('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){alert('Voice input is not supported in this browser — try Chrome.');return}
  toast('Listening… speak now');const rec=new SR();rec.lang='en-US';rec.interimResults=false;$('micBtn').textContent='●';
- rec.onresult=e=>{$('composer').value+=e.results[0][0].transcript;$('micBtn').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>';autoGrow()};
+ rec.onresult=e=>{const cp=$('composer');const t=e.results[0][0].transcript.trim();if(t)cp.value=cp.value&&!/\s$/.test(cp.value)?cp.value+' '+t:cp.value+t;cp.dispatchEvent(new Event('input',{bubbles:true}));$('micBtn').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>';autoGrow()};
  rec.onerror=()=>$('micBtn').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>';rec.onend=()=>$('micBtn').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>';rec.start()};
 const _renderChatList=renderChatList;
 renderChatList=function(){_renderChatList();
@@ -913,7 +913,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
   menu.style.left=Math.max(12,r.left-10)+'px';menu.style.bottom=(innerHeight-r.top+12)+'px';
   menu.classList.toggle('open')};
  menu.querySelectorAll('button').forEach(b=>b.onclick=()=>{menu.classList.remove('open');
-  if(b.dataset.skill){const c=$('composer');c.value=b.dataset.skill;c.focus();autoGrow();return}
+  if(b.dataset.skill){const c=$('composer');if(!c.value.startsWith(b.dataset.skill))c.value=b.dataset.skill+c.value;c.focus();c.dispatchEvent(new Event('input',{bubbles:true}));autoGrow();return}
   const fi=$('fileInput');fi.accept=b.dataset.kind;fi.click()});
  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.classList.remove('open')});
 })();
@@ -926,7 +926,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
  function sync(){if(!c||!s)return;var has=c.value.trim().length>0||!!window.pendingAttach||(typeof pendingAttach!=='undefined'&&!!pendingAttach);s.disabled=c.disabled||!has;s.title=has?'Send':'Type a message first';}
  if(c){c.addEventListener('input',sync);setInterval(sync,600);sync();}
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m){m.classList.remove('open');m.style.display='';}});
- if(m){m.querySelectorAll('button[data-skill]').forEach(function(b){b.addEventListener('click',function(){if(c){c.value=b.dataset.skill;c.focus();c.dispatchEvent(new Event('input',{bubbles:true}));}m.classList.remove('open');});});}
+ if(m){m.querySelectorAll('button[data-skill]').forEach(function(b){b.addEventListener('click',function(){if(c){if(!c.value.startsWith(b.dataset.skill))c.value=b.dataset.skill+c.value;c.focus();c.dispatchEvent(new Event('input',{bubbles:true}));}m.classList.remove('open');});});}
  var nc=document.getElementById('newChatBtn');if(nc)nc.title='New chat';
  var mic=document.getElementById('micBtn');if(mic)mic.title='Voice input';
  var lg=document.getElementById('logo');if(lg)lg.title='Arham AI — home';
