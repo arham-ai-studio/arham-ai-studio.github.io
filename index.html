@@ -688,4 +688,4 @@ document.getElementById('tpBuy').onclick=function(){pop.style.display='none';var
  fi.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
  document.querySelectorAll('#attachMenu button, .attachItem, [data-attach]').forEach(function(b){if(b.dataset.explorerFix)return;b.dataset.explorerFix=1;
   b.addEventListener('click',function(){try{fi.click()}catch(e){}},true)});}
- setInterval(fix,800);fix()})();</script></body></html>
+ setInterval(fix,800);fix()})();</script><script id="attach-append-v2">(function(){function move(){document.querySelectorAll('[class*=attach],[id*=attach]').forEach(function(el){if(el.children&&el.children.length&&el.parentNode){var comp=el.parentNode.querySelector('.composer,form');if(comp&&el.nextSibling!==comp)el.parentNode.insertBefore(el,comp)}})}setInterval(move,700);move()})();</script></body></html>
