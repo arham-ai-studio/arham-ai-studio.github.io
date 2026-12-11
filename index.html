@@ -590,4 +590,14 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
  var help=rail.querySelector('.visualRailHelp');if(help){help.title='Help';help.onclick=function(){alert('Help: describe your business in chat. Preview first, say yes when ready. Extra chat = 1 credit.');};}
  var mark=rail.querySelector('.visualRailMark');if(mark){mark.style.cursor='pointer';mark.onclick=function(){click('logo')};}
 })();
-</script></body></html>
+</script><style id="clean-fix1">
+#profilePanel{display:none!important}
+#profilePanel.open{display:block!important;left:14px!important;bottom:78px!important;width:min(300px,calc(100vw - 28px))!important;max-height:calc(100vh - 100px)!important;overflow:auto!important}
+.chips{display:none!important}
+.side .logo small{display:none!important}
+.side .newChat{background:#1d1d20!important;color:#f4f4f5!important;border:1px solid #303034!important}
+html[data-theme="light"] .side .newChat{background:#171717!important;color:#fff!important}
+#openAuth{font-size:14px!important;color:#111!important}
+#openAuth:after{content:" Continue with Google"}
+#lockBanner[style*="display: none"],#lockBanner[style*="display:none"]{display:none!important}
+</style></body></html>
