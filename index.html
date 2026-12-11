@@ -1076,4 +1076,47 @@ html[data-theme="light"] #sideResize:hover,html[data-theme="light"] #sideResize.
  h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
  h.addEventListener('dblclick',function(){document.documentElement.style.setProperty('--sideW','260px');try{localStorage.setItem('cw-sideW','260');}catch(e){}});
 })();
+</script><style id="manus-exact-final">
+/* Manus exact: bg #101011, rail 60, topbar 54, composer 760 r17 */
+html,body,.app,.main{background:#101011!important;color:#f4f4f5!important}
+.visualRail{width:60px!important;background:#0e0e0f!important;border-right:1px solid #222225!important;gap:8px!important;padding:14px 0 12px!important}
+.visualRailMark{width:23px!important;height:23px!important;border:0!important;border-radius:7px!important;background:#efeff0!important;color:#151516!important;font-size:14px!important;font-weight:650!important;clip-path:polygon(25% 2%,75% 2%,100% 50%,75% 98%,25% 98%,0 50%)}
+.visualRail>span{width:35px!important;height:35px!important;font-size:20px!important;color:#a8a8ad!important;cursor:pointer}
+.visualRail>span:hover{background:#222225!important;color:#fff!important}
+.side{margin-left:60px!important;background:#101011!important;border-right:1px solid #26262a!important;padding:16px 12px 12px!important}
+.side .logo small{display:none!important}
+.side .logo>span{border-radius:7px!important;width:23px!important;height:23px!important;font-size:14px!important}
+.side .logo b{font-size:14px!important}
+.side .newChat{background:#1d1d20!important;color:#f4f4f5!important;border:1px solid #303034!important;border-radius:9px!important;height:36px!important;font-size:13px!important}
+.side .newChat:hover{background:#26262a!important}
+.side input#chatSearch{background:#141416!important;border:1px solid #29292d!important;border-radius:9px!important;height:34px!important}
+.side .sideLabel{text-align:left!important;margin:16px 6px 6px!important}
+.side .signBtn,.side .account button.signBtn{border-radius:10px!important;height:40px!important;min-height:40px!important;width:100%!important;background:#f4f4f5!important;color:#111!important}
+.side .account{border-top:1px solid #222225!important}
+.topbar{display:flex!important;height:54px!important;padding:0 24px!important;border-bottom:1px solid rgba(255,255,255,.035)!important;background:#101011!important;align-items:center!important}
+.topbar .model{font-size:14px!important;font-weight:550!important;color:#eaeaec!important}
+.topbar .model small,.topbar .model .dot{display:none!important}
+.topRight{display:none!important}
+.welcome::before{display:none!important;content:none!important}
+.welcome .kicker{font-size:22px!important;font-weight:500!important;color:#f4f4f5!important;gap:12px!important}
+.welcome .kicker:before{width:68px!important;height:68px!important;border:2px solid #f6f6f7!important;font-size:45px!important}
+.welcome h1{font-size:25px!important;font-weight:500!important;margin-top:17px!important}
+.welcome h1 br{display:none!important}
+.composerWrap{width:min(100% - 48px,760px)!important;max-width:760px!important;margin:0 auto 8px!important}
+.composer{min-height:50px!important;border-radius:17px!important;background:linear-gradient(180deg,#171719,#151517)!important;border:1px solid #333338!important;padding:7px 8px 7px 13px!important}
+.composerWrap:after{content:"Arham can make mistakes. Check important details.";display:block;text-align:center;color:#5d5d63;font-size:10px;margin-top:9px}
+.sendBtn{border-radius:10px!important;background:#f4f4f5!important}
+html[data-theme="light"] html,html[data-theme="light"] body,html[data-theme="light"] .app,html[data-theme="light"] .main,html[data-theme="light"] .side,html[data-theme="light"] .topbar{background:#f5f5f3!important;color:#191919!important}
+@media(max-width:860px){.visualRail{display:none!important}.side{margin-left:0!important}.topbar{padding:0 14px!important}.composerWrap{width:calc(100% - 24px)!important}}
+</style>
+<script id="manus-exact-final-js">(function(){
+ var rail=document.querySelector('.visualRail');if(!rail)return;
+ var icons=rail.querySelectorAll(':scope > span');
+ function click(id){var e=document.getElementById(id);if(e)e.click();}
+ if(icons[0]){icons[0].title='Home';icons[0].onclick=function(){click('logo')};}
+ if(icons[1]){icons[1].title='Search chats';icons[1].onclick=function(){var s=document.getElementById('chatSearch');if(s)s.focus();};}
+ if(icons[2]){icons[2].title='New chat';icons[2].onclick=function(){click('newChatBtn')};}
+ var help=rail.querySelector('.visualRailHelp');if(help){help.title='Help';help.onclick=function(){alert('Help: describe your business in chat. Preview first, say yes when ready. Extra chat = 1 credit.');};}
+ var mark=rail.querySelector('.visualRailMark');if(mark){mark.style.cursor='pointer';mark.onclick=function(){click('logo')};}
+})();
 </script></body></html>
