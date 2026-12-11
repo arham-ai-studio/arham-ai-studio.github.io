@@ -577,7 +577,7 @@ setTheme((()=>{try{return localStorage.getItem('cw-theme2')||'dark'}catch(e){ret
 $('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('menuBtn').onclick=()=>document.body.classList.add('sideOpen');
 $('scrim').onclick=()=>document.body.classList.remove('sideOpen');
-$('logo').onclick=()=>{activeId=null;saveChats();renderAll();document.body.classList.remove('sideOpen')};
+$('logo').onclick=()=>{activeId=null;typing=false;saveChats();renderAll();document.body.classList.remove('sideOpen')};
 try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('cw-ref',r)}catch(e){}
 let account=null;try{account=JSON.parse(localStorage.getItem('fwg-account')||'null')}catch(e){}
 function fmtDate(ts){return new Date(ts).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}
@@ -624,7 +624,7 @@ function renderChatList(){
   const tag=document.createElement('span');tag.className='tag'+(locked?' lock':c.type==='free'?' free':'');
   tag.textContent=locked?'🔒 Locked':c.type==='free'?'Free':c.type==='owner'?'Owner':'Paid';
   b.append(t,tag);
-  b.onclick=()=>{activeId=c.id;saveChats();subscribeActive();renderAll();document.body.classList.remove('sideOpen')};
+  b.onclick=()=>{if(activeId!==c.id)typing=false;activeId=c.id;saveChats();subscribeActive();renderAll();document.body.classList.remove('sideOpen')};
   el.appendChild(b);
  }
 }
@@ -736,6 +736,7 @@ async function startNewChat(firstText){
   const preId=newSessionId();
   const res=await authRequest({action:'newchat',email:account.email,token:account.token,chatId:preId});
   if(!res.ok){
+   if(res.error==='login required'){pendingFirstMessage=(firstText===undefined?null:firstText);sessionExpired();openAuth();return}
    if(res.error==='payment_required'){account.freeUnlockAt=res.freeUnlockAt;saveAccount();
     if(firstText){$('composer').value=firstText;autoGrow()} // don't eat the typed first message
     $('buySub').textContent='Your free weekly chat is used — it unlocks '+fmtDate(res.freeUnlockAt)+'. One extra chat builds one more full website now.';
@@ -812,10 +813,17 @@ async function onGoogleCredential(resp){
   if(first!==null&&first!==undefined&&(first||pendingAttach))startNewChat(first);else if(synced&&!chats.length)startNewChat();
  }catch(e){msg.textContent=e.message;msg.className='msg err'}
 }
+function sessionExpired(){
+ // Token no longer valid (rotated out / account reset): the UI kept showing
+ // the user as signed in while every action failed with 'login required'
+ // and no path back to sign-in except manual Log out. Drop to signed-out.
+ account=null;activeId=null;typing=false;saveAccount();loadChats();renderAll();
+ toast('Session expired — please sign in again')}
 async function refreshStatus(){
  if(!account)return;
  try{const res=await authRequest({action:'status',email:account.email,token:account.token});
-  if(res.ok){account.credits=res.credits;account.freeUnlockAt=res.freeUnlockAt||0;account.refCode=res.refCode||account.refCode;account.referrals=res.referrals||0;saveAccount()}}catch(e){}
+  if(res.ok){account.credits=res.credits;account.freeUnlockAt=res.freeUnlockAt||0;account.refCode=res.refCode||account.refCode;account.referrals=res.referrals||0;saveAccount()}
+  else if(res.error==='login required')sessionExpired()}catch(e){}
 }
 loadChats();renderAll();connect();refreshStatus();syncChats();
 setInterval(renderLock,60000);
