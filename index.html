@@ -107,7 +107,7 @@ html[data-theme="light"] .topbar,html[data-theme="light"] .scroll,html[data-them
 <div class="buyBox"><b>Credits</b><p id="buyText">1 free chat every week. Need another website sooner? Extra chats cost 1 credit ($1).</p>
 <button class="buyBtn" id="buyBtn" type="button">Buy credits</button></div>
 <div class="buyBox" id="refBox" style="display:none"><b>Invite & earn</b><p>1 friend joins = <b style="color:#f0efe9">you both get 1 credit</b> free. Share your link:</p><button class="buyBtn" id="refBtn" type="button">Copy invite link</button></div>
-<div class="account" id="accountBox"></div><div id="profilePanel"><h3>Credits</h3><p id="ppText">1 free chat every week. Extra chat = 1 credit ($1).</p>
+<div class="account" id="accountBox"></div><div id="profilePanel"><div id="ppMenu"><button id="ppSettings" type="button">⚙ Settings</button><button id="ppOut2" type="button">Sign out</button></div><div id="ppSettingsView" style="display:none"><button id="ppBack" type="button">← Back</button><h3>Settings</h3><p id="ppText">1 free chat every week. Extra chat = 1 credit ($1).</p>
 <div class="row"><span>Balance</span><b id="ppBalance">—</b></div>
 <div class="row"><span>Referrals</span><b id="ppRefs">0</b></div>
 <button class="primary" id="ppBuy" type="button">Buy credits</button>
@@ -118,8 +118,7 @@ html[data-theme="light"] .topbar,html[data-theme="light"] .scroll,html[data-them
 <button type="button" onclick="location.href='privacy.html'">Privacy</button>
 <button type="button" onclick="alert('Help: describe your business in chat. Preview first, say yes when ready. Extra chat = 1 credit.')">Help</button>
 <button type="button" onclick="var i=document.getElementById('composer');if(!i.value.startsWith('Report an issue:'))i.value='Report an issue: '+i.value;i.focus();document.getElementById('profilePanel').classList.remove('open')">Report an issue</button>
-<button type="button" onclick="alert('Install skill: paste a skill link or text in chat. Arham AI hack-checks it first. Only safe text skills install — no scripts run.')">Install skill (hack-checked)</button>
-<button id="ppOut" type="button">Sign out</button></div>
+<button id="ppOut" type="button">Sign out</button></div></div>
 
 </aside>
 <main class="main">
@@ -211,7 +210,7 @@ function renderAccount(){
   $('openAuth').onclick=()=>openAuth();
   $('buyText').textContent='1 free chat every week. Need another website sooner? Extra chats cost 1 credit ($1).';return}
  const role=account.role==='owner'?'Owner':'Member';
- const rb=$('refBox'); if(rb&&!account.refCode)rb.style.display='none'; if(rb&&account.refCode){rb.style.display='block';$('refBtn').onclick=async()=>{const link=location.origin+location.pathname+'?ref='+account.refCode;if(await copyText(link)){$('refBtn').textContent='Copied ✓ '+account.refCode;setTimeout(()=>$('refBtn').textContent='Copy invite link',2000)}else prompt('Copy your invite link:',link)}}
+ const rb=$('refBox'); if(rb&&!account.refCode)rb.style.display='none'; if(rb&&account.refCode){rb.style.display='block';$('refBtn').onclick=async()=>{const link=location.origin+location.pathname+'?ref='+account.refCode;if(await copyText(link)){$('refBtn').textContent='Copied ✓ '+account.refCode;setTimeout(()=>$('refBtn').textContent='Copy invite link',2000)}else appPrompt('Copy your invite link',link)}}
  box.innerHTML='<div class="who"></div><small></small><button class="ghostBtn" type="button" id="logout">Log out</button>';
  const n=document.createElement('span');n.textContent=account.name||account.email;
  const b=document.createElement('span');b.className='badge';b.textContent=role;
@@ -283,7 +282,7 @@ function renderThread(){
    if(md.tagName==='VIDEO')md.controls=true;bub.appendChild(md)}
   const tx=document.createElement('span');linkify(tx,m.text||'');bub.appendChild(tx);
   const cp=document.createElement('button');cp.className='copyBtn';cp.textContent='⧉';cp.title='Copy';
-  cp.onclick=async()=>{if(await copyText(m.text||'')){cp.textContent='✓';setTimeout(()=>cp.textContent='⧉',1200)}else prompt('Copy this message:',m.text||'')};
+  cp.onclick=async()=>{if(await copyText(m.text||'')){cp.textContent='✓';setTimeout(()=>cp.textContent='⧉',1200)}else appPrompt('Copy this message',m.text||'')};
   row.append(av,bub,cp);el.appendChild(row);
  }
  if(typing){const row=document.createElement('div');row.className='msgRow';
@@ -489,7 +488,7 @@ renderChatList=function(){_renderChatList();
   if(!el.querySelector('.chatMenu')){const b=document.createElement('button');b.className='chatMenu';b.textContent='✎';b.title='Rename';
    b.onclick=e=>{e.stopPropagation();const act='R';
     if(!act)return;
-    {const t=prompt('New name:',c.title);if(t){c.title=t.slice(0,60);saveChats();renderChatList()}}};
+    {appPrompt('New name',c.title).then(t=>{if(t){c.title=t.slice(0,60);saveChats();renderChatList()}})}};
    el.appendChild(b)}})};
 $('chatSearch')&&($('chatSearch').oninput=()=>renderChatList());
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();startNewChat()}});
@@ -509,7 +508,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
  $('ppBuy').onclick=()=>{$('profilePanel').classList.remove('open');openBuy()};
  $('ppRef').onclick=async()=>{if(account&&account.refCode){const link=location.origin+location.pathname+'?ref='+account.refCode;
   if(await copyText(link)){$('ppRef').textContent='Copied ✓ '+account.refCode;
-  setTimeout(()=>$('ppRef').textContent='Copy invite link · you both get 1 credit',2200)}else prompt('Copy your invite link:',link)}};
+  setTimeout(()=>$('ppRef').textContent='Copy invite link · you both get 1 credit',2200)}else appPrompt('Copy your invite link',link)}};
  $('ppTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(t);$('ppTheme').textContent='Theme: '+(t==='dark'?'Dark':'Light')};
  $('ppOut').onclick=()=>{account=null;try{localStorage.removeItem('fwg-account')}catch(e){};location.reload()};
  document.addEventListener('click',e=>{const p=$('profilePanel');
@@ -605,4 +604,22 @@ html[data-theme="light"] .side .newChat{background:#171717!important;color:#fff!
 #lockBanner b{flex:0 0 auto}
 #lockBanner span{flex:1 1 260px;min-width:0!important}
 #lockBanner button{flex:0 0 auto;position:static!important}
-</style></body></html>
+</style><div id="appModal" style="display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px"><div style="width:min(420px,100%);background:var(--surface,#1c1c1e);color:var(--fg,#f4f4f5);border:1px solid var(--line,#333);border-radius:16px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.4)"><h3 id="amTitle" style="margin:0 0 8px;font-size:16px"></h3><p id="amBody" style="margin:0 0 14px;font-size:13px;line-height:1.55;opacity:.85;white-space:pre-wrap;word-break:break-word"></p><input id="amInput" style="display:none;width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid var(--line,#444);background:transparent;color:inherit;font-size:14px;margin-bottom:14px"><div style="display:flex;gap:10px;justify-content:flex-end"><button id="amCancel" type="button" style="padding:10px 18px;border-radius:10px;border:1px solid var(--line,#444);background:transparent;color:inherit;cursor:pointer">Cancel</button><button id="amOk" type="button" style="padding:10px 22px;border-radius:10px;border:0;background:var(--accent,#f4f4f5);color:var(--bg,#111);font-weight:650;cursor:pointer">OK</button></div></div></div>
+<style id="app-modal">#profilePanel .row{display:flex!important;justify-content:space-between!important;gap:12px;padding:7px 0}#profilePanel button{display:block!important;width:100%!important;text-align:left!important;margin-top:8px!important}#profilePanel .primary{text-align:center!important}</style>
+<script id="app-modal-js">(function(){
+ var m=document.getElementById('appModal'),t=document.getElementById('amTitle'),b=document.getElementById('amBody'),i=document.getElementById('amInput'),ok=document.getElementById('amOk'),ca=document.getElementById('amCancel'),res=null;
+ function close(v){m.style.display='none';if(res){var r=res;res=null;r(v)}}
+ ok.onclick=function(){close(i.style.display==='none'?true:i.value)};
+ ca.onclick=function(){close(null)};
+ m.addEventListener('click',function(e){if(e.target===m)close(null)});
+ i.addEventListener('keydown',function(e){if(e.key==='Enter')ok.click()});
+ window.appAlert=function(msg){t.textContent='Arham AI';b.textContent=msg;i.style.display='none';ca.style.display='none';m.style.display='flex';return new Promise(function(r){res=r})};
+ window.appPrompt=function(title,val){t.textContent=title;b.textContent='';i.style.display='block';i.value=val||'';ca.style.display='';m.style.display='flex';setTimeout(function(){i.focus();i.select()},50);return new Promise(function(r){res=r})};
+ window.alert=function(msg){window.appAlert(String(msg))};
+ var st=document.getElementById('ppSettings'),bk=document.getElementById('ppBack'),menu=document.getElementById('ppMenu'),view=document.getElementById('ppSettingsView'),out2=document.getElementById('ppOut2'),out=document.getElementById('ppOut');
+ if(st)st.onclick=function(){menu.style.display='none';view.style.display='block'};
+ if(bk)bk.onclick=function(){view.style.display='none';menu.style.display='block'};
+ if(out2&&out)out2.onclick=function(){out.click()};
+ var acc=document.getElementById('accountBox');
+ if(acc)acc.addEventListener('click',function(){if(menu&&view){menu.style.display='block';view.style.display='none'}},true);
+})();</script></body></html>
