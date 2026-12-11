@@ -140,7 +140,7 @@ html[data-theme="light"] .topbar,html[data-theme="light"] .scroll,html[data-them
 <div class="lockBanner" id="lockBanner"><b>🔒 This chat is locked</b><span id="lockText"></span>
 <button type="button" id="lockBuy">Buy tokens</button></div>
 <div class="composer">
-<button class="iconBtn" id="attachBtn" onclick="event.stopPropagation();var m=document.getElementById('attachMenu');var r=this.getBoundingClientRect();m.style.left='90px';m.style.bottom='110px';m.style.display=m.classList.contains('open')?'none':'block';m.classList.toggle('open')" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*" hidden><textarea id="composer" rows="1" maxlength="2000" placeholder="Message"></textarea>
+<button class="iconBtn" id="attachBtn" onclick="event.stopPropagation();var m=document.getElementById('attachMenu');var r=this.getBoundingClientRect();m.style.left='90px';m.style.bottom='110px';m.style.display=m.classList.contains('open')?'none':'block';m.classList.toggle('open')" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*,.pdf,.txt,.md,.csv,.json,.doc,.docx" aria-label="Upload file" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><textarea id="composer" rows="1" maxlength="2000" placeholder="Message"></textarea>
 <button class="iconBtn" id="micBtn" type="button" aria-label="Voice input" title="Speak" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button><button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
 </div>
 <div id="attachPreview"></div>
@@ -174,7 +174,7 @@ html[data-theme="light"] .topbar,html[data-theme="light"] .scroll,html[data-them
 <div id="attachMenu">
 <button type="button" data-kind="image/*"><span>▣</span><span>Upload image<small>Logo, photos, screenshots</small></span></button>
 <button type="button" data-kind="video/*"><span>▷</span><span>Upload video<small>Reference or product video</small></span></button>
-<button type="button" data-kind="image/*,video/*"><span>＋</span><span>Add files<small>Images, or short video up to 900 KB</small></span></button>
+<button type="button" data-kind="image/*,video/*,.pdf,.txt,.md,.csv,.json,.doc,.docx"><span>＋</span><span>Add files<small>Images, video, PDF, text files</small></span></button>
 <div style="border-top:1px solid #3a3a38;margin:6px 4px;padding:8px 8px 4px;color:#a3a29c;font-size:11px;letter-spacing:.08em">SKILLS</div>
 <button type="button" data-skill="Build a premium landing page for my business: "><span>•</span><span>Landing page skill</span></button>
 <button type="button" data-skill="Build an online shop website with products, cart and checkout for: "><span>•</span><span>Ecommerce skill</span></button>
@@ -468,11 +468,11 @@ setInterval(renderLock,60000);
 // FEATURES JS
 
 $('fileInput').onchange=()=>{const f=$('fileInput').files[0];if(!f)return;const owner=account?account.email:null,seq=++attachSeq,stale=()=>seq!==attachSeq||(owner&&( !account||account.email!==owner));
- if(!f.type.startsWith('image/')&&!f.type.startsWith('video/')){alert('Please send an image or a short video — other file types cannot be attached here.');$('fileInput').value='';return}
+ if(f.size>900000&&!f.type.startsWith('image/')){alert('File too big — max 900 KB for files/video. Please send a smaller file.');$('fileInput').value='';return}
  if(!f.type.startsWith('image/')&&f.size>900000){alert('Video too big — max 900 KB. Please send a shorter video, or describe it and we will build from that.');$('fileInput').value='';return}
  if(f.size>12000000){alert('File too big — please send a smaller image.');$('fileInput').value='';return}
  const done=data=>{if(stale())return;if(data.length>1250000){alert('That file is too big to send — please use a smaller image or a short video under 900 KB.');$('fileInput').value='';return}pendingAttach=data;
-  $('attachPreview').innerHTML='<span class="att">'+(data.startsWith('data:video')?'<video src="'+data+'" muted></video>':'<img src="'+data+'">')+f.name.replace(/[<>&]/g,'')+' <button type="button" onclick="pendingAttach=\'\';document.getElementById(\'attachPreview\').innerHTML=\'\'">×</button></span>';
+  $('attachPreview').innerHTML='<span class="att">'+(data.startsWith('data:video')?'<video src="'+data+'" muted></video>':data.startsWith('data:image')?'<img src="'+data+'">':'📎 ')+f.name.replace(/[<>&]/g,'')+' <button type="button" onclick="pendingAttach=\'\';document.getElementById(\'attachPreview\').innerHTML=\'\'">×</button></span>';
   $('composer').focus()};
  if(f.type.startsWith('image/')){const img=new Image();const ourl=URL.createObjectURL(f);
   img.onload=()=>{const sc=Math.min(1,1280/Math.max(img.width,img.height));
