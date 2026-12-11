@@ -564,6 +564,12 @@ html[data-theme="light"] #chatSearch::placeholder{color:#6e6e6e!important}
 </div>
 <script>
 const $=id=>document.getElementById(id);
+// Copy that only reports success when it actually copied: clipboard API is
+// missing on non-secure/older browsers and writeText rejects when the
+// document is unfocused or permission is denied — the old code showed
+// "Copied ✓" anyway, so invite links silently never reached the clipboard.
+async function copyText(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
+ try{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}}
 const GOOGLE_CLIENT_ID='565281292622-p8g9bqq4jqfi94oemn2o8cc6atllv5r8.apps.googleusercontent.com';
 const WEEK=7*24*3600*1000;
 function setTheme(t){document.documentElement.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('cw-theme2',t)}catch(e){}}
@@ -590,7 +596,7 @@ function renderAccount(){
   $('openAuth').onclick=()=>openAuth();
   $('buyText').textContent='1 free chat every week. Need another website sooner? Extra chats cost 1 credit ($1).';return}
  const role=account.role==='owner'?'Owner':'Member';
- const rb=$('refBox'); if(rb&&!account.refCode)rb.style.display='none'; if(rb&&account.refCode){rb.style.display='block';$('refBtn').onclick=()=>{const link=location.origin+location.pathname+'?ref='+account.refCode;navigator.clipboard&&navigator.clipboard.writeText(link);$('refBtn').textContent='Copied ✓ '+account.refCode;setTimeout(()=>$('refBtn').textContent='Copy invite link',2000)}}
+ const rb=$('refBox'); if(rb&&!account.refCode)rb.style.display='none'; if(rb&&account.refCode){rb.style.display='block';$('refBtn').onclick=async()=>{const link=location.origin+location.pathname+'?ref='+account.refCode;if(await copyText(link)){$('refBtn').textContent='Copied ✓ '+account.refCode;setTimeout(()=>$('refBtn').textContent='Copy invite link',2000)}else prompt('Copy your invite link:',link)}}
  box.innerHTML='<div class="who"></div><small></small><button class="ghostBtn" type="button" id="logout">Log out</button>';
  const n=document.createElement('span');n.textContent=account.name||account.email;
  const b=document.createElement('span');b.className='badge';b.textContent=role;
@@ -655,7 +661,7 @@ function renderThread(){
    if(md.tagName==='VIDEO')md.controls=true;bub.appendChild(md)}
   const tx=document.createElement('span');linkify(tx,m.text||'');bub.appendChild(tx);
   const cp=document.createElement('button');cp.className='copyBtn';cp.textContent='⧉';cp.title='Copy';
-  cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(m.text||'');cp.textContent='✓';setTimeout(()=>cp.textContent='⧉',1200)};
+  cp.onclick=async()=>{if(await copyText(m.text||'')){cp.textContent='✓';setTimeout(()=>cp.textContent='⧉',1200)}else prompt('Copy this message:',m.text||'')};
   row.append(av,bub,cp);el.appendChild(row);
  }
  if(typing){const row=document.createElement('div');row.className='msgRow';
@@ -749,7 +755,7 @@ function sendMessage(text){
 }
 function autoGrow(){const c=$('composer');c.style.height='auto';c.style.height=Math.min(c.scrollHeight,150)+'px'}
 $('composer').addEventListener('input',autoGrow);
-$('composer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitComposer()}});
+$('composer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submitComposer()}});
 $('sendBtn').onclick=submitComposer;
 function submitComposer(){
  const text=$('composer').value.trim();if(!text&&!pendingAttach)return;
@@ -846,9 +852,9 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
   $('ppTheme').textContent='Theme: '+(document.documentElement.dataset.theme==='dark'?'Dark':'Light');
  });
  $('ppBuy').onclick=()=>{$('profilePanel').classList.remove('open');openBuy()};
- $('ppRef').onclick=()=>{if(account&&account.refCode){const link=location.origin+location.pathname+'?ref='+account.refCode;
-  navigator.clipboard&&navigator.clipboard.writeText(link);$('ppRef').textContent='Copied ✓ '+account.refCode;
-  setTimeout(()=>$('ppRef').textContent='Copy invite link · you both get 1 credit',2200)}};
+ $('ppRef').onclick=async()=>{if(account&&account.refCode){const link=location.origin+location.pathname+'?ref='+account.refCode;
+  if(await copyText(link)){$('ppRef').textContent='Copied ✓ '+account.refCode;
+  setTimeout(()=>$('ppRef').textContent='Copy invite link · you both get 1 credit',2200)}else prompt('Copy your invite link:',link)}};
  $('ppTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(t);$('ppTheme').textContent='Theme: '+(t==='dark'?'Dark':'Light')};
  $('ppOut').onclick=()=>{account=null;try{localStorage.removeItem('fwg-account')}catch(e){};location.reload()};
  document.addEventListener('click',e=>{const p=$('profilePanel');
