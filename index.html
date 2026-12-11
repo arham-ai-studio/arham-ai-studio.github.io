@@ -601,7 +601,7 @@ function renderAccount(){
  const n=document.createElement('span');n.textContent=account.name||account.email;
  const b=document.createElement('span');b.className='badge';b.textContent=role;
  box.querySelector('.who').append(n,b);box.querySelector('small').textContent=account.email;
- $('logout').onclick=()=>{account=null;activeId=null;saveAccount();loadChats();renderAll()};
+ $('logout').onclick=()=>{account=null;activeId=null;pendingFirstMessage=null;pendingAttach='';typing=false;const cp=$('composer');if(cp){cp.value='';autoGrow()}const ap=$('attachPreview');if(ap)ap.innerHTML='';const cs=$('chatSearch');if(cs)cs.value='';if(client&&connected&&subscribed){try{client.unsubscribe('fwg1/out/'+subscribed)}catch(e){}subscribed=null}saveAccount();loadChats();renderAll()};
  if(account.role==='owner')$('buyText').textContent='Owner account — unlimited chats. Members get 1 free chat every week, extra chats 1 credit.';
  else if((account.credits||0)>0)$('buyText').textContent=''+account.credits+' credit'+(account.credits>1?'s':'')+' in your balance. 1 credit = 1 new chat.';
  else if(account.freeUnlockAt&&Date.now()<account.freeUnlockAt)$('buyText').textContent='Free chat unlocks '+fmtDate(account.freeUnlockAt)+'. Extra chats cost 1 credit ($1).';
