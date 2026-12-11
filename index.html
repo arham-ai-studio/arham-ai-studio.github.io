@@ -514,7 +514,16 @@ renderChatList=function(){_renderChatList();
    b.onclick=e=>{e.stopPropagation();const act='R';
     if(!act)return;
     {appPrompt('New name',c.title).then(t=>{if(t){c.title=t.slice(0,60);saveChats();renderChatList()}})}};
-   el.appendChild(b)}})};
+   el.appendChild(b);
+   const d=document.createElement('button');d.className='chatMenu chatDel';d.textContent='🗑';d.title='Delete chat';d.style.right='34px';
+   d.onclick=async e=>{e.stopPropagation();
+    const ok=await appPrompt('Delete this chat? Type DELETE to confirm','');
+    if(ok!=='DELETE')return;
+    try{await authRequest({action:'deletechat',email:account.email,token:account.token,chatId:c.id})}catch(err){}
+    chats=chats.filter(x=>x.id!==c.id);try{localStorage.removeItem('cw-thread-'+c.id)}catch(err){}
+    if(activeId===c.id){activeId=chats[0]?.id||null;thread=[]}
+    saveChats();renderAll();toast('Chat deleted')};
+   el.appendChild(d)}})};
 $('chatSearch')&&($('chatSearch').oninput=()=>renderChatList());
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();startNewChat()}});
 
