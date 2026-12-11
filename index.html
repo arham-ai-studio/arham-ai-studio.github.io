@@ -708,10 +708,20 @@ function publish(topic,payload){const raw=JSON.stringify(payload);
  if(client&&connected)client.publish(topic,raw,{qos:1});else outbox.push([topic,raw])}
 function authRequest(data){return new Promise((resolve,reject)=>{
  const reqId='r-'+[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
- const timer=setTimeout(()=>{delete authWaiters[reqId];reject(new Error('Connection is slow — try again in a few seconds.'))},20000);
- authWaiters[reqId]=res=>{clearTimeout(timer);resolve(res)};
- const sub=()=>{if(client&&connected)client.subscribe('fwg1/authout/'+reqId,{qos:1},()=>
-  client.publish('fwg1/auth/'+reqId,JSON.stringify(data),{qos:1}));else setTimeout(sub,600)};
+ // On timeout the pending sub() loop must die too: otherwise a stale
+ // request (e.g. newchat) still publishes when MQTT later connects,
+ // charging a credit for a chat the user was told had failed.
+ let dead=false;
+ const timer=setTimeout(()=>{dead=true;delete authWaiters[reqId];
+  if(client)try{client.unsubscribe('fwg1/authout/'+reqId)}catch(e){}
+  reject(new Error('Connection is slow — try again in a few seconds.'))},20000);
+ authWaiters[reqId]=res=>{clearTimeout(timer);
+  if(client)try{client.unsubscribe('fwg1/authout/'+reqId)}catch(e){}
+  resolve(res)};
+ const sub=()=>{if(dead)return;
+  if(client&&connected)client.subscribe('fwg1/authout/'+reqId,{qos:1},()=>{
+   if(!dead)client.publish('fwg1/auth/'+reqId,JSON.stringify(data),{qos:1})});
+  else setTimeout(sub,600)};
  sub();
 })}
 let pendingFirstMessage=null,newChatBusy=false;
