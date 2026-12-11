@@ -554,7 +554,7 @@ html[data-theme="light"] #chatSearch::placeholder{color:#6e6e6e!important}
 <div id="attachMenu">
 <button type="button" data-kind="image/*"><span>▣</span><span>Upload image<small>Logo, photos, screenshots</small></span></button>
 <button type="button" data-kind="video/*"><span>▷</span><span>Upload video<small>Reference or product video</small></span></button>
-<button type="button" data-kind="image/*,video/*"><span>＋</span><span>Add files<small>Images and videos, max 4 MB</small></span></button>
+<button type="button" data-kind="image/*,video/*"><span>＋</span><span>Add files<small>Images, or short video up to 900 KB</small></span></button>
 <div style="border-top:1px solid #3a3a38;margin:6px 4px;padding:8px 8px 4px;color:#a3a29c;font-size:11px;letter-spacing:.08em">SKILLS</div>
 <button type="button" data-skill="Build a premium landing page for my business: "><span>•</span><span>Landing page skill</span></button>
 <button type="button" data-skill="Build an online shop website with products, cart and checkout for: "><span>•</span><span>Ecommerce skill</span></button>
@@ -797,8 +797,9 @@ setInterval(renderLock,60000);
 // FEATURES JS
 
 $('fileInput').onchange=()=>{const f=$('fileInput').files[0];if(!f)return;
- if(f.size>4000000){alert('File too big — max 4 MB. Short video or image please.');return}
- const done=data=>{pendingAttach=data;
+ if(!f.type.startsWith('image/')&&f.size>900000){alert('Video too big — max 900 KB. Please send a shorter video, or describe it and we will build from that.');$('fileInput').value='';return}
+ if(f.size>12000000){alert('File too big — please send a smaller image.');$('fileInput').value='';return}
+ const done=data=>{if(data.length>1250000){alert('That file is too big to send — please use a smaller image or a short video under 900 KB.');$('fileInput').value='';return}pendingAttach=data;
   $('attachPreview').innerHTML='<span class="att">'+(data.startsWith('data:video')?'<video src="'+data+'" muted></video>':'<img src="'+data+'">')+f.name.replace(/[<>&]/g,'')+' <button type="button" onclick="pendingAttach=\'\';document.getElementById(\'attachPreview\').innerHTML=\'\'">×</button></span>';
   $('composer').focus()};
  if(f.type.startsWith('image/')){const img=new Image();img.onload=()=>{const sc=Math.min(1,1280/Math.max(img.width,img.height));
