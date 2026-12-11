@@ -648,7 +648,7 @@ function renderThread(){
   if(m.from==='auto'){const d=document.createElement('div');d.className='sysNote';d.textContent=m.text;el.appendChild(d);continue}
   const row=document.createElement('div');row.className='msgRow'+(m.from==='visitor'?' me':'');
   const av=document.createElement('div');av.className='avatar';
-  av.textContent=m.from==='visitor'?(account&&account.name?account.name[0].toUpperCase():'Y'):'C';
+  av.textContent=m.from==='visitor'?(account&&account.name?account.name[0].toUpperCase():'Y'):'A';
   const bub=document.createElement('div');bub.className='bubble';
   if(m.attach){const md=document.createElement(m.attach.startsWith('data:video')?'video':'img');
    md.src=m.attach;md.className=m.attach.startsWith('data:video')?'attVid':'attImg';
@@ -659,7 +659,7 @@ function renderThread(){
   row.append(av,bub,cp);el.appendChild(row);
  }
  if(typing){const row=document.createElement('div');row.className='msgRow';
-  row.innerHTML='<div class="avatar">C</div><div class="thinkBox"><div class="thinkHead">Thinking<span class="dots"></span></div><ul class="thinkSteps"></ul></div>';el.appendChild(row);
+  row.innerHTML='<div class="avatar">A</div><div class="thinkBox"><div class="thinkHead">Thinking<span class="dots"></span></div><ul class="thinkSteps"></ul></div>';el.appendChild(row);
    const steps=['Reading your request','Planning your website','Designing the layout','Building the preview','Checking every button'];
    const ul=row.querySelector('.thinkSteps');let si=0;
    const tick=()=>{if(!typing||!document.body.contains(ul))return;
@@ -761,7 +761,7 @@ function submitComposer(){
  sendMessage(text);
 }
 function toast(msg){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';
-   t.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#171310;color:#faf6ef;padding:12px 20px;border-radius:999px;font-size:14px;z-index:200;box-shadow:0 16px 40px rgba(0,0,0,.3);transition:.25s';
+   t.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#262625;color:#f0efe9;padding:12px 20px;border-radius:999px;font-size:14px;z-index:200;box-shadow:0 16px 40px rgba(0,0,0,.3);transition:.25s';
    document.body.appendChild(t)}t.textContent=msg;t.style.opacity='1';
    clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity='0',2600)}
 function openAuth(){$('authModal').classList.add('open');initGoogle()}
@@ -834,7 +834,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
  const acc=$('accountBox'); if(!acc) return;
  acc.title='Credits, referral and account';
  acc.addEventListener('click',e=>{
-  if(e.target.closest('button')&&e.target.id==='openAuth')return;
+  if(e.target.closest('button'))return; // logout/openAuth buttons handle themselves; bubbling here reopened sign-in after logout
   if(!account){openAuth();return}
   const p=$('profilePanel'); p.classList.toggle('open');
   $('ppBalance').textContent=account.role==='owner'?'Unlimited (Owner)':(account.credits||0)+' credits';
