@@ -602,7 +602,7 @@ function renderAccount(){
  const n=document.createElement('span');n.textContent=account.name||account.email;
  const b=document.createElement('span');b.className='badge';b.textContent=role;
  box.querySelector('.who').append(n,b);box.querySelector('small').textContent=account.email;
- $('logout').onclick=()=>{account=null;activeId=null;pendingFirstMessage=null;pendingAttach='';typing=false;const cp=$('composer');if(cp){cp.value='';autoGrow()}const ap=$('attachPreview');if(ap)ap.innerHTML='';const cs=$('chatSearch');if(cs)cs.value='';if(client&&connected&&subscribed){try{client.unsubscribe('fwg1/out/'+subscribed)}catch(e){}subscribed=null}saveAccount();loadChats();renderAll()};
+ $('logout').onclick=()=>{account=null;activeId=null;pendingFirstMessage=null;pendingAttach='';typing=false;const cp=$('composer');if(cp){cp.value='';autoGrow()}const ap=$('attachPreview');if(ap)ap.innerHTML='';const cs=$('chatSearch');if(cs)cs.value='';outbox.length=0;if(client&&subscribed){try{client.unsubscribe('fwg1/out/'+subscribed)}catch(e){}subscribed=null}saveAccount();loadChats();renderAll()};
  if(account.role==='owner')$('buyText').textContent='Owner account — unlimited chats. Members get 1 free chat every week, extra chats 1 credit.';
  else if((account.credits||0)>0)$('buyText').textContent=''+account.credits+' credit'+(account.credits>1?'s':'')+' in your balance. 1 credit = 1 new chat.';
  else if(account.freeUnlockAt&&Date.now()<account.freeUnlockAt)$('buyText').textContent='Free chat unlocks '+fmtDate(account.freeUnlockAt)+'. Extra chats cost 1 credit ($1).';
@@ -822,6 +822,11 @@ function sessionExpired(){
  // Token no longer valid (rotated out / account reset): the UI kept showing
  // the user as signed in while every action failed with 'login required'
  // and no path back to sign-in except manual Log out. Drop to signed-out.
+ // Also drop queued offline messages (they carry the old token and would
+ // publish on reconnect, after sign-out) and the old chat subscription
+ // (mqtt.js resubscribes it on reconnect, so the previous user's thread
+ // kept arriving on a shared browser).
+ outbox.length=0;if(client&&subscribed){try{client.unsubscribe('fwg1/out/'+subscribed)}catch(e){}subscribed=null}
  account=null;activeId=null;typing=false;saveAccount();loadChats();renderAll();
  toast('Session expired — please sign in again')}
 async function refreshStatus(){
