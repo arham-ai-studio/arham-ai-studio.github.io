@@ -714,15 +714,20 @@ function authRequest(data){return new Promise((resolve,reject)=>{
   client.publish('fwg1/auth/'+reqId,JSON.stringify(data),{qos:1}));else setTimeout(sub,600)};
  sub();
 })}
-let pendingFirstMessage=null;
+let pendingFirstMessage=null,newChatBusy=false;
 async function startNewChat(firstText){
  if(!account){pendingFirstMessage=(firstText===undefined?null:firstText);openAuth();return}
+ // Ctrl+K / double invoke bypassed the disabled button: each call minted a
+ // fresh chatId, so a second concurrent call burned another credit/free chat.
+ if(newChatBusy){if(firstText){$('composer').value=firstText;autoGrow()}return}
+ newChatBusy=true;
  const btn=$('newChatBtn');btn.disabled=true;btn.style.opacity=.6;
  try{
   const preId=newSessionId();
   const res=await authRequest({action:'newchat',email:account.email,token:account.token,chatId:preId});
   if(!res.ok){
    if(res.error==='payment_required'){account.freeUnlockAt=res.freeUnlockAt;saveAccount();
+    if(firstText){$('composer').value=firstText;autoGrow()} // don't eat the typed first message
     $('buySub').textContent='Your free weekly chat is used — it unlocks '+fmtDate(res.freeUnlockAt)+'. One extra chat builds one more full website now.';
     openBuy();return}
    throw new Error(res.error||'Please log in again.')}
@@ -731,8 +736,8 @@ async function startNewChat(firstText){
   chats.unshift(chat);activeId=chat.id;thread=[];saveChats();subscribeActive();renderAll();
   document.body.classList.remove('sideOpen');
   if(firstText!==undefined&&firstText!==null&&(firstText||pendingAttach))sendMessage(firstText||'');else $('composer').focus();
- }catch(e){alert(e.message)}
- finally{btn.disabled=false;btn.style.opacity=1}
+ }catch(e){if(firstText&&!$('composer').value){$('composer').value=firstText;autoGrow()}alert(e.message)}
+ finally{newChatBusy=false;btn.disabled=false;btn.style.opacity=1}
 }
 $('newChatBtn').onclick=()=>startNewChat();
 function openBuy(){$('buyModal').classList.add('open')}
