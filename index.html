@@ -575,11 +575,14 @@ $('logo').onclick=()=>{activeId=null;saveChats();renderAll();document.body.class
 try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('cw-ref',r)}catch(e){}
 let account=null;try{account=JSON.parse(localStorage.getItem('fwg-account')||'null')}catch(e){}
 function fmtDate(ts){return new Date(ts).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}
-async function syncChats(){if(!account)return;try{const res=await authRequest({action:'chats',email:account.email,token:account.token});
- if(res&&res.ok&&Array.isArray(res.chats)){const local=loadChats();const ids=new Set(local.map(c=>c.id));
-  res.chats.forEach(sc=>{try{localStorage.setItem('cw-thread-'+sc.id,JSON.stringify(sc.messages.map(m=>({from:m.from==='visitor'?'me':'ai',text:m.text}))))}catch(e){}
-   if(!ids.has(sc.id))local.unshift({id:sc.id,title:sc.title,type:account.role==='owner'?'owner':'free',lockedUntil:sc.lockedUntil||0,created:sc.updated||Date.now()})});
-  saveChats(local);renderChats()}}catch(e){}}
+async function syncChats(){if(!account)return false;try{const res=await authRequest({action:'chats',email:account.email,token:account.token});
+ if(res&&res.ok&&Array.isArray(res.chats)){
+  res.chats.forEach(sc=>{try{localStorage.setItem('cw-thread-'+sc.id,JSON.stringify(sc.messages.map(m=>({from:m.from==='visitor'?'visitor':'ai',text:m.text,attach:m.attach||''}))))}catch(e){}
+   const ex=chats.find(c=>c.id===sc.id);
+   if(ex){if(sc.lockedUntil)ex.lockedUntil=sc.lockedUntil}
+   else chats.push({id:sc.id,title:sc.title,type:account.role==='owner'?'owner':'free',lockedUntil:sc.lockedUntil||0,created:sc.updated||Date.now()})});
+  if(!chats.some(c=>c.id===activeId))activeId=chats.length?chats[0].id:null;
+  saveChats();renderAll();subscribeActive();return true}}catch(e){}return false}
 function saveAccount(){try{localStorage.setItem('fwg-account',JSON.stringify(account))}catch(e){}renderAccount()}
 function renderAccount(){
  const box=$('accountBox');
@@ -784,7 +787,8 @@ async function onGoogleCredential(resp){
   $('authModal').classList.remove('open');
   saveAccount();loadChats();subscribeActive();renderAll();
   const first=pendingFirstMessage;pendingFirstMessage=null;
-  if(first)startNewChat(first);else if(!chats.length)startNewChat();
+  const synced=await syncChats();
+  if(first)startNewChat(first);else if(synced&&!chats.length)startNewChat();
  }catch(e){msg.textContent=e.message;msg.className='msg err'}
 }
 async function refreshStatus(){
@@ -792,7 +796,7 @@ async function refreshStatus(){
  try{const res=await authRequest({action:'status',email:account.email,token:account.token});
   if(res.ok){account.credits=res.credits;account.freeUnlockAt=res.freeUnlockAt||0;account.refCode=res.refCode||account.refCode;account.referrals=res.referrals||0;saveAccount()}}catch(e){}
 }
-loadChats();renderAll();connect();refreshStatus();
+loadChats();renderAll();connect();refreshStatus();syncChats();
 setInterval(renderLock,60000);
 // FEATURES JS
 
@@ -833,7 +837,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
   if(e.target.closest('button')&&e.target.id==='openAuth')return;
   if(!account){openAuth();return}
   const p=$('profilePanel'); p.classList.toggle('open');
-  $('ppBalance').textContent=account.role==='Owner'?'Unlimited (Owner)':(account.credits||0)+' credits';
+  $('ppBalance').textContent=account.role==='owner'?'Unlimited (Owner)':(account.credits||0)+' credits';
   $('ppRefs').textContent=account.referrals||0;
  });
  $('ppBuy').onclick=()=>{$('profilePanel').classList.remove('open');openBuy()};
