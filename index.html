@@ -152,11 +152,12 @@ img,video{max-width:100%}
 <div class="composerWrap">
 <div class="lockBanner" id="lockBanner"><b>🔒 This chat is locked</b><span id="lockText"></span>
 <button type="button" id="lockBuy">Buy tokens</button></div>
+<div id="attachPreview"></div>
 <div class="composer">
 <button class="iconBtn" id="attachBtn" onclick="event.stopPropagation();var m=document.getElementById('attachMenu');var r=this.getBoundingClientRect();m.style.left='90px';m.style.bottom='110px';m.style.display=m.classList.contains('open')?'none':'block';m.classList.toggle('open')" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*,.pdf,.txt,.md,.csv,.json,.doc,.docx" multiple aria-label="Upload file" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><textarea id="composer" rows="1" maxlength="2000" placeholder="Message"></textarea>
 <button class="iconBtn" id="micBtn" type="button" aria-label="Voice input" title="Speak" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button><button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
 </div>
-<div id="attachPreview"></div>
+
 </div>
 </main>
 </div>
@@ -506,7 +507,7 @@ $('fileInput').onchange=async()=>{const files=[...$('fileInput').files];if(!file
   }catch(e){alert(f.name+' could not be read — please try JPG/PNG or a shorter video.');$('fileInput').value='';return}
  }
  try{var prev=pendingAttach?JSON.parse(pendingAttach):[];if(!Array.isArray(prev))prev=[prev];pendingAttach=JSON.stringify(prev.concat(out))}catch(e){pendingAttach=JSON.stringify(out)};
- $('attachPreview').innerHTML=out.map(o=>'<span class="att">'+(o.data.startsWith('data:video')?'<video src="'+o.data+'" muted></video>':o.data.startsWith('data:image')?'<img src="'+o.data+'">':'📎 ')+o.name.replace(/[<>&]/g,'')+'</span>').join(' ')+' <button type="button" onclick="pendingAttach=\'\';document.getElementById(\'attachPreview\').innerHTML=\'\'">×</button>';
+ $('attachPreview').innerHTML=JSON.parse(pendingAttach).map(o=>'<span class="att">'+(o.data.startsWith('data:video')?'<video src="'+o.data+'" muted></video>':o.data.startsWith('data:image')?'<img src="'+o.data+'">':'📎 ')+o.name.replace(/[<>&]/g,'')+'</span>').join(' ')+' <button type="button" onclick="pendingAttach=\'\';document.getElementById(\'attachPreview\').innerHTML=\'\'">×</button>';
  $('fileInput').value='';$('composer').focus()};
 let micRec=null;$('micBtn').onclick=()=>{if(micRec){try{micRec.stop()}catch(e){}return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){alert('Voice input is not supported in this browser — try Chrome.');return}
