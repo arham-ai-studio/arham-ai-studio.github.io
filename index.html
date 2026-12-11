@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Arham AI — Ask anything. Websites are our speciality.</title>
 <meta property="og:title" content="Arham AI — Your Website, Built in Chat">
-<meta property="og:description" content="Unlimited chats, 100 free tokens. Ask anything — websites are our speciality. $0.99 = 750 tokens.">
+<meta property="og:description" content="Unlimited chats, 100 free tokens. Ask anything — websites are our speciality. $0.99 = 1 month unlimited.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://arham-ai-studio.github.io/">
-<meta name="description" content="Ask anything. Websites are our speciality — preview before you say yes. 100 free tokens, $0.99 = 750 tokens.">
+<meta name="description" content="Ask anything. Websites are our speciality — preview before you say yes. 100 free tokens, $0.99 = 1 month unlimited.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23161616'/%3E%3Ctext x='24' y='32' font-family='Arial' font-size='24' font-weight='bold' fill='%23ececec' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 
 
@@ -101,6 +101,12 @@ html[data-theme="light"] .topbar,html[data-theme="light"] .scroll,html[data-them
 #attachMenu.open{display:block!important}
 #profilePanel{display:none}
 #profilePanel.open{display:block!important}
+</style><style id="settings-center-20261211">
+#profilePanel.open{left:50%!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(92vw,560px)!important;aspect-ratio:1/1;max-height:92vh!important;overflow:auto!important;border-radius:20px!important;padding:22px!important}
+@media(max-width:600px){#profilePanel.open{width:94vw!important;aspect-ratio:auto;max-height:90vh!important}}
+html{font-size:clamp(14px,1.1vw,17px)}
+.app{width:100vw;height:100dvh}
+img,video{max-width:100%}
 </style></head>
 <body>
 <div class="app">
@@ -114,16 +120,16 @@ html[data-theme="light"] .topbar,html[data-theme="light"] .scroll,html[data-them
 <div class="buyBox"><b>Credits</b><p id="buyText">Unlimited chats. 1 message = 5 tokens. Free tokens every week — earn more by ads & referrals.</p>
 <button class="buyBtn" id="buyBtn" type="button">Buy tokens</button></div>
 <div class="buyBox" id="refBox" style="display:none"><b>Invite & earn</b><p>1 friend joins = <b style="color:#f0efe9">you both get 100 tokens</b> free. Share your link:</p><button class="buyBtn" id="refBtn" type="button">Copy invite link</button></div>
-<div class="account" id="accountBox"></div><div id="profilePanel"><div id="ppMenu"><button id="ppSettings" type="button">⚙ Settings</button><button id="ppOut2" type="button">Sign out</button></div><div id="ppSettingsView" style="display:none"><button id="ppBack" type="button">← Back</button><h3>Settings</h3><p id="ppText">Unlimited chats. 1 message = 5 tokens. Free 100 tokens to start + 100 free every week.</p>
+<div class="account" id="accountBox"></div><div id="profilePanel"><div id="ppMenu"><button id="ppSettings" type="button">⚙ Settings</button><button id="ppOut2" type="button">Sign out</button></div><div id="ppSettingsView" style="display:none"><button id="ppBack" type="button">← Back</button><h3>Settings</h3><p id="ppText">Unlimited chats. Usage balanced: small message 5 tokens, bigger work more. 100 tokens on login + 100/week, referral 300, ad 20, $4.99 = 1 month unlimited.</p>
 <div class="row"><span>Token balance</span><b id="ppBalance">—</b></div>
 <div class="row"><span>Referrals</span><b id="ppRefs">0</b></div>
-<button class="primary" id="ppBuy" type="button">Buy tokens — $0.99 = 750 tokens</button><button id="ppAd" type="button">▶ Watch ad · earn 20 tokens</button>
+<button class="primary" id="ppBuy" type="button">Buy tokens — $0.99 = 1 month unlimited</button><button id="ppAd" type="button">▶ Watch ad · earn 20 tokens</button>
 <button id="ppRef" type="button">Copy invite link · you both get 100 tokens</button>
 <button id="ppTheme" type="button">Theme: Dark</button>
 <button type="button" onclick="alert('Memory: your chats and preferences are saved to your account. Tell Arham AI in chat what to remember or forget.')">Memory</button>
 <button type="button" onclick="alert('Device data: chats sync to your Google account across devices. This device: '+navigator.userAgent)">Device data</button>
 <button type="button" onclick="location.href='privacy.html'">Privacy</button>
-<button type="button" onclick="alert('Help: describe your business in chat. Preview first, say yes when ready. Extra chat = 1 credit.')">Help</button>
+<button type="button" onclick="alert('Help: describe your business in chat. Preview first, say yes when ready. Bigger work uses more tokens. $4.99 = 1 month unlimited.')">Help</button>
 <button type="button" onclick="var i=document.getElementById('composer');if(!i.value.startsWith('Report an issue:'))i.value='Report an issue: '+i.value;i.focus();document.getElementById('profilePanel').classList.remove('open')">Report an issue</button>
 <button id="ppOut" type="button">Sign out</button></div></div>
 
@@ -150,8 +156,8 @@ html[data-theme="light"] .topbar,html[data-theme="light"] .scroll,html[data-them
 
 <div class="modal" id="authModal"><div class="sheet">
 <button class="closeX" id="authClose" type="button">×</button>
-<h2>Start your free chat</h2>
-<p class="sub">Continue with Google — no password, no card. Your chats stay saved here, and a new free chat unlocks every week.</p>
+<h2>Welcome to Arham AI</h2>
+<p class="sub">Continue with Google — no password, no card. You get 100 tokens on login, 100 free every week, 300 per referral.</p>
 <button class="googleBtn" id="googleBtn" type="button">Continue with Google</button>
 <div id="googleOfficial"></div>
 <div class="msg" id="authMsg"></div>
@@ -161,8 +167,8 @@ html[data-theme="light"] .topbar,html[data-theme="light"] .scroll,html[data-them
 <div class="modal" id="buyModal"><div class="sheet">
 <button class="closeX" id="buyClose" type="button">×</button>
 <h2>Buy tokens</h2>
-<p class="sub" id="buySub">1 credit = 1 new chat = 1 full website. Or invite a friend — you both earn a credit free.</p>
-<div class="buyPrice"><b>$1</b><span>= 1 credit · 1 credit = 1 chat</span></div><div style="display:flex;gap:9px;margin:14px 0 4px"><span class="chip">1 credit · $1</span><span class="chip">5 credits · $5</span><span class="chip">10 credits · $10</span></div>
+<p class="sub" id="buySub">$4.99 = 1 month unlimited use. Or invite a friend — you both get 300 tokens free.</p>
+<div class="buyPrice"><b>$4.99</b><span>= 1 month unlimited</span></div><div style="display:flex;gap:9px;margin:14px 0 4px"><span class="chip">1 month unlimited · $4.99</span><span class="chip">Referral · 300 tokens</span><span class="chip">Watch ad · 20 tokens</span></div>
 <ul class="buyList"><li>One full website, built in chat</li><li>Preview first — final only when you say yes</li><li>Invite a friend — you both get 100 tokens free</li><li>Your free weekly chat keeps coming too</li></ul>
 <a class="bigBtn" href="https://whop.com/cheap-website/cheap-website-extra-website/" target="_blank" rel="noopener">Buy tokens securely</a>
 <p class="authNote">After payment, tell us in any chat with your payment email — we open your new chat right away.</p>
@@ -223,9 +229,9 @@ function renderAccount(){
  const b=document.createElement('span');b.className='badge';b.textContent=role;
  box.querySelector('.who').append(n,b);box.querySelector('small').textContent=account.email;
  $('logout').onclick=()=>{account=null;activeId=null;pendingFirstMessage=null;pendingAttach='';typing=false;const cp=$('composer');if(cp){cp.value='';autoGrow()}const ap=$('attachPreview');if(ap)ap.innerHTML='';const cs=$('chatSearch');if(cs)cs.value='';outbox.length=0;if(client&&subscribed){try{client.unsubscribe('fwg1/out/'+subscribed)}catch(e){}subscribed=null}saveAccount();loadChats();renderAll()};
- if(account.role==='owner')$('buyText').textContent='Owner account — unlimited chats. Members get 1 free chat every week, extra chats 1 credit.';
- else if((account.credits||0)>0)$('buyText').textContent=''+account.credits+' credit'+(account.credits>1?'s':'')+' in your balance. 1 credit = 1 new chat.';
- else if(account.freeUnlockAt&&Date.now()<account.freeUnlockAt)$('buyText').textContent='Free tokens unlocks '+fmtDate(account.freeUnlockAt)+'. Extra chats cost 1 credit ($1).';
+ if(account.role==='owner')$('buyText').textContent='Owner account — unlimited chats. Members get 100 tokens on login + 100/week. $4.99 = 1 month unlimited.';
+ else if((account.credits||0)>0)$('buyText').textContent=''+account.credits+' tokens in your balance. Bigger work uses more tokens.';
+ else if(account.freeUnlockAt&&Date.now()<account.freeUnlockAt)$('buyText').textContent='Free tokens unlocks '+fmtDate(account.freeUnlockAt)+'. $4.99 = 1 month unlimited.';
  else $('buyText').textContent='Your FREE weekly chat is ready. Tap New chat to start.';
 }
 let chats=[],activeId=null;
@@ -605,7 +611,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
  if(icons[0]){icons[0].title='Home';icons[0].onclick=function(){click('logo')};}
  if(icons[1]){icons[1].title='Search chats';icons[1].onclick=function(){var s=document.getElementById('chatSearch');if(s)s.focus();};}
  if(icons[2]){icons[2].title='New chat';icons[2].onclick=function(){click('newChatBtn')};}
- var help=rail.querySelector('.visualRailHelp');if(help){help.title='Help';help.onclick=function(){alert('Help: describe your business in chat. Preview first, say yes when ready. Extra chat = 1 credit.');};}
+ var help=rail.querySelector('.visualRailHelp');if(help){help.title='Help';help.onclick=function(){alert('Help: describe your business in chat. Preview first, say yes when ready. Bigger work uses more tokens. $4.99 = 1 month unlimited.');};}
  var mark=rail.querySelector('.visualRailMark');if(mark){mark.style.cursor='pointer';mark.onclick=function(){click('logo')};}
 })();
 </script><style id="clean-fix1">
@@ -641,7 +647,7 @@ html[data-theme="light"] .side .newChat{background:#171717!important;color:#fff!
  if(out2&&out)out2.onclick=function(){out.click()};
  var acc=document.getElementById('accountBox');
  if(acc)acc.addEventListener('click',function(){if(menu&&view){menu.style.display='block';view.style.display='none'}},true);
-})();</script><style id="clean-fix4">.topRight{display:none!important}.topbar .model small,.topbar .model .dot{display:none!important}</style><script id="topbar-title-js">(function(){function upd(){var m=document.querySelector('.topbar .model');if(!m)return;var t='New chat';try{var c=(typeof activeChat==='function')?activeChat():null;if(c&&c.title)t=c.title}catch(e){}if(m.textContent!==t)m.textContent=t}setInterval(upd,600);upd()})();</script><style id="clean-fix5">.composer textarea{flex:1 1 auto!important;width:auto!important;resize:none!important}.composer{align-items:center!important}</style><script id="ad-token-js">(function(){var b=document.getElementById('ppAd');if(b)b.onclick=function(){window.appAlert('Ads are being connected. Soon: watch a short ad here and earn 20 tokens. Until then, free weekly tokens and referrals work.')}})();</script><script id="token-pill-js">(function(){function upd(){var el=document.getElementById('tokenPill');if(!el)return;try{if(typeof account!=='undefined'&&account){el.textContent='◆ '+(account.role==='owner'?'∞':(account.credits??account.tokens??0))+' tokens';el.style.display=''}else el.style.display='none'}catch(e){}}setInterval(upd,600);upd()})();</script><div id="tokenPopup" style="display:none;position:fixed;inset:0;z-index:290;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px"><div style="width:min(380px,100%);background:var(--surface,#1c1c1e);color:var(--fg,#f4f4f5);border:1px solid var(--line,#333);border-radius:16px;padding:20px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:16px">◆ Tokens</h3><button id="tpClose" type="button" style="border:0;background:transparent;color:inherit;font-size:18px;cursor:pointer">✕</button></div><p id="tpBal" style="font-size:28px;font-weight:750;margin:14px 0 4px">—</p><p style="opacity:.75;font-size:12.5px;margin:0 0 16px">1 message = 5 tokens · 100 free every week</p><button id="tpAd" type="button" style="display:block;width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid var(--line,#444);background:transparent;color:inherit;cursor:pointer;text-align:left">▶ Watch ad · earn 20 tokens</button><button id="tpRef" type="button" style="display:block;width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid var(--line,#444);background:transparent;color:inherit;cursor:pointer;text-align:left">Invite friend · both get 100 tokens</button><button id="tpBuy" type="button" style="display:block;width:100%;padding:12px;margin-top:8px;border-radius:10px;border:0;background:var(--accent,#f4f4f5);color:var(--bg,#111);font-weight:650;cursor:pointer">Buy 750 tokens · $0.99</button></div></div>
+})();</script><style id="clean-fix4">.topRight{display:none!important}.topbar .model small,.topbar .model .dot{display:none!important}</style><script id="topbar-title-js">(function(){function upd(){var m=document.querySelector('.topbar .model');if(!m)return;var t='New chat';try{var c=(typeof activeChat==='function')?activeChat():null;if(c&&c.title)t=c.title}catch(e){}if(m.textContent!==t)m.textContent=t}setInterval(upd,600);upd()})();</script><style id="clean-fix5">.composer textarea{flex:1 1 auto!important;width:auto!important;resize:none!important}.composer{align-items:center!important}</style><script id="ad-token-js">(function(){var b=document.getElementById('ppAd');if(b)b.onclick=function(){window.appAlert('Ads are being connected. Soon: watch a short ad here and earn 20 tokens. Until then, free weekly tokens and referrals work.')}})();</script><script id="token-pill-js">(function(){function upd(){var el=document.getElementById('tokenPill');if(!el)return;try{if(typeof account!=='undefined'&&account){el.textContent='◆ '+(account.role==='owner'?'∞':(account.credits??account.tokens??0))+' tokens';el.style.display=''}else el.style.display='none'}catch(e){}}setInterval(upd,600);upd()})();</script><div id="tokenPopup" style="display:none;position:fixed;inset:0;z-index:290;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px"><div style="width:min(380px,100%);background:var(--surface,#1c1c1e);color:var(--fg,#f4f4f5);border:1px solid var(--line,#333);border-radius:16px;padding:20px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:16px">◆ Tokens</h3><button id="tpClose" type="button" style="border:0;background:transparent;color:inherit;font-size:18px;cursor:pointer">✕</button></div><p id="tpBal" style="font-size:28px;font-weight:750;margin:14px 0 4px">—</p><p style="opacity:.75;font-size:12.5px;margin:0 0 16px">1 message = 5 tokens · 100 free every week</p><button id="tpAd" type="button" style="display:block;width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid var(--line,#444);background:transparent;color:inherit;cursor:pointer;text-align:left">▶ Watch ad · earn 20 tokens</button><button id="tpRef" type="button" style="display:block;width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid var(--line,#444);background:transparent;color:inherit;cursor:pointer;text-align:left">Invite friend · both get 100 tokens</button><button id="tpBuy" type="button" style="display:block;width:100%;padding:12px;margin-top:8px;border-radius:10px;border:0;background:var(--accent,#f4f4f5);color:var(--bg,#111);font-weight:650;cursor:pointer">Get 1 month unlimited · $4.99</button></div></div>
 <script id="token-popup-js">(function(){var pop=document.getElementById('tokenPopup'),pill=document.getElementById('tokenPill');
 function bal(){try{return (typeof account!=='undefined'&&account)?(account.role==='owner'?'∞':(account.credits??account.tokens??0)):'—'}catch(e){return '—'}}
 if(pill){pill.style.cursor='pointer';pill.onclick=function(){document.getElementById('tpBal').textContent=bal()+' tokens';pop.style.display='flex'}}
@@ -650,4 +656,4 @@ pop.addEventListener('click',function(e){if(e.target===pop)pop.style.display='no
 document.getElementById('tpAd').onclick=function(){pop.style.display='none';var b=document.getElementById('ppAd');if(b)b.click()};
 document.getElementById('tpRef').onclick=function(){pop.style.display='none';var b=document.getElementById('ppRef');if(b)b.click()};
 document.getElementById('tpBuy').onclick=function(){pop.style.display='none';var b=document.getElementById('ppBuy');if(b)b.click()};
-})();</script><script id="data-clear-js">(function(){try{if(!localStorage.getItem('fwg-clear-resetall-20261211b')){Object.keys(localStorage).filter(function(k){return k.indexOf('fwg-')===0}).forEach(function(k){localStorage.removeItem(k)});localStorage.setItem('fwg-clear-resetall-20261211b','1');location.reload()}}catch(e){}})();</script><script id="ready-js">requestAnimationFrame(function(){document.body.classList.add('ready')});setTimeout(function(){document.body.classList.add('ready')},600);</script></body></html>
+})();</script><script id="data-clear-js">(function(){try{if(!localStorage.getItem('fwg-clear-20261211c')){Object.keys(localStorage).filter(function(k){return k.indexOf('fwg-')===0}).forEach(function(k){localStorage.removeItem(k)});localStorage.setItem('fwg-clear-20261211c','1');location.reload()}}catch(e){}})();</script><script id="ready-js">requestAnimationFrame(function(){document.body.classList.add('ready')});setTimeout(function(){document.body.classList.add('ready')},600);</script></body></html>
