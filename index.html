@@ -581,7 +581,8 @@ $('logo').onclick=()=>{activeId=null;typing=false;saveChats();renderAll();docume
 try{const r=new URLSearchParams(location.search).get('ref');if(r)localStorage.setItem('cw-ref',r)}catch(e){}
 let account=null;try{account=JSON.parse(localStorage.getItem('fwg-account')||'null')}catch(e){}
 function fmtDate(ts){return new Date(ts).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}
-async function syncChats(){if(!account)return false;try{const res=await authRequest({action:'chats',email:account.email,token:account.token});
+async function syncChats(){if(!account)return false;const email=account.email;try{const res=await authRequest({action:'chats',email,token:account.token});
+ if(!account||account.email!==email)return false; // logged out / switched while syncing: never write old user's chats into guest/new storage
  if(res&&res.ok&&Array.isArray(res.chats)){
   res.chats.forEach(sc=>{try{localStorage.setItem('cw-thread-'+sc.id,JSON.stringify(sc.messages.map(m=>({from:m.from==='visitor'?'visitor':'ai',text:m.text,attach:m.attach||''}))))}catch(e){}
    const ex=chats.find(c=>c.id===sc.id);
@@ -733,8 +734,10 @@ async function startNewChat(firstText){
  newChatBusy=true;
  const btn=$('newChatBtn');btn.disabled=true;btn.style.opacity=.6;
  try{
+  const email=account.email;
   const preId=newSessionId();
-  const res=await authRequest({action:'newchat',email:account.email,token:account.token,chatId:preId});
+  const res=await authRequest({action:'newchat',email,token:account.token,chatId:preId});
+  if(!account||account.email!==email)return; // logged out / switched mid-request: chat is registered server-side and syncs back on that account's next login; don't mutate the new session
   if(!res.ok){
    if(res.error==='login required'){pendingFirstMessage=(firstText===undefined?null:firstText);sessionExpired();openAuth();return}
    if(res.error==='payment_required'){account.freeUnlockAt=res.freeUnlockAt;saveAccount();
@@ -800,7 +803,9 @@ function initGoogle(){
  googleReady=true;
 }
 $('googleBtn').onclick=()=>{initGoogle();if(typeof google!=='undefined')google.accounts.id.prompt()};
+let googleBusy=false;
 async function onGoogleCredential(resp){
+ if(googleBusy)return;googleBusy=true;
  const msg=$('authMsg');msg.className='msg';
  try{
   const res=await authRequest({action:'google',idToken:resp.credential,ref:(()=>{try{return localStorage.getItem('cw-ref')||''}catch(e){return ''}})()});
@@ -811,7 +816,7 @@ async function onGoogleCredential(resp){
   const first=pendingFirstMessage;pendingFirstMessage=null;
   const synced=await syncChats();
   if(first!==null&&first!==undefined&&(first||pendingAttach))startNewChat(first);else if(synced&&!chats.length)startNewChat();
- }catch(e){msg.textContent=e.message;msg.className='msg err'}
+ }catch(e){msg.textContent=e.message;msg.className='msg err'}finally{googleBusy=false}
 }
 function sessionExpired(){
  // Token no longer valid (rotated out / account reset): the UI kept showing
@@ -820,8 +825,9 @@ function sessionExpired(){
  account=null;activeId=null;typing=false;saveAccount();loadChats();renderAll();
  toast('Session expired — please sign in again')}
 async function refreshStatus(){
- if(!account)return;
- try{const res=await authRequest({action:'status',email:account.email,token:account.token});
+ if(!account)return;const email=account.email;
+ try{const res=await authRequest({action:'status',email,token:account.token});
+  if(!account||account.email!==email)return; // stale status must not overwrite/expire a different session
   if(res.ok){account.credits=res.credits;account.freeUnlockAt=res.freeUnlockAt||0;account.refCode=res.refCode||account.refCode;account.referrals=res.referrals||0;saveAccount()}
   else if(res.error==='login required')sessionExpired()}catch(e){}
 }
