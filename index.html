@@ -633,7 +633,14 @@ let thread=[],typing=false,typingSeq=0;
 function loadThread(){thread=[];if(activeId){try{thread=JSON.parse(localStorage.getItem('cw-thread-'+activeId)||'[]')}catch(e){}}}
 function saveThread(){if(activeId)try{localStorage.setItem('cw-thread-'+activeId,JSON.stringify(thread.slice(-80)))}catch(e){}}
 function linkify(el,text){for(const p of String(text).split(/(https?:\/\/[^\s]+)/g)){
- if(/^https?:\/\//.test(p)){const a=document.createElement('a');a.href=p;a.target='_blank';a.rel='noopener';a.textContent=p;el.appendChild(a)}
+ if(/^https?:\/\//.test(p)){
+  // Sentence punctuation after a link ("Preview: https://x.deed.page/ — tell me"
+  // or "...page/.") was swallowed into the href, breaking the preview link.
+  let url=p,trail='';
+  while(url&&/[.,;:!?'"\u201d\u2019\]}>]/.test(url.slice(-1))){trail=url.slice(-1)+trail;url=url.slice(0,-1)}
+  while(url.endsWith(')')&&!url.includes('(')){trail=')'+trail;url=url.slice(0,-1)}
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=url;el.appendChild(a);
+  if(trail)el.appendChild(document.createTextNode(trail))}
  else el.appendChild(document.createTextNode(p))}}
 function renderThread(){
  const el=$('thread');el.innerHTML='';const chat=activeChat();
