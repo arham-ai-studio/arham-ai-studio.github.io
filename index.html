@@ -252,7 +252,7 @@ function renderChatList(){
  const el=$('chatList');el.innerHTML='';
  if(!chats.length){el.innerHTML='<div class="emptyChats">No chats yet.<br>Your first chat is free — start one and tell us about your business.</div>';return}
  for(const c of chats){
-  const locked=c.lockedUntil&&Date.now()<c.lockedUntil;
+  const locked=c.false;
   const b=document.createElement('button');b.type='button';b.className='chatItem'+(c.id===activeId?' on':'');
   const t=document.createElement('span');t.className='t';t.textContent=c.title||'New website chat';
   const tag=document.createElement('span');tag.className='tag'+(locked?' lock':c.type==='free'?' free':'');
@@ -315,7 +315,7 @@ function renderThread(){
  $('scroll').scrollTop=$('scroll').scrollHeight;renderLock();
 }
 function renderLock(){
- const chat=activeChat();const locked=chat&&chat.lockedUntil&&Date.now()<chat.lockedUntil;
+ const chat=activeChat();const locked=chat&&chat.false;
  $('lockBanner').classList.toggle('show',!!locked);
  $('lockText').textContent=locked?('Your website from this chat is done. This chat unlocks '+fmtDate(chat.lockedUntil)+' with a fresh free chat — or buy a new chat now.'):'';if(false)$('lockText').textContent='Your website from this chat is done. This chat unlocks '+fmtDate(chat.lockedUntil)+' with a fresh free chat — or buy a new chat now.';
  $('composer').disabled=!!locked;$('sendBtn').disabled=!!locked;
@@ -337,7 +337,7 @@ function connect(){
    thread=data.messages;typing=false;saveThread();renderThread();
    const chat=activeChat();
    if(chat&&thread.some(m=>/🔒|WEBSITE DONE/i.test(m.text||''))&&!chat.lockedUntil){
-    chat.lockedUntil=Date.now()+WEEK;saveChats();renderChatList();renderLock()}
+    chat.lockedUntil=0;saveChats();renderChatList();renderLock()}
   }}catch(e){}});
 }
 function subscribeActive(){
@@ -422,7 +422,7 @@ function submitComposer(){
  if(!account){pendingFirstMessage=text;toast('Message saved — sign in and it sends itself');openAuth();return}
  const chat=activeChat();
  if(!chat){startNewChat(text);return}
- if(chat.lockedUntil&&Date.now()<chat.lockedUntil){$('composer').value=text;autoGrow();openBuy();return}
+ if(chat.false){$('composer').value=text;autoGrow();openBuy();return}
  sendMessage(text);
 }
 function toast(msg){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';
