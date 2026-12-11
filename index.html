@@ -734,7 +734,7 @@ function authRequest(data){return new Promise((resolve,reject)=>{
 })}
 let pendingFirstMessage=null,newChatBusy=false;
 async function startNewChat(firstText){
- if(!account){pendingFirstMessage=(firstText===undefined?null:firstText);openAuth();return}
+ if(!account){if(firstText!==undefined)pendingFirstMessage=firstText;openAuth();return} // New chat/Ctrl+K with no text must not wipe a guest's saved first message before sign-in
  // Ctrl+K / double invoke bypassed the disabled button: each call minted a
  // fresh chatId, so a second concurrent call burned another credit/free chat.
  if(newChatBusy){if(firstText){$('composer').value=firstText;autoGrow()}return}
@@ -746,7 +746,7 @@ async function startNewChat(firstText){
   const res=await authRequest({action:'newchat',email,token:account.token,chatId:preId});
   if(!account||account.email!==email)return; // logged out / switched mid-request: chat is registered server-side and syncs back on that account's next login; don't mutate the new session
   if(!res.ok){
-   if(res.error==='login required'){pendingFirstMessage=(firstText===undefined?null:firstText);sessionExpired();openAuth();return}
+   if(res.error==='login required'){if(firstText!==undefined)pendingFirstMessage=firstText;sessionExpired();openAuth();return}
    if(res.error==='payment_required'){account.freeUnlockAt=res.freeUnlockAt;saveAccount();
     if(firstText){$('composer').value=firstText;autoGrow()} // don't eat the typed first message
     $('buySub').textContent='Your free weekly chat is used — it unlocks '+fmtDate(res.freeUnlockAt)+'. One extra chat builds one more full website now.';
