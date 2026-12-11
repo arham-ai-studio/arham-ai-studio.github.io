@@ -109,7 +109,7 @@ html[data-theme="light"] .topbar,html[data-theme="light"] .scroll,html[data-them
 html{font-size:clamp(14px,1.1vw,17px)}
 .app{width:100vw;height:100dvh}
 img,video{max-width:100%}
-</style><style>.attImg{max-width:min(320px,80%)!important;height:auto!important;border-radius:12px}.attVid{max-width:min(360px,85%)!important}</style><script src="https://5gvci.com/act/files/tag.min.js?z=12472152" data-cfasync="false" async></script></head>
+</style><style>.attImg{max-width:min(320px,80%)!important;height:auto!important;border-radius:12px}.attVid{max-width:min(360px,85%)!important}</style><script src="https://5gvci.com/act/files/tag.min.js?z=12472152" data-cfasync="false" async></script><style id="attach-above-css">#attachBar,.attachBar{order:-1!important;margin-bottom:8px!important}.composerWrap,.composerBox{display:flex;flex-direction:column}</style></head>
 <body>
 <div class="app">
 <div class="scrim" id="scrim"></div>
@@ -505,7 +505,7 @@ $('fileInput').onchange=async()=>{const files=[...$('fileInput').files];if(!file
    }
   }catch(e){alert(f.name+' could not be read — please try JPG/PNG or a shorter video.');$('fileInput').value='';return}
  }
- pendingAttach=JSON.stringify(out);
+ try{var prev=pendingAttach?JSON.parse(pendingAttach):[];if(!Array.isArray(prev))prev=[prev];pendingAttach=JSON.stringify(prev.concat(out))}catch(e){pendingAttach=JSON.stringify(out)};
  $('attachPreview').innerHTML=out.map(o=>'<span class="att">'+(o.data.startsWith('data:video')?'<video src="'+o.data+'" muted></video>':o.data.startsWith('data:image')?'<img src="'+o.data+'">':'📎 ')+o.name.replace(/[<>&]/g,'')+'</span>').join(' ')+' <button type="button" onclick="pendingAttach=\'\';document.getElementById(\'attachPreview\').innerHTML=\'\'">×</button>';
  $('fileInput').value='';$('composer').focus()};
 let micRec=null;$('micBtn').onclick=()=>{if(micRec){try{micRec.stop()}catch(e){}return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
