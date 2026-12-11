@@ -954,4 +954,32 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 (function(){var m=document.getElementById('attachMenu');if(!m)return;
  m.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){m.classList.remove('open');m.style.display='none';});});
 })();
-</script><style id="watchdog-20261211f">.iconBtn:hover{background:#28282c!important;color:#fff!important;transform:none!important}.iconBtn:focus-visible{color:#fff!important}</style><style id="watchdog-20261211g">.welcome{animation:none!important;opacity:1!important;visibility:visible!important}</style><script id="watchdog-20261211g-js">(function(){var m=document.getElementById('attachMenu'),b=document.getElementById('attachBtn');if(!m)return;document.addEventListener('click',function(e){var open=m.classList.contains('open')||getComputedStyle(m).display!=='none';if(open&&!m.contains(e.target)&&!(b&&b.contains(e.target))){m.classList.remove('open');m.style.display='';}},true);})();</script><style id="watchdog-20261211h">#attachMenu{left:calc(50% - 150px)!important;bottom:96px!important}@media(max-width:860px){#attachMenu{left:12px!important}}</style><script id="watchdog-20261211h-js">(function(){var m=document.getElementById('attachMenu'),b=document.getElementById('attachBtn');if(!m||!b)return;b.addEventListener('click',function(){var r=b.getBoundingClientRect();m.style.setProperty('left',Math.max(12,Math.min(r.left-10,innerWidth-264))+'px','important');m.style.setProperty('bottom',(innerHeight-r.top+12)+'px','important');});})();</script><style id="watchdog-20261211i">#attachMenu{padding:6px!important}#attachMenu button{padding:8px 10px!important;font-size:13.5px!important;gap:10px!important}#attachMenu small{font-size:11px!important;margin-top:1px!important}</style><style id="watchdog-20261211j">#attachPreview .att,.att{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.25)!important;color:#f0efe9!important}</style></body></html>
+</script><style id="watchdog-20261211f">.iconBtn:hover{background:#28282c!important;color:#fff!important;transform:none!important}.iconBtn:focus-visible{color:#fff!important}</style><style id="watchdog-20261211g">.welcome{animation:none!important;opacity:1!important;visibility:visible!important}</style><script id="watchdog-20261211g-js">(function(){var m=document.getElementById('attachMenu'),b=document.getElementById('attachBtn');if(!m)return;document.addEventListener('click',function(e){var open=m.classList.contains('open')||getComputedStyle(m).display!=='none';if(open&&!m.contains(e.target)&&!(b&&b.contains(e.target))){m.classList.remove('open');m.style.display='';}},true);})();</script><style id="watchdog-20261211h">#attachMenu{left:calc(50% - 150px)!important;bottom:96px!important}@media(max-width:860px){#attachMenu{left:12px!important}}</style><script id="watchdog-20261211h-js">(function(){var m=document.getElementById('attachMenu'),b=document.getElementById('attachBtn');if(!m||!b)return;b.addEventListener('click',function(){var r=b.getBoundingClientRect();m.style.setProperty('left',Math.max(12,Math.min(r.left-10,innerWidth-264))+'px','important');m.style.setProperty('bottom',(innerHeight-r.top+12)+'px','important');});})();</script><style id="watchdog-20261211i">#attachMenu{padding:6px!important}#attachMenu button{padding:8px 10px!important;font-size:13.5px!important;gap:10px!important}#attachMenu small{font-size:11px!important;margin-top:1px!important}</style><style id="watchdog-20261211j">#attachPreview .att,.att{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.25)!important;color:#f0efe9!important}</style><style id="side-panel-boss-20261211">
+/* Boss: side panel same color as right side, divider line, resizable, long chat names truncate */
+:root{--sideW:260px}
+.side{width:var(--sideW)!important;flex:0 0 var(--sideW)!important;background:#1c1c1b!important;border-right:1px solid #333331!important;position:relative!important;overflow:hidden!important}
+.main{background:#1c1c1b!important}
+html[data-theme="light"] .side{background:#f5f4f0!important;border-right:1px solid #d8d8d2!important}
+html[data-theme="light"] .main{background:#f5f4f0!important}
+.side .chatList{overflow-x:hidden!important;min-width:0!important}
+.side .chatItem{max-width:100%!important;min-width:0!important;overflow:hidden!important}
+.side .chatItem .t{flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.side .chatItem .tag{flex:0 0 auto!important}
+.side .account .who,.side .account small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+#sideResize{position:absolute;top:0;right:-3px;width:7px;height:100%;cursor:ew-resize;z-index:70;touch-action:none}
+#sideResize:hover,#sideResize.dragging{background:rgba(255,255,255,.18)}
+html[data-theme="light"] #sideResize:hover,html[data-theme="light"] #sideResize.dragging{background:rgba(0,0,0,.14)}
+@media(max-width:860px){.side{width:min(300px,86vw)!important;flex:none!important;position:fixed!important}#sideResize{display:none!important}}
+</style>
+<script id="side-panel-boss-20261211-js">(function(){
+ var side=document.querySelector('.side');if(!side)return;
+ try{var w=parseInt(localStorage.getItem('cw-sideW')||'',10);if(w>=200&&w<=420)document.documentElement.style.setProperty('--sideW',w+'px');}catch(e){}
+ var h=document.createElement('div');h.id='sideResize';h.title='Drag to resize';side.appendChild(h);
+ var dragging=false;
+ h.addEventListener('pointerdown',function(e){dragging=true;h.classList.add('dragging');h.setPointerCapture(e.pointerId);e.preventDefault();});
+ h.addEventListener('pointermove',function(e){if(!dragging)return;var w=Math.max(200,Math.min(420,e.clientX));document.documentElement.style.setProperty('--sideW',w+'px');try{localStorage.setItem('cw-sideW',String(w));}catch(err){}});
+ function end(){dragging=false;h.classList.remove('dragging');}
+ h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+ h.addEventListener('dblclick',function(){document.documentElement.style.setProperty('--sideW','260px');try{localStorage.setItem('cw-sideW','260');}catch(e){}});
+})();
+</script></body></html>
