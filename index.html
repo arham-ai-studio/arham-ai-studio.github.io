@@ -758,7 +758,7 @@ function openBuy(){$('buyModal').classList.add('open')}
 $('buyBtn').onclick=openBuy;$('lockBuy').onclick=openBuy;
 $('buyClose').onclick=()=>$('buyModal').classList.remove('open');
 $('buyModal').addEventListener('click',e=>{if(e.target===$('buyModal'))$('buyModal').classList.remove('open')});
-let pendingAttach='';
+let pendingAttach='',attachSeq=0;
 function sendMessage(text){
  const chat=activeChat();if(!chat)return;
  if(!chat.title||chat.title==='New website chat'){chat.title=text.slice(0,42);saveChats();renderChatList()}
@@ -840,26 +840,26 @@ loadChats();renderAll();connect();refreshStatus();syncChats();
 setInterval(renderLock,60000);
 // FEATURES JS
 
-$('fileInput').onchange=()=>{const f=$('fileInput').files[0];if(!f)return;
+$('fileInput').onchange=()=>{const f=$('fileInput').files[0];if(!f)return;const owner=account?account.email:null,seq=++attachSeq,stale=()=>seq!==attachSeq||(owner&&( !account||account.email!==owner));
  if(!f.type.startsWith('image/')&&!f.type.startsWith('video/')){alert('Please send an image or a short video — other file types cannot be attached here.');$('fileInput').value='';return}
  if(!f.type.startsWith('image/')&&f.size>900000){alert('Video too big — max 900 KB. Please send a shorter video, or describe it and we will build from that.');$('fileInput').value='';return}
  if(f.size>12000000){alert('File too big — please send a smaller image.');$('fileInput').value='';return}
- const done=data=>{if(data.length>1250000){alert('That file is too big to send — please use a smaller image or a short video under 900 KB.');$('fileInput').value='';return}pendingAttach=data;
+ const done=data=>{if(stale())return;if(data.length>1250000){alert('That file is too big to send — please use a smaller image or a short video under 900 KB.');$('fileInput').value='';return}pendingAttach=data;
   $('attachPreview').innerHTML='<span class="att">'+(data.startsWith('data:video')?'<video src="'+data+'" muted></video>':'<img src="'+data+'">')+f.name.replace(/[<>&]/g,'')+' <button type="button" onclick="pendingAttach=\'\';document.getElementById(\'attachPreview\').innerHTML=\'\'">×</button></span>';
   $('composer').focus()};
  if(f.type.startsWith('image/')){const img=new Image();const ourl=URL.createObjectURL(f);
   img.onload=()=>{const sc=Math.min(1,1280/Math.max(img.width,img.height));
   const cv=document.createElement('canvas');cv.width=img.width*sc;cv.height=img.height*sc;
   cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(ourl);done(cv.toDataURL('image/jpeg',.78))};
-  img.onerror=()=>{URL.revokeObjectURL(ourl);$('fileInput').value='';alert('That image could not be read here (HEIC photos often fail) — please send a JPG or PNG screenshot of it instead.')};
+  img.onerror=()=>{URL.revokeObjectURL(ourl);if(stale())return;$('fileInput').value='';alert('That image could not be read here (HEIC photos often fail) — please send a JPG or PNG screenshot of it instead.')};
   img.src=ourl}
- else{const r=new FileReader();r.onload=()=>done(r.result);r.onerror=()=>{$('fileInput').value='';alert('That video could not be read — please try a shorter clip.')};r.readAsDataURL(f)}
+ else{const r=new FileReader();r.onload=()=>done(r.result);r.onerror=()=>{if(stale())return;$('fileInput').value='';alert('That video could not be read — please try a shorter clip.')};r.readAsDataURL(f)}
  $('fileInput').value=''};
-$('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let micRec=null;$('micBtn').onclick=()=>{if(micRec){try{micRec.stop()}catch(e){}return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){alert('Voice input is not supported in this browser — try Chrome.');return}
- toast('Listening… speak now');const rec=new SR();rec.lang='en-US';rec.interimResults=false;$('micBtn').textContent='●';
- rec.onresult=e=>{const cp=$('composer');const t=e.results[0][0].transcript.trim();if(t)cp.value=cp.value&&!/\s$/.test(cp.value)?cp.value+' '+t:cp.value+t;cp.dispatchEvent(new Event('input',{bubbles:true}));$('micBtn').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>';autoGrow()};
- rec.onerror=()=>$('micBtn').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>';rec.onend=()=>$('micBtn').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>';rec.start()};
+ toast('Listening… speak now');const owner=account?account.email:null;const rec=new SR();micRec=rec;rec.lang='en-US';rec.interimResults=false;$('micBtn').textContent='●';
+ rec.onresult=e=>{if(owner&&(!account||account.email!==owner))return;const cp=$('composer');const t=e.results[0][0].transcript.trim();if(t)cp.value=cp.value&&!/\s$/.test(cp.value)?cp.value+' '+t:cp.value+t;cp.dispatchEvent(new Event('input',{bubbles:true}));$('micBtn').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>';autoGrow()};
+ rec.onerror=()=>$('micBtn').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>';rec.onend=()=>{micRec=null;$('micBtn').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>'};try{rec.start()}catch(e){micRec=null}};
 const _renderChatList=renderChatList;
 renderChatList=function(){_renderChatList();
  const q=($('chatSearch')?.value||'').toLowerCase();
