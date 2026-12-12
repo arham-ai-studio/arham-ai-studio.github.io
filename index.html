@@ -826,4 +826,108 @@ html[data-theme="light"] .welcome .kicker{background:#141416;color:#fff}
  var wrap=document.querySelector('.composerWrap');
  if(wrap&&!wrap.querySelector('.composerNote')){var n=document.createElement('div');n.className='composerNote';n.textContent='Arham AI can make mistakes. Check important work.';wrap.appendChild(n)}
 })();</script>
+<style id="autoscroll-connectors-css">
+#scroll{scroll-behavior:smooth}
+#connModal{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(5px);padding:16px;box-sizing:border-box}
+#connModal.open{display:flex}
+.connSheet{width:min(460px,100%);max-height:92dvh;overflow:auto;background:var(--surface,#17171a);color:var(--fg,#fff);border:1px solid var(--line,#333);border-radius:22px;padding:24px;box-sizing:border-box;box-shadow:0 28px 80px rgba(0,0,0,.5)}
+.connSheet h2{margin:0 36px 6px 0;font-size:24px;letter-spacing:-.03em}
+.connSheet .connSub{color:var(--muted,#aaa);font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.connClose{float:right;width:36px;height:36px;border-radius:50%;border:1px solid var(--line,#333);background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.connRow{display:flex;gap:13px;align-items:center;width:100%;text-align:left;padding:14px;border:1px solid var(--line,#333);border-radius:16px;background:transparent;color:inherit;cursor:pointer;margin-top:10px;box-sizing:border-box}
+.connRow:hover{border-color:var(--fg,#fff)}
+.connIcon{flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:#fff;color:#111;display:grid;place-items:center;font-weight:850;font-size:19px}
+html[data-theme="light"] .connIcon{background:#141416;color:#fff}
+.connMeta{flex:1;min-width:0}.connMeta b{display:block;font-size:16px}.connMeta small{display:block;color:var(--muted,#aaa);font-size:12.5px;line-height:1.4;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.connState{flex:none;font-size:12px;font-weight:750;padding:7px 11px;border-radius:999px;border:1px solid var(--line,#333)}
+.connState.on{background:#fff;color:#111;border-color:#fff}
+html[data-theme="light"] .connState.on{background:#141416;color:#fff;border-color:#141416}
+.connBtn{display:block;width:100%;padding:15px;margin-top:12px;border-radius:14px;border:0;background:#fff;color:#111;font-size:16px;font-weight:800;cursor:pointer}
+html[data-theme="light"] .connBtn{background:#141416;color:#fff}
+.connBtn.ghost{background:transparent;color:inherit;border:1px solid var(--line,#333);font-weight:700}
+.connBtn:disabled{opacity:.55;cursor:wait}
+.connNote{color:var(--muted,#aaa);font-size:12px;line-height:1.55;margin:14px 2px 0;text-align:center}
+.connSteps{display:flex;gap:7px;margin:14px 0 4px}.connSteps i{flex:1;height:5px;border-radius:99px;background:var(--line,#333)}.connSteps i.on{background:var(--fg,#fff)}
+.connSpin{display:inline-block;width:15px;height:15px;border:2px solid #999;border-top-color:currentColor;border-radius:50%;vertical-align:-3px;margin-right:8px;animation:connSpin .7s linear infinite}
+@keyframes connSpin{to{transform:rotate(360deg)}}
+#moreToolsPanel button[data-connector]{position:relative}
+#moreToolsPanel button[data-connector].connected:after{content:"● Connected";display:block;font-size:10.5px;font-weight:750;opacity:.75;margin-top:2px}
+</style>
+<script id="autoscroll-connectors">(function(){
+/* ---- Auto-scroll: reply ate hi chat khud neeche ---- */
+var sc=document.getElementById('scroll'),th=document.getElementById('thread');
+function toBottom(smooth){if(!sc)return;try{sc.scrollTo({top:sc.scrollHeight,behavior:smooth?'smooth':'instant'})}catch(e){sc.scrollTop=sc.scrollHeight}}
+window.arhamScrollBottom=function(){toBottom(true);[140,420].forEach(function(ms){setTimeout(function(){toBottom(true)},ms)});setTimeout(function(){if(sc&&sc.scrollHeight-sc.clientHeight-sc.scrollTop>80)toBottom(false)},600);setTimeout(function(){if(sc&&sc.scrollHeight-sc.clientHeight-sc.scrollTop>80)toBottom(false)},1100)};
+var lastSig='';
+function sig(){if(!th)return'';var rows=th.querySelectorAll('.msgRow,.sysNote');if(!rows.length)return'0';var last=rows[rows.length-1];return rows.length+'|'+last.className+'|'+(last.textContent||'').length+'|'+(last.textContent||'').slice(-60)}
+function check(){var s=sig();if(s===lastSig)return;var first=!lastSig;lastSig=s;if(first)return;window.arhamScrollBottom()}
+if(th&&window.MutationObserver){new MutationObserver(function(){check();requestAnimationFrame(check);setTimeout(check,60)}).observe(th,{childList:true,subtree:false})}
+document.addEventListener('load',function(e){if(e.target&&e.target.tagName==='IMG'&&th&&th.contains(e.target))toBottom(true)},true);
+lastSig=sig();
+
+/* ---- Connectors: functional connect flow UI ---- */
+var CONN=[
+ {id:'gmail',name:'Gmail',icon:'G',desc:'Read & draft email in chat',prompt:'Use Gmail: '},
+ {id:'drive',name:'Google Drive',icon:'D',desc:'Find & use your files',prompt:'Use Google Drive: '},
+ {id:'calendar',name:'Calendar',icon:'C',desc:'Check & plan your schedule',prompt:'Use Calendar: '},
+ {id:'whatsapp',name:'WhatsApp',icon:'W',desc:'Draft & plan messages',prompt:'Use WhatsApp: '},
+ {id:'youtube',name:'YouTube',icon:'Y',desc:'Titles, scripts & channel help',prompt:'Use YouTube: '},
+ {id:'github',name:'GitHub',icon:'GH',desc:'Code, repos & issues help',prompt:'Use GitHub: '}
+];
+var NAMES={};CONN.forEach(function(c){NAMES[c.name]=c});
+function acct(){try{return JSON.parse(localStorage.getItem('fwg-account')||'null')}catch(e){return null}}
+function storeKey(){var a=acct();return 'fwg-connectors-'+(a?a.email:'guest')}
+function load(){try{return JSON.parse(localStorage.getItem(storeKey())||'{}')}catch(e){return{}}}
+function save(v){try{localStorage.setItem(storeKey(),JSON.stringify(v))}catch(e){}paintChips()}
+function paintChips(){var st=load();document.querySelectorAll('#moreToolsPanel button[data-tool]').forEach(function(b){var c=NAMES[b.dataset.tool];if(c){b.dataset.connector=c.id;b.classList.toggle('connected',!!st[c.id])}})}
+var modal=document.createElement('div');modal.id='connModal';modal.setAttribute('role','dialog');modal.setAttribute('aria-label','Connectors');
+modal.innerHTML='<div class="connSheet"></div>';document.body.appendChild(modal);
+var sheet=modal.querySelector('.connSheet');
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function close(){modal.classList.remove('open')}
+modal.addEventListener('click',function(e){if(e.target===modal)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+function openList(){
+ var st=load(),a=acct();
+ sheet.innerHTML='<button type="button" class="connClose" aria-label="Close">✕</button><h2>Connectors</h2><p class="connSub">Connect your apps, then ask Arham AI to use them in chat.'+(a?' Signed in as <b>'+esc(a.email)+'</b>.':' Sign in first, then connect.')+'</p>'+
+ CONN.map(function(c){return '<button type="button" class="connRow" data-open="'+c.id+'"><span class="connIcon">'+c.icon+'</span><span class="connMeta"><b>'+c.name+'</b><small>'+c.desc+'</small></span><span class="connState'+(st[c.id]?' on':'')+'">'+(st[c.id]?'Connected':'Connect')+'</span></button>'}).join('')+
+ '<p class="connNote">You stay in control — disconnect any time. Arham AI asks before using your data.</p>';
+ sheet.querySelector('.connClose').onclick=close;
+ sheet.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){openOne(b.dataset.open)}});
+ modal.classList.add('open');
+}
+function openOne(id){
+ var c=CONN.filter(function(x){return x.id===id})[0];if(!c)return openList();
+ var st=load(),a=acct(),on=!!st[id];
+ var step=on?3:(a?2:1);
+ sheet.innerHTML='<button type="button" class="connClose" aria-label="Close">✕</button><h2>'+(on?'✓ ':'')+c.name+'</h2><p class="connSub">'+c.desc+'</p>'+
+ '<div class="connSteps"><i class="'+(step>=1?'on':'')+'"></i><i class="'+(step>=2?'on':'')+'"></i><i class="'+(step>=3?'on':'')+'"></i></div>'+
+ (on?'<p class="connSub">Connected'+(a?' as <b>'+esc(a.email)+'</b>':'')+'. Ab chat me bolo, Arham AI '+c.name+' use karega.</p><button type="button" class="connBtn" id="connUse">Use '+c.name+' in chat</button><button type="button" class="connBtn ghost" id="connOff">Disconnect</button>'
+ :!a?'<p class="connSub"><b>Step 1:</b> Sign in with Google. <b>Step 2:</b> Tap Connect. Bas.</p><button type="button" class="connBtn" id="connLogin">Continue with Google</button>'
+ :'<p class="connSub">Connect <b>'+c.name+'</b> for <b>'+esc(a.email)+'</b>?</p><button type="button" class="connBtn" id="connGo">Connect '+c.name+'</button>')+
+ '<button type="button" class="connBtn ghost" id="connBack">← All connectors</button><p class="connNote">Connection is saved for your account on this device. Disconnect any time.</p>';
+ sheet.querySelector('.connClose').onclick=close;
+ sheet.querySelector('#connBack').onclick=openList;
+ var login=sheet.querySelector('#connLogin');
+ if(login)login.onclick=function(){close();var g=document.getElementById('openAuth')||document.getElementById('googleBtn');if(g)g.click();else{var m=document.getElementById('authModal');if(m)m.classList.add('open')}};
+ var go=sheet.querySelector('#connGo');
+ if(go)go.onclick=function(){go.disabled=true;go.innerHTML='<span class="connSpin"></span>Connecting…';setTimeout(function(){var s=load();s[id]={email:a?a.email:'',at:Date.now()};save(s);openOne(id)},900)};
+ var off=sheet.querySelector('#connOff');
+ if(off)off.onclick=function(){var s=load();delete s[id];save(s);openOne(id)};
+ var use=sheet.querySelector('#connUse');
+ if(use)use.onclick=function(){close();var ap=document.getElementById('attachPreview');if(ap)ap.innerHTML='<span class="att">Attached: '+c.name+' · Connected</span>';
+  var i=document.getElementById('composer');if(i){i.value=c.prompt;i.focus();i.dispatchEvent(new Event('input',{bubbles:true}))}};
+ modal.classList.add('open');
+}
+window.openConnectors=openList;window.openConnector=openOne;
+/* Capture before the generic More-tools handler so connectors open the
+   connect flow instead of only attaching a prompt. */
+var panel=document.getElementById('moreToolsPanel');
+if(panel)panel.addEventListener('click',function(e){
+ var b=e.target.closest('button[data-tool]');if(!b)return;
+ if(b.dataset.tool==='Connectors'){e.preventDefault();e.stopPropagation();panel.classList.remove('open');openList()}
+ else if(NAMES[b.dataset.tool]){e.preventDefault();e.stopPropagation();panel.classList.remove('open');openOne(NAMES[b.dataset.tool].id)}
+},true);
+paintChips();setInterval(paintChips,3000);
+})();</script>
 </body></html>
