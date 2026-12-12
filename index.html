@@ -172,6 +172,19 @@ html[data-theme="light"] .side button#newChatBtn{background:#141416!important;co
 .side .logo small{display:block!important;flex-basis:100%!important;padding-left:68px!important;margin-top:0!important;font-size:14px!important;color:var(--muted)!important}
 button#sendBtn{background:#fff!important;color:#000!important;opacity:1!important}
 html[data-theme="light"] button#sendBtn{background:#141416!important;color:#fff!important}
+</style><style id="thinking-indicator">
+.thinkBox{padding-top:3px;color:var(--fg);font-size:13px;line-height:1.6}
+.thinkHead{display:flex;align-items:center;gap:3px;font-weight:600}
+.thinkDots{display:inline-flex;gap:3px;margin-left:5px}
+.thinkDots i{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:thinkBounce 1.2s ease-in-out infinite}
+.thinkDots i:nth-child(2){animation-delay:.18s}
+.thinkDots i:nth-child(3){animation-delay:.36s}
+@keyframes thinkBounce{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+.thinkAvatar{animation:thinkPulse 1.6s ease-in-out infinite}
+@keyframes thinkPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fg) 28%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+.thinkSteps{list-style:none;margin:2px 0 0;padding:0;color:var(--muted);font-size:12px}
+.thinkSteps li{animation:thinkFade .45s ease both}
+@keyframes thinkFade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 </style></head>
 <body>
 <div class="app">
@@ -365,13 +378,13 @@ function renderThread(){
   cp.onclick=async()=>{if(await copyText(m.text||'')){cp.textContent='✓';setTimeout(()=>cp.textContent='⧉',1200)}else appPrompt('Copy this message',m.text||'')};
   row.append(av,bub,cp);el.appendChild(row);
  }
- if(typing){const row=document.createElement('div');row.className='msgRow';
-  row.innerHTML='<div class="avatar">A</div><div class="thinkBox"><div class="thinkHead">Thinking<span class="dots"></span></div><ul class="thinkSteps"></ul></div>';el.appendChild(row);
-   const steps=['Reading your request','Planning your website','Designing the layout','Building the preview','Checking every button'];
+ if(typing){const row=document.createElement('div');row.className='msgRow';row.setAttribute('role','status');row.setAttribute('aria-label','Arham AI is thinking');
+  row.innerHTML='<div class="avatar thinkAvatar">A</div><div class="thinkBox"><div class="thinkHead">Thinking<span class="thinkDots"><i></i><i></i><i></i></span></div><ul class="thinkSteps"><li>Reading your message…</li></ul></div>';el.appendChild(row);
+   const steps=['Reading your message…','Thinking…','Planning the best answer…','Working on it…','Checking everything…','Almost there…'];
    const ul=row.querySelector('.thinkSteps');let si=0;
    const tick=()=>{if(!typing||!document.body.contains(ul))return;
-    if(si>0&&ul.children[si-1])ul.children[si-1].className='done';
-    if(si<steps.length){const li=document.createElement('li');li.className='active';li.textContent=steps[si];ul.appendChild(li);si++;setTimeout(tick,4200)}else{const li=document.createElement('li');li.className='active';li.textContent='Working on it…';ul.appendChild(li)}};tick()}
+    si=(si+1)%steps.length;ul.innerHTML='<li>'+steps[si]+'</li>';setTimeout(tick,2400)};
+   setTimeout(tick,2400)}
  $('scroll').scrollTop=$('scroll').scrollHeight;renderLock();
 }
 function renderLock(){
@@ -394,7 +407,9 @@ function connect(){
   if(topic.startsWith('fwg1/authout/')){const reqId=topic.split('/')[2];
    if(authWaiters[reqId]){authWaiters[reqId](data);delete authWaiters[reqId]}return}
   if(topic==='fwg1/out/'+activeId&&Array.isArray(data.messages)&&data.messages.length){
-   thread=data.messages;typing=false;saveThread();renderThread();
+   thread=data.messages;
+   if(thread[thread.length-1].from!=='visitor')typing=false;
+   saveThread();renderThread();
    const chat=activeChat();
    if(chat&&thread.some(m=>/🔒|WEBSITE DONE/i.test(m.text||''))&&!chat.lockedUntil){
     chat.lockedUntil=0;saveChats();renderChatList();renderLock()}
@@ -470,7 +485,6 @@ function sendMessage(text){
   mid:'m-'+Math.random().toString(36).slice(2,12),ts:Date.now(),
   name:account?account.name||'':'',email:account?account.email:'',token:account?account.token:'',contact:account?account.email:''});
  pendingAttach='';$('attachPreview').innerHTML='';
- setTimeout(()=>{if(typing&&mySeq===typingSeq){typing=false;renderThread()}},300000);
 }
 function autoGrow(){const c=$('composer');c.style.height='auto';c.style.height=Math.min(c.scrollHeight,150)+'px'}
 $('composer').addEventListener('input',autoGrow);
@@ -740,7 +754,7 @@ document.getElementById('tpBuy').onclick=function(){pop.style.display='none';var
 })();</script><script id="data-clear-js">(function(){try{if(!localStorage.getItem('fwg-clear-20261211c')){Object.keys(localStorage).filter(function(k){return k.indexOf('fwg-')===0}).forEach(function(k){localStorage.removeItem(k)});localStorage.setItem('fwg-clear-20261211c','1');location.reload()}}catch(e){}})();</script><script id="ready-js">requestAnimationFrame(function(){document.body.classList.add('ready')});setTimeout(function(){document.body.classList.add('ready')},600);</script><script id="ppMemory-js">document.addEventListener('click',function(e){if(e.target.id!=='ppMemory')return;var box=document.getElementById('memoryBox');box.style.display=box.style.display==='none'?'block':'none';
  var lines=['MEMORY — '+(account?account.name+' ('+account.email+')':'Guest'),'Plan: '+(account&&account.role==='owner'?'Owner unlimited':(account.role==='bro'?'Bro unlimited':'Member')),'Tokens: '+(account?account.credits:'—'),'Referrals: '+(account?account.referrals||0:0),'','Your chats ('+chats.length+'):'];
  chats.forEach(function(c,i){lines.push((i+1)+'. '+(c.title||'New chat'));try{var th=JSON.parse(localStorage.getItem('cw-thread-'+c.id)||'[]');th.slice(-6).forEach(function(m){lines.push('   '+(m.from==='visitor'?'You: ':'Arham AI: ')+(m.text||'').slice(0,160))})}catch(err){}});
- lines.push('','Tell Arham AI in chat what to remember or forget.');box.textContent=lines.join('\n')});</script><script id="thinking-rotate">setInterval(function(){var s=document.querySelector('.thinkSteps');if(!s)return;var steps=['Reading your message…','Thinking…','Planning the best answer…','Designing…','Building…','Checking everything…','Almost there…'];var i=Math.floor(Date.now()/2200)%steps.length;s.innerHTML='<li>'+steps[i]+'</li>'},600);</script>
+ lines.push('','Tell Arham AI in chat what to remember or forget.');box.textContent=lines.join('\n')});</script>
 <style>#sideAd,#composerAd{display:none!important}</style><script id="md-format">(function(){function fmt(el){if(el.dataset.md)return;var t=el.textContent;if(!/\*\*|^# |^- |^\d+\. /m.test(t))return;el.dataset.md=1;var h=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^### (.+)$/gm,'<h4>$1</h4>').replace(/^## (.+)$/gm,'<h3>$1</h3>').replace(/^# (.+)$/gm,'<h2>$1</h2>').replace(/^- (.+)$/gm,'• $1').replace(/\n/g,'<br>');el.innerHTML=h}setInterval(function(){document.querySelectorAll('.msg,.message,[class*=bubble]').forEach(fmt)},900)})();</script><script id='account-bottom'>(function(){setInterval(function(){document.querySelectorAll('button').forEach(function(b){if(/log out/i.test(b.textContent))b.style.display='none'})},800)})();</script><script id='img-inline'>(function(){setInterval(function(){document.querySelectorAll('a[href]').forEach(function(a){if(/\.(png|jpg|jpeg|gif|webp)(\?|$)/i.test(a.href)&&!a.dataset.img){a.dataset.img=1;var i=document.createElement('img');i.src=a.href;i.style.cssText='max-width:100%;border-radius:12px;display:block;margin:6px 0';a.replaceWith(i)}})},1000)})();</script><script id='connectors-main'></script><script id="more-tools-single">(function(){
 var panel=document.getElementById('moreToolsPanel'),menu=document.getElementById('attachMenu');
 var btn=document.getElementById('moreToolsBtn');
