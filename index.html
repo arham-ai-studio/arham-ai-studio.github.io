@@ -461,6 +461,25 @@ function connect(){
   const data=JSON.parse(buf.toString());
   if(topic.startsWith('fwg1/authout/')){const reqId=topic.split('/')[2];
    if(authWaiters[reqId]){authWaiters[reqId](data);delete authWaiters[reqId]}return}
+  if(topic.startsWith('fwg1/out/')&&data.error){
+   // Server rejected our message (tokens finished / paid model): it was
+   // never stored, so stop Thinking, drop the optimistic bubble, give
+   // the text back and show why — never spin forever.
+   const cid=topic.slice('fwg1/out/'.length);
+   typingChats.delete(cid);syncTyping();
+   if(typeof data.tokens==='number'&&account&&account.role!=='owner'&&account.role!=='bro'){account.credits=data.tokens;saveAccount()}
+   const dropMid=arr=>{const i=data.mid?arr.findIndex(m=>m.mid===data.mid):-1;
+     if(i>=0){const gone=arr.splice(i,1)[0];
+       if(cid===activeId&&gone.text&&!$('composer').value){$('composer').value=gone.text;autoGrow()}}};
+   if(cid===activeId){dropMid(thread);saveThread();renderThread()}
+   else{try{const prev=JSON.parse(localStorage.getItem('cw-thread-'+cid)||'[]');dropMid(prev);
+     localStorage.setItem('cw-thread-'+cid,JSON.stringify(prev))}catch(e){}}
+   subscribeWaiting();
+   if(data.error==='tokens_required'){
+     $('buySub').textContent='Not enough tokens: this message needs '+(data.cost||'?')+', you have '+(typeof data.tokens==='number'?data.tokens:0)+'. 300 free tokens arrive every day. Watch an ad (50), invite a friend (2,000), or get 1 month unlimited for $4.99.';
+     toast('Not enough tokens — message not sent');openBuy();
+   }else toast(data.message||'Message not sent — try again');
+   return}
   if(topic.startsWith('fwg1/out/')&&Array.isArray(data.messages)&&data.messages.length){
    const cid=topic.slice('fwg1/out/'.length);
    if(cid===activeId){
@@ -469,7 +488,7 @@ function connect(){
     if(mg){thread=mg;if(thread.length&&thread[thread.length-1].from!=='visitor'){typingChats.delete(activeId);syncTyping()}}
     saveThread();renderThread();
     const chat=activeChat();const last=thread.length?thread[thread.length-1]:null;
-    if(chat&&isNew){chat.updated=Date.now();if(last&&last.from==='ai'&&document.hidden)chat.unread=true;saveChats();renderChatList()}
+    if(chat&&isNew){chat.updated=Date.now();if(last&&last.from!=='visitor'&&last.from!=='auto'&&document.hidden)chat.unread=true;saveChats();renderChatList()}
     if(chat&&thread.some(m=>/🔒|WEBSITE DONE/i.test(m.text||''))&&!chat.lockedUntil){
      chat.lockedUntil=0;saveChats();renderChatList();renderLock()}
    }else{
@@ -480,8 +499,8 @@ function connect(){
      const isNew=incomingIsNew(prev,mg);const last=mg&&mg.length?mg[mg.length-1]:null;
      const prevLast=prev.length?prev[prev.length-1]:null;
      if(mg){try{localStorage.setItem('cw-thread-'+cid,JSON.stringify(mg))}catch(e){}}
-     if(last&&last.from==='ai'&&isNew){chat.unread=true;chat.updated=Date.now();typingChats.delete(cid);syncTyping()}
-     else if(last&&last.from==='ai'&&prevLast&&prevLast.from==='ai'&&(prevLast.text||'')===(last.text||'')){typingChats.delete(cid);syncTyping()}
+     if(last&&last.from!=='visitor'&&last.from!=='auto'&&isNew){chat.unread=true;chat.updated=Date.now();typingChats.delete(cid);syncTyping()}
+     else if(last&&last.from!=='visitor'&&last.from!=='auto'&&prevLast&&prevLast.from!=='visitor'&&(prevLast.text||'')===(last.text||'')){typingChats.delete(cid);syncTyping()}
      saveChats();renderChatList();subscribeWaiting();
     }
    }
@@ -600,8 +619,24 @@ function sendMessage(text){
  if(window.__arhamModel==='5.0'&&!(window.__arhamPaid&&window.__arhamPaid())){
   const cp=$('composer');if(cp&&text){cp.value=text;autoGrow()}
   toast('Arham AI 5.0 is for paid members only');openBuy();return}
+ /* Balance pre-check, same formula as the server: a member below the
+    message cost was rejected server-side (402, never stored) while the
+    UI showed the bubble + Thinking forever. Stop before the bubble,
+    keep the text + attachments, and show the token options instead. */
+ if(account&&account.role!=='owner'&&account.role!=='bro'&&!(account.unlimitedUntil&&Date.now()<account.unlimitedUntil)){
+  const effMap={'3.8':30,'4.0':40,'4.5':50,'4.8':70,'5.0':100};
+  let baseCost=15+Math.floor(text.length/500)*15+attList.length*30;
+  if(/website|landing page|ecommerce|online shop|portfolio|booking site|redesign/i.test(text))baseCost+=75;
+  const estCost=Math.ceil(Math.min(300,baseCost)*(effMap[window.__arhamModel]||50)/50);
+  const bal=Number(account.credits??account.tokens??0);
+  if(bal<estCost){
+   const cp=$('composer');if(cp){cp.value=text;autoGrow();cp.focus()}
+   $('buySub').textContent='Not enough tokens: this message needs '+estCost+', you have '+bal+'. 300 free tokens arrive every day. Watch an ad (50), invite a friend (2,000), or get 1 month unlimited for $4.99.';
+   toast('Not enough tokens — message not sent');openBuy();refreshStatus();return}}
  if(!chat.title||chat.title==='New website chat'||chat.title==='New chat'){chat.title=text.trim().slice(0,42)||'New chat';saveChats();renderChatList()}
- chat.updated=Date.now();chat.unread=false;saveChats();renderChatList();thread.push({from:'visitor',text,attach:pendingAttach});
+ chat.updated=Date.now();chat.unread=false;saveChats();renderChatList();
+ const baseMid='m-'+Math.random().toString(36).slice(2,12);
+ thread.push({from:'visitor',text,attach:pendingAttach,mid:baseMid});
  if(thread.filter(m=>m.from==='visitor').length===1)
   thread.push({from:'auto',text:'Thanks! We reply here 24/7, usually within a few minutes.'});
  typingChats.set(chat.id,Date.now());syncTyping();const mySeq=++typingSeq;saveThread();renderThread();
@@ -614,7 +649,6 @@ function sendMessage(text){
  for(const o of smallAtt){const l=JSON.stringify(o).length+1;
   if(cur.length&&curLen+l>1000000){groups.push(cur);cur=[];curLen=2}cur.push(o);curLen+=l}
  if(cur.length||!groups.length)groups.push(cur);
- const baseMid='m-'+Math.random().toString(36).slice(2,12);
  const who={name:account?account.name||'':'',email:account?account.email:'',token:account?account.token:'',contact:account?account.email:''};
  groups.forEach((g,gi)=>{
   publish('fwg1/in/'+chat.id,{sessionId:chat.id,text:gi===0?text:'',attach:g.length?JSON.stringify(g):'',kind:'chat',model:window.__arhamModel||'4.5',
