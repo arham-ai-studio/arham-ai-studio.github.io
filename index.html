@@ -110,7 +110,7 @@ html{font-size:clamp(14px,1.1vw,17px)}
 .app{width:100vw;height:100dvh}
 img,video{max-width:100%}
 </style><style>.attImg{max-width:min(320px,80%)!important;height:auto!important;border-radius:12px}.attVid{max-width:min(360px,85%)!important}</style><style id="attach-above-css">#attachBar,.attachBar{order:-1!important;margin-bottom:8px!important}.composerWrap,.composerBox{display:flex;flex-direction:column}</style><meta name="51bb6c489b7cb58dcc3e63635e2b4097c4428e30" content="51bb6c489b7cb58dcc3e63635e2b4097c4428e30" /><style id="pic-rebuild-ui">
-:root{--bg:#050505!important;--surface:#1d1d21!important;--surface2:#26262c!important;--fg:#f5f5f7!important;--muted:#a7a7b0!important;--line:#2b2b31!important;--accent:#fff!important;--sideW:340px!important}
+:root{--bg:#050505!important;--surface:#1d1d21!important;--surface2:#26262c!important;--fg:#f5f5f7!important;--muted:#a7a7b0!important;--line:#2b2b31!important;--accent:#fff!important;--sideW:308px}
 html[data-theme="light"]{--bg:#f4f4f6!important;--surface:#fff!important;--surface2:#ececf0!important;--fg:#141416!important;--muted:#666670!important;--line:#dedee4!important;--accent:#141416!important}
 body{background:var(--bg)!important}
 .app{padding:18px!important;gap:18px!important;background:var(--bg)!important}
@@ -178,7 +178,7 @@ html[data-theme="light"] button#sendBtn{background:#141416!important;color:#fff!
 <div class="scrim" id="scrim"></div>
 
 <aside class="side">
-<div class="logo" id="logo"><span style="display:inline-flex;width:34px;height:34px;border-radius:10px;background:#f0efe9;color:#171717;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-right:10px;vertical-align:middle">A</span><b>Arham<i> </i>AI</b><small>Ask anything</small></div>
+<div class="logo" id="logo"><span style="display:inline-flex;width:34px;height:34px;border-radius:10px;background:#f0efe9;color:#171717;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-right:10px;vertical-align:middle">A</span><b>Arham<i> </i>AI</b><small>Special in everything</small></div>
 <button class="newChat" id="newChatBtn" type="button"><span>+</span> New chat</button>
 <input id="chatSearch" placeholder="Search chats…" autocomplete="off"><div class="sideLabel">Your chats</div>
 <div class="chatList" id="chatList"></div>
@@ -218,7 +218,7 @@ html[data-theme="light"] button#sendBtn{background:#141416!important;color:#fff!
 <div id="attachPreview"></div>
 <div id="moreToolsPanel" aria-label="More tools"><div class="mtHead"><span>More tools</span><button type="button" class="mtClose" id="mtClose" aria-label="Close">✕</button></div><div class="mtGrid"><button type="button" data-tool="Website" data-prompt="Make a website: ">Website</button><button type="button" data-tool="Pic" data-prompt="Make a picture: ">Pic</button><button type="button" data-tool="Video" data-prompt="Make a video: ">Video</button><button type="button" data-tool="PDF / Docs" data-prompt="Make a PDF / document: ">PDF / Docs</button><button type="button" data-tool="Game" data-prompt="Make a game: ">Game</button><button type="button" data-tool="App" data-prompt="Make an app: ">App</button><button type="button" data-tool="Song" data-prompt="Make a song: ">Song</button><button type="button" data-tool="Resume" data-prompt="Make my resume: ">Resume</button><button type="button" data-tool="Logo" data-prompt="Make a logo: ">Logo</button><button type="button" data-tool="Slides" data-prompt="Make a presentation: ">Slides</button><button type="button" data-tool="Voice" data-prompt="Make a voiceover: ">Voice</button><button type="button" data-tool="Connectors" data-prompt="Use connector: ">Connectors</button><button type="button" data-tool="Spreadsheet" data-prompt="Make a spreadsheet: ">Spreadsheet</button><button type="button" data-tool="Thumbnail" data-prompt="Make a thumbnail: ">Thumbnail</button><button type="button" data-tool="Story" data-prompt="Write a story: ">Story</button><button type="button" data-tool="Code" data-prompt="Write code: ">Code</button><button type="button" data-tool="Translator" data-prompt="Translate: ">Translator</button><button type="button" data-tool="Writer" data-prompt="Write: ">Writer</button><button type="button" data-tool="Summarizer" data-prompt="Summarize: ">Summarizer</button><button type="button" data-tool="Transcribe" data-prompt="Transcribe this: ">Transcribe</button><button type="button" data-tool="MCP Tools" data-prompt="Use MCP tool: ">MCP Tools</button><button type="button" data-tool="Gmail" data-prompt="Use Gmail: ">Gmail</button><button type="button" data-tool="Google Drive" data-prompt="Use Google Drive: ">Google Drive</button><button type="button" data-tool="Calendar" data-prompt="Use Calendar: ">Calendar</button><button type="button" data-tool="WhatsApp" data-prompt="Use WhatsApp: ">WhatsApp</button><button type="button" data-tool="YouTube" data-prompt="Use YouTube: ">YouTube</button><button type="button" data-tool="GitHub" data-prompt="Use GitHub: ">GitHub</button></div></div>
 <div class="composer">
-<button class="iconBtn" id="attachBtn" onclick="event.stopPropagation();var m=document.getElementById('attachMenu');var r=this.getBoundingClientRect();m.style.left='90px';m.style.bottom='110px';m.style.display=m.classList.contains('open')?'none':'block';m.classList.toggle('open')" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*,.pdf,.txt,.md,.csv,.json,.doc,.docx" multiple aria-label="Upload file" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><textarea id="composer" rows="1" maxlength="2000" placeholder="Message Arham AI…"></textarea>
+<button class="iconBtn" id="attachBtn" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*,.pdf,.txt,.md,.csv,.json,.doc,.docx" multiple aria-label="Upload file" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><textarea id="composer" rows="1" maxlength="2000" placeholder="Message Arham AI…"></textarea>
 <button class="iconBtn" id="micBtn" type="button" aria-label="Voice input" title="Speak" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button><button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
 </div>
 
@@ -310,7 +310,7 @@ function activeChat(){return chats.find(c=>c.id===activeId)||null}
 function newSessionId(){return 'v-'+[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('')}
 function renderChatList(){
  const el=$('chatList');el.innerHTML='';
- if(!chats.length){el.innerHTML='<div class="emptyChats">No chats yet.<br>Your first chat is free — start one and tell us about your business.</div>';return}
+ if(!chats.length){el.innerHTML='<div class="emptyChats">No chats yet.<br>Start one and tell Arham AI what to make — website, pic, video and more.</div>';return}
  for(const c of chats){
   const locked=c.false;
   const b=document.createElement('button');b.type='button';b.className='chatItem'+(c.id===activeId?' on':'');
@@ -340,15 +340,15 @@ function renderThread(){
  if(!chat||!thread.length){
   const w=document.createElement('div');w.className='welcome';
   const first=account&&account.name?', '+account.name.split(' ')[0].replace(/[<>&]/g,''):'';
-  w.innerHTML='<div class="kicker">Arham AI</div><h1>What shall we make today<em>'+first+'</em>?</h1>'+
-  '<p>Special in everything — websites, pics, videos, PDFs, games, apps and more. Preview first, final only when you say <b>yes</b>. Ask me anything.</p>'+
+  w.innerHTML='<div class="kicker">A</div><h1>What shall we make today<em>'+first+'</em>?</h1>'+
+  '<p>Website, pic, video, game, PDF — special in everything.</p>'+
   '<div class="chips"></div><div class="planRow" style="grid-template-columns:1fr;max-width:460px">'+
   '<div class="plan dark"><div class="k">Free tokens</div><div class="v">FREE</div><p>Unlimited chats, ask anything. Special in everything — websites, pics, videos, PDFs and more. 1 message = 5 tokens, free tokens every week.</p></div>'+
   '</div>';
-  const chips=['Make a website for my salon','Make a pic for my shop','Make a PDF from my notes','Make a Roblox short'];
+  const chips=[['🌐 Website','Make a website: '],['🖼 Pic','Make a picture: '],['🎬 Video','Make a video: '],['🎮 Game','Make a game: '],['📄 PDF / Docs','Make a PDF / document: '],['✦ More tools','']];
   const box=w.querySelector('.chips');
-  for(const c of chips){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;
-   b.onclick=()=>{const cp=$('composer');const starter=c+': ';cp.value=cp.value.trim()?cp.value.replace(/\s+$/,'')+' '+starter:starter;cp.focus();cp.dispatchEvent(new Event('input',{bubbles:true}));autoGrow()};box.appendChild(b)}
+  for(const c of chips){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c[0];
+   b.onclick=()=>{if(!c[1]){const mb=document.getElementById('moreToolsBtn');const mp=document.getElementById('moreToolsPanel');if(mp&&!mp.classList.contains('open')&&mb)mb.click();return}const cp=$('composer');cp.value=c[1];cp.focus();cp.dispatchEvent(new Event('input',{bubbles:true}));autoGrow()};box.appendChild(b)}
   el.appendChild(w);
  }
  for(const m of thread){
@@ -650,8 +650,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
  btn.onclick=e=>{e.stopPropagation();const r=btn.getBoundingClientRect();
   menu.style.left=Math.max(12,r.left-10)+'px';menu.style.bottom=(innerHeight-r.top+12)+'px';
   menu.classList.toggle('open')};
- menu.querySelectorAll('button').forEach(b=>b.onclick=()=>{menu.classList.remove('open');
-  if(b.dataset.skill){const c=$('composer');if(!c.value.startsWith(b.dataset.skill))c.value=b.dataset.skill+c.value;c.focus();c.dispatchEvent(new Event('input',{bubbles:true}));autoGrow();return}
+ menu.querySelectorAll('button[data-kind]').forEach(b=>b.onclick=()=>{menu.classList.remove('open');menu.style.display='none';
   const fi=$('fileInput');fi.accept=b.dataset.kind;try{fi.showPicker()}catch(e){fi.click()}});
  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.classList.remove('open')});
 })();
@@ -676,14 +675,14 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 </script><script id="watchdog-20261211g-js">(function(){var m=document.getElementById('attachMenu'),b=document.getElementById('attachBtn');if(!m)return;document.addEventListener('click',function(e){var open=m.classList.contains('open')||getComputedStyle(m).display!=='none';if(open&&!m.contains(e.target)&&!(b&&b.contains(e.target))){m.classList.remove('open');m.style.display='';}},true);})();</script><script id="watchdog-20261211h-js">(function(){var m=document.getElementById('attachMenu'),b=document.getElementById('attachBtn');if(!m||!b)return;b.addEventListener('click',function(){var r=b.getBoundingClientRect();m.style.setProperty('left',Math.max(12,Math.min(r.left-10,innerWidth-264))+'px','important');m.style.setProperty('bottom',(innerHeight-r.top+12)+'px','important');});})();</script>
 <script id="side-panel-boss-20261211-js">(function(){
  var side=document.querySelector('.side');if(!side)return;
- try{var w=parseInt(localStorage.getItem('cw-sideW')||'',10);if(w>=200&&w<=420)document.documentElement.style.setProperty('--sideW',w+'px');}catch(e){}
- var h=document.createElement('div');h.id='sideResize';h.title='Drag to resize';side.appendChild(h);
+ try{var w=parseInt(localStorage.getItem('cw-sideW')||'',10);if(w>=200&&w<=440)document.documentElement.style.setProperty('--sideW',w+'px','important');else document.documentElement.style.setProperty('--sideW','308px','important');}catch(e){}
+ var h=document.createElement('div');h.id='sideResize';h.title='Hold & drag to resize';h.setAttribute('aria-label','Hold and drag to resize sidebar');side.appendChild(h);
  var dragging=false;
  h.addEventListener('pointerdown',function(e){dragging=true;h.classList.add('dragging');h.setPointerCapture(e.pointerId);e.preventDefault();});
- h.addEventListener('pointermove',function(e){if(!dragging)return;var w=Math.max(200,Math.min(420,e.clientX-58));document.documentElement.style.setProperty('--sideW',w+'px');try{localStorage.setItem('cw-sideW',String(w));}catch(err){}});
+ h.addEventListener('pointermove',function(e){if(!dragging)return;var w=Math.max(200,Math.min(440,e.clientX));document.documentElement.style.setProperty('--sideW',w+'px','important');try{localStorage.setItem('cw-sideW',String(w));}catch(err){}});
  function end(){dragging=false;h.classList.remove('dragging');}
  h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
- h.addEventListener('dblclick',function(){document.documentElement.style.setProperty('--sideW','260px');try{localStorage.setItem('cw-sideW','260');}catch(e){}});
+ h.addEventListener('dblclick',function(){document.documentElement.style.setProperty('--sideW','308px','important');try{localStorage.setItem('cw-sideW','308');}catch(e){}});
 })();
 </script>
 <script id="manus-exact-final-js">(function(){
@@ -754,4 +753,63 @@ panel.addEventListener('click',function(e){var b=e.target.closest('button[data-t
  var i=document.getElementById('composer');if(i){i.value=b.dataset.prompt;i.focus();i.dispatchEvent(new Event('input',{bubbles:true}))}});
 document.addEventListener('click',function(e){if(panel.classList.contains('open')&&!panel.contains(e.target)&&e.target!==btn)panel.classList.remove('open')});
 window.showRewardedAd=function(){alert('No ad right now')};
-})();</script><style id="final-pic-overrides">.side .logo small{display:block!important;flex-basis:100%!important;padding-left:68px!important;margin-top:0!important;font-size:14px!important;color:var(--muted)!important;text-transform:none!important;letter-spacing:normal!important}</style><style id="edge-send-fix">.app{padding:0!important;gap:0!important;height:100dvh!important}.main{height:100dvh!important;min-height:0!important}.side{height:100dvh!important;margin:0!important;border:0!important;border-right:0!important;border-radius:0!important;box-shadow:none!important}.composerWrap{padding:8px 18px calc(14px + env(safe-area-inset-bottom))!important}.composer{align-items:center!important;overflow:visible!important}button#sendBtn{flex:0 0 46px!important;width:46px!important;height:46px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;line-height:1!important}@media(max-width:860px){.side{border:0!important;border-radius:0!important}.composerWrap{padding:7px 11px calc(12px + env(safe-area-inset-bottom))!important}}</style></body></html>
+})();</script><style id="final-pic-overrides">.side .logo small{display:block!important;flex-basis:100%!important;padding-left:68px!important;margin-top:0!important;font-size:14px!important;color:var(--muted)!important;text-transform:none!important;letter-spacing:normal!important}</style><style id="edge-send-fix">.app{padding:0!important;gap:0!important;height:100dvh!important}.main{height:100dvh!important;min-height:0!important}.side{height:100dvh!important;margin:0!important;border:0!important;border-right:0!important;border-radius:0!important;box-shadow:none!important}.composerWrap{padding:8px 18px calc(14px + env(safe-area-inset-bottom))!important}.composer{align-items:center!important;overflow:visible!important}button#sendBtn{flex:0 0 46px!important;width:46px!important;height:46px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;line-height:1!important}@media(max-width:860px){.side{border:0!important;border-radius:0!important}.composerWrap{padding:7px 11px calc(12px + env(safe-area-inset-bottom))!important}}</style>
+<style id="home1-clean-dark">
+/* Home pic 1 Clean Dark */
+.side{background:#17171a!important;padding:26px 22px 18px!important;overflow:visible!important}
+.side .logo small{padding-left:68px!important}
+.side .newChat{background:#fff!important;color:#000!important;border:0!important;border-radius:14px!important;padding:16px!important;font-size:17px!important;font-weight:750!important}
+html[data-theme="light"] .side{background:#fff!important}
+html[data-theme="light"] .side .newChat{background:#141416!important;color:#fff!important}
+.welcome{text-align:center;padding-top:6vh}
+.welcome .kicker:before,.welcome .kicker:after{content:none!important;display:none!important}
+.welcome .kicker{width:88px;height:88px;margin:0 auto 26px;border-radius:50%;background:#fff!important;color:#000!important;display:grid!important;place-items:center!important;line-height:1!important;padding:0!important;font-size:44px!important;font-weight:800!important;letter-spacing:0;text-transform:none}
+html[data-theme="light"] .welcome .kicker{background:#141416;color:#fff}
+.welcome h1{font-size:clamp(38px,4.6vw,62px)!important;line-height:1.08!important;letter-spacing:-.03em;max-width:640px;margin:0 auto}
+.welcome p{font-size:17px!important;color:var(--muted)!important;margin-top:20px!important}
+.welcome .planRow{display:none!important}
+.welcome .chips{display:flex!important;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.welcome .chip{padding:14px 24px!important;border-radius:999px!important;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--fg)!important;font-size:16px!important;font-weight:650!important;cursor:pointer}
+.welcome .chip:hover{background:#fff!important;color:#000!important}
+.composer{width:min(100%,980px)!important;margin:0 auto!important}
+.composerNote{text-align:center;color:var(--muted2,#777);font-size:12px;margin-top:10px}
+/* visible hold-&-drag handle on sidebar edge */
+#sideResize{position:absolute!important;z-index:80;top:50%!important;right:-11px!important;transform:translateY(-50%);width:22px!important;height:96px!important;border-radius:999px;background:#fff!important;cursor:ew-resize!important;touch-action:none!important;box-shadow:0 6px 22px rgba(0,0,0,.45);display:grid;place-items:center}
+#sideResize:before{content:"⋮";color:#111;font-size:20px;font-weight:800;line-height:.7;letter-spacing:2px}
+#sideResize:after{content:"◀ Hold & drag to resize ▶";position:absolute;left:30px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:#111;font-size:13px;font-weight:700;padding:8px 14px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#sideResize:hover:after,#sideResize.dragging:after{opacity:1}
+#sideResize:hover,#sideResize.dragging{background:#fff!important}
+@media(max-width:860px){#sideResize{display:none!important}.welcome h1{font-size:36px!important}}
+/* attachment chip: never clipped / overlapped */
+#attachPreview{width:min(100%,980px)!important;margin:0 auto 10px!important;display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center;position:relative;z-index:5;box-sizing:border-box}
+#attachPreview:empty{display:none!important;margin:0!important}
+#attachPreview .att{display:inline-flex!important;align-items:center;gap:8px;max-width:100%;padding:8px 14px!important;border:1px solid var(--line)!important;border-radius:999px!important;background:var(--surface)!important;color:var(--fg)!important;font-size:13.5px!important;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#attachPreview .att img,#attachPreview .att video{width:30px;height:30px;object-fit:cover;border-radius:8px;flex:none}
+#attachPreview>button{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+/* panels: one at a time, above composer, no overlap */
+#attachMenu{z-index:200!important}
+#moreToolsPanel{width:min(100%,980px)!important;position:relative;z-index:6}
+#profilePanel{z-index:210!important}
+#tokenPopup{z-index:220!important}
+</style>
+<script id="home1-panels">(function(){
+ function closeAll(except){
+  var m=document.getElementById('attachMenu');if(m&&except!==m){m.classList.remove('open');m.style.display='none'}
+  var p=document.getElementById('moreToolsPanel');if(p&&except!==p)p.classList.remove('open');
+  var pp=document.getElementById('profilePanel');if(pp&&except!==pp)pp.classList.remove('open');
+  var tp=document.getElementById('tokenPopup');if(tp&&except!==tp)tp.style.display='none';
+ }
+ var ab=document.getElementById('attachBtn'),menu=document.getElementById('attachMenu');
+ if(ab)ab.addEventListener('click',function(){closeAll(menu)},true);
+ var mb=document.getElementById('moreToolsBtn'),panel=document.getElementById('moreToolsPanel');
+ if(mb)mb.addEventListener('click',function(){closeAll(panel)},true);
+ var pill=document.getElementById('tokenPill');
+ if(pill)pill.addEventListener('click',function(){closeAll(document.getElementById('tokenPopup'))},true);
+ var acc=document.getElementById('accountBox');
+ if(acc)acc.addEventListener('click',function(){closeAll(document.getElementById('profilePanel'))},true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null)});
+ /* disclaimer under composer, pic 1 */
+ var wrap=document.querySelector('.composerWrap');
+ if(wrap&&!wrap.querySelector('.composerNote')){var n=document.createElement('div');n.className='composerNote';n.textContent='Arham AI can make mistakes. Check important work.';wrap.appendChild(n)}
+})();</script>
+</body></html>
