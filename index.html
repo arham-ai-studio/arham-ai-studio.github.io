@@ -221,7 +221,7 @@ async function syncChats(){if(!account)return false;const email=account.email;tr
   res.chats.forEach(sc=>{try{localStorage.setItem('cw-thread-'+sc.id,JSON.stringify(sc.messages.map(m=>({from:m.from==='visitor'?'visitor':'ai',text:m.text,attach:m.attach||''}))))}catch(e){}
    const ex=chats.find(c=>c.id===sc.id);
    if(ex){if(sc.lockedUntil)ex.lockedUntil=sc.lockedUntil}
-   else chats.push({id:sc.id,title:sc.title,type:account.role==='owner'?'owner':'free',lockedUntil:sc.lockedUntil||0,created:sc.updated||Date.now()})});
+   else chats.push({id:sc.id,title:sc.title,type:account.role==='owner'?'owner':account.role==='bro'?'bro':'free',lockedUntil:sc.lockedUntil||0,created:sc.updated||Date.now()})});
   if(!chats.some(c=>c.id===activeId))activeId=chats.length?chats[0].id:null;
   saveChats();renderAll();subscribeActive();return true}}catch(e){}return false}
 function saveAccount(){try{localStorage.setItem('fwg-account',JSON.stringify(account))}catch(e){}renderAccount()}
@@ -230,14 +230,14 @@ function renderAccount(){
  if(!account){const rb0=$('refBox');if(rb0)rb0.style.display='none';const pp0=$('profilePanel');if(pp0)pp0.classList.remove('open');const pb0=$('ppBalance');if(pb0)pb0.textContent='—';const pr0=$('ppRefs');if(pr0)pr0.textContent='0';box.innerHTML='<button class="signBtn" type="button" id="openAuth" title="Continue with Google" aria-label="Continue with Google">G</button>';
   $('openAuth').onclick=()=>openAuth();
   $('buyText').textContent='Unlimited chats. 1 message = 5 tokens. Free tokens every week — earn more by ads & referrals.';return}
- const role=account.role==='owner'?'Owner':'Member';
+ const role=account.role==='owner'?'Owner':account.role==='bro'?'Bro':'Member';
  const rb=$('refBox'); if(rb&&!account.refCode)rb.style.display='none'; if(rb&&account.refCode){rb.style.display='block';$('refBtn').onclick=async()=>{const link=location.origin+location.pathname+'?ref='+account.refCode;if(await copyText(link)){$('refBtn').textContent='Copied ✓ '+account.refCode;setTimeout(()=>$('refBtn').textContent='Copy invite link',2000)}else appPrompt('Copy your invite link',link)}}
  box.innerHTML='<div class="who"></div><small></small><button class="ghostBtn" type="button" id="logout">Log out</button>';
  const n=document.createElement('span');n.textContent=account.name||account.email;
  const b=document.createElement('span');b.className='badge';b.textContent=role;
  box.querySelector('.who').append(n,b);box.querySelector('small').textContent=account.email;
  $('logout').onclick=()=>{account=null;activeId=null;pendingFirstMessage=null;pendingAttach='';typing=false;const cp=$('composer');if(cp){cp.value='';autoGrow()}const ap=$('attachPreview');if(ap)ap.innerHTML='';const cs=$('chatSearch');if(cs)cs.value='';outbox.length=0;if(client&&subscribed){try{client.unsubscribe('fwg1/out/'+subscribed)}catch(e){}subscribed=null}saveAccount();loadChats();renderAll()};
- if(account.role==='owner')$('buyText').textContent='Owner account — unlimited chats. Members get 100 tokens on login + 100/week. $4.99 = 1 month unlimited.';
+ if(account.role==='owner'||account.role==='bro')$('buyText').textContent=(account.role==='bro'?'Bro':'Owner')+' account — unlimited chats. Members get 100 tokens on login + 100/week. $4.99 = 1 month unlimited.';
  else if((account.credits||0)>0)$('buyText').textContent=''+account.credits+' tokens in your balance. Bigger work uses more tokens.';
  else if(account.freeUnlockAt&&Date.now()<account.freeUnlockAt)$('buyText').textContent='Free tokens unlocks '+fmtDate(account.freeUnlockAt)+'. $4.99 = 1 month unlimited.';
  else $('buyText').textContent='Your FREE weekly chat is ready. Tap New chat to start.';
@@ -257,7 +257,7 @@ function renderChatList(){
   const b=document.createElement('button');b.type='button';b.className='chatItem'+(c.id===activeId?' on':'');
   const t=document.createElement('span');t.className='t';t.textContent=c.title||'New website chat';
   const tag=document.createElement('span');tag.className='tag'+(locked?' lock':c.type==='free'?' free':'');
-  tag.textContent=locked?'🔒 Locked':c.type==='free'?'Free':c.type==='owner'?'Owner':'Paid';
+  tag.textContent=locked?'🔒 Locked':c.type==='free'?'Free':c.type==='owner'?'Owner':c.type==='bro'?'Bro':'Paid';
   b.append(t,tag);
   b.onclick=()=>{if(activeId!==c.id)typing=false;activeId=c.id;saveChats();subscribeActive();renderAll();document.body.classList.remove('sideOpen')};
   el.appendChild(b);
@@ -549,7 +549,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
   if(e.target.closest('button'))return; // logout/openAuth buttons handle themselves; bubbling here reopened sign-in after logout
   if(!account){openAuth();return}
   const p=$('profilePanel'); p.classList.toggle('open');
-  $('ppBalance').textContent=account.role==='owner'?'Unlimited (Owner)':(account.credits||0)+' credits';
+  $('ppBalance').textContent=account.role==='owner'?'Unlimited (Owner)':account.role==='bro'?'Unlimited (Bro)':(account.credits||0)+' credits';
   $('ppRefs').textContent=account.referrals||0;
   $('ppTheme').textContent='Theme: '+(document.documentElement.dataset.theme==='dark'?'Dark':'Light');
  });
