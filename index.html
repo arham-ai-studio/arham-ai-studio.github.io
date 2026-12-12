@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="UTF-8"><script id="theme-prepaint">try{document.documentElement.dataset.theme=localStorage.getItem('cw-theme2')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script><style>html{background:#101011}html[data-theme="light"]{background:#f6f6f4}body{opacity:0;transition:opacity .18s ease}body.ready{opacity:1}</style>
+<meta charset="UTF-8"><script id="theme-prepaint">try{document.documentElement.dataset.theme=localStorage.getItem('cw-theme2')||'dark';var _sw=parseInt(localStorage.getItem('cw-sideW')||'',10);if(_sw>=200&&_sw<=440)document.documentElement.style.setProperty('--sideW',_sw+'px','important')}catch(e){document.documentElement.dataset.theme='dark'}setTimeout(function(){if(document.body)document.body.classList.add('ready')},5000)</script><style>html{background:#000}html[data-theme="light"]{background:#f4f4f6}body{opacity:0}body.ready{opacity:1}</style>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://accounts.google.com https: blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' wss://broker.emqx.io:8084 https://accounts.google.com https:; frame-src https://accounts.google.com https:; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -234,7 +234,7 @@ html[data-theme="light"] button#sendBtn{background:#141416!important;color:#fff!
 <button class="iconBtn" id="attachBtn" type="button" aria-label="Attach image or video" title="Attach image / video">＋</button><input type="file" id="fileInput" accept="image/*,video/*,.pdf,.txt,.md,.csv,.json,.doc,.docx" multiple aria-label="Upload file" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"><textarea id="composer" rows="1" maxlength="2000" placeholder="Message Arham AI…"></textarea>
 <button class="iconBtn" id="micBtn" type="button" aria-label="Voice input" title="Speak" style="width:auto;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button><button class="sendBtn" id="sendBtn" type="button" aria-label="Send">↑</button>
 </div>
-
+<div class="composerNote">Arham AI can make mistakes. Check important work.</div>
 </div>
 </main>
 </div>
@@ -259,7 +259,7 @@ html[data-theme="light"] button#sendBtn{background:#141416!important;color:#fff!
 <p class="authNote">After payment, tell us in any chat with your payment email — we open your new chat right away.</p>
 </div></div>
 
-<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js">
+<script defer src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js">
 </script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <div id="attachMenu">
@@ -751,7 +751,7 @@ pop.addEventListener('click',function(e){if(e.target===pop)pop.style.display='no
 document.getElementById('tpAd').onclick=function(){pop.style.display='none';var b=document.getElementById('ppAd');if(b)b.click()};
 document.getElementById('tpRef').onclick=function(){pop.style.display='none';var b=document.getElementById('ppRef');if(b)b.click()};
 document.getElementById('tpBuy').onclick=function(){pop.style.display='none';var b=document.getElementById('ppBuy');if(b)b.click()};
-})();</script><script id="data-clear-js">(function(){try{if(!localStorage.getItem('fwg-clear-20261211c')){Object.keys(localStorage).filter(function(k){return k.indexOf('fwg-')===0}).forEach(function(k){localStorage.removeItem(k)});localStorage.setItem('fwg-clear-20261211c','1');location.reload()}}catch(e){}})();</script><script id="ready-js">requestAnimationFrame(function(){document.body.classList.add('ready')});setTimeout(function(){document.body.classList.add('ready')},600);</script><script id="ppMemory-js">document.addEventListener('click',function(e){if(e.target.id!=='ppMemory')return;var box=document.getElementById('memoryBox');box.style.display=box.style.display==='none'?'block':'none';
+})();</script><script id="data-clear-js">(function(){try{if(!localStorage.getItem('fwg-clear-20261211c')){Object.keys(localStorage).filter(function(k){return k.indexOf('fwg-')===0}).forEach(function(k){localStorage.removeItem(k)});localStorage.setItem('fwg-clear-20261211c','1');location.reload()}}catch(e){}})();</script><script id="ppMemory-js">document.addEventListener('click',function(e){if(e.target.id!=='ppMemory')return;var box=document.getElementById('memoryBox');box.style.display=box.style.display==='none'?'block':'none';
  var lines=['MEMORY — '+(account?account.name+' ('+account.email+')':'Guest'),'Plan: '+(account&&account.role==='owner'?'Owner unlimited':(account.role==='bro'?'Bro unlimited':'Member')),'Tokens: '+(account?account.credits:'—'),'Referrals: '+(account?account.referrals||0:0),'','Your chats ('+chats.length+'):'];
  chats.forEach(function(c,i){lines.push((i+1)+'. '+(c.title||'New chat'));try{var th=JSON.parse(localStorage.getItem('cw-thread-'+c.id)||'[]');th.slice(-6).forEach(function(m){lines.push('   '+(m.from==='visitor'?'You: ':'Arham AI: ')+(m.text||'').slice(0,160))})}catch(err){}});
  lines.push('','Tell Arham AI in chat what to remember or forget.');box.textContent=lines.join('\n')});</script>
@@ -930,4 +930,4 @@ if(panel)panel.addEventListener('click',function(e){
 },true);
 paintChips();setInterval(paintChips,3000);
 })();</script>
-</body></html>
+<script id="ready-js">requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.add('ready')})});</script></body></html>
