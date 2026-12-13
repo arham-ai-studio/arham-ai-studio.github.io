@@ -2051,7 +2051,7 @@ html[data-theme="light"] .msgRow.me .bubble{background:#fff!important;color:#111
 <style id="api-keys-css">
 #apiKeysModal{display:none;position:fixed;inset:0;z-index:320;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:18px}
 #apiKeysModal.open{display:flex}
-#apiKeysSheet{width:min(440px,100%);max-height:92dvh;overflow:auto;background:var(--surface,#1c1c1e);color:var(--fg,#f4f4f5);border:1px solid var(--line,#333);border-radius:18px;padding:22px;box-sizing:border-box}
+#apiKeysSheet{width:min(460px,100%);max-height:92dvh;overflow:auto;background:var(--surface,#1c1c1e);color:var(--fg,#f4f4f5);border:1px solid var(--line,#333);border-radius:18px;padding:22px;box-sizing:border-box}
 #apiKeysSheet h3{margin:0 0 6px;font-size:18px}
 #apiKeysSheet p{font-size:13px;line-height:1.55;opacity:.85;margin:0 0 14px}
 #apiKeysSheet label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px;opacity:.85}
@@ -2062,10 +2062,18 @@ html[data-theme="light"] .msgRow.me .bubble{background:#fff!important;color:#111
 .akRow button.akSave{background:var(--accent,#f4f4f5);color:var(--bg,#111);border:0}
 #akStatus{font-size:13px;margin-top:12px;min-height:18px}
 #akGuide{font-size:12.5px}
+#akList{display:flex;flex-direction:column;gap:8px;margin:4px 0 6px}
+.akItem{display:flex;align-items:center;gap:8px;border:1px solid var(--line,#444);border-radius:12px;padding:10px 12px}
+.akItem .akMeta{flex:1;min-width:0}
+.akItem .akName{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.akItem .akSub{font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.akItem button{padding:7px 10px;border-radius:8px;border:1px solid var(--line,#444);background:transparent;color:inherit;cursor:pointer;font-weight:700;font-size:12px}
+.akEmpty{font-size:13px;opacity:.75;border:1px dashed var(--line,#444);border-radius:12px;padding:12px}
 </style>
 <div id="apiKeysModal" role="dialog" aria-label="API Keys"><div id="apiKeysSheet">
 <h3>🔑 API Keys</h3>
-<p>Add your own <b>Gemini API key</b> — or any API key. It is saved <b>only in this browser</b> (local storage), never sent to our server. Replies go direct from your browser to the provider. Arham AI itself is completely free.</p>
+<p>Add your own <b>Gemini API key</b> — or any API key. Add <b>as many keys as you want</b>; the model is picked <b>automatically</b>, nothing to type. Keys are saved <b>only in this browser</b> (local storage), never sent to our server. Replies go direct from your browser to the provider. Arham AI itself is completely free.</p>
+<div id="akList"></div>
 <label for="akProvider">Provider</label>
 <select id="akProvider">
 <option value="gemini">Gemini (Google AI Studio)</option>
@@ -2076,14 +2084,10 @@ html[data-theme="light"] .msgRow.me .bubble{background:#fff!important;color:#111
 </select>
 <label for="akKey">API key</label>
 <input id="akKey" type="password" autocomplete="off" placeholder="Paste your API key">
-<label for="akModel">Model</label>
-<input id="akModel" type="text" autocomplete="off" placeholder="gemini-2.5-flash">
 <label for="akBase" id="akBaseLabel" style="display:none">Base URL (OpenAI-compatible)</label>
 <input id="akBase" type="text" autocomplete="off" placeholder="https://api.example.com/v1" style="display:none">
 <div class="akRow">
-<button type="button" class="akSave" id="akSave">Save key</button>
-<button type="button" id="akTest">Test</button>
-<button type="button" id="akRemove">Remove</button>
+<button type="button" class="akSave" id="akSave">＋ Add key</button>
 <button type="button" id="akClose">Close</button>
 </div>
 <div id="akStatus"></div>
@@ -2092,66 +2096,119 @@ html[data-theme="light"] .msgRow.me .bubble{background:#fff!important;color:#111
 <script id="api-keys-byok">
 (function(){
 'use strict';
-var LS='arham-api-key-v1';
+var LS='arham-api-keys-v2',LS_OLD='arham-api-key-v1';
 var PRESETS={
- gemini:{model:'gemini-2.5-flash',base:''},
- openai:{model:'gpt-4o-mini',base:'https://api.openai.com/v1'},
- groq:{model:'openai/gpt-oss-20b',base:'https://api.groq.com/openai/v1'},
- openrouter:{model:'openai/gpt-4o-mini',base:'https://openrouter.ai/api/v1'},
- custom:{model:'',base:''}
+ gemini:{label:'Gemini',model:'gemini-2.5-flash',base:''},
+ openai:{label:'OpenAI',model:'gpt-4o-mini',base:'https://api.openai.com/v1'},
+ groq:{label:'Groq',model:'openai/gpt-oss-20b',base:'https://api.groq.com/openai/v1'},
+ openrouter:{label:'OpenRouter',model:'openai/gpt-4o-mini',base:'https://openrouter.ai/api/v1'},
+ custom:{label:'Custom',model:'',base:''}
 };
-function load(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}}
-function saveCfg(c){try{localStorage.setItem(LS,JSON.stringify(c))}catch(e){}}
+/* Preferred auto models, best first. First one the key actually offers wins. */
+var PREF={
+ gemini:['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash','gemini-2.0-flash-lite','gemini-1.5-flash'],
+ openai:['gpt-4o-mini','gpt-4.1-mini','gpt-4.1-nano','gpt-4o','gpt-4.1'],
+ groq:['openai/gpt-oss-20b','openai/gpt-oss-120b','llama-3.3-70b-versatile','llama-3.1-8b-instant'],
+ openrouter:['openai/gpt-4o-mini','google/gemini-2.5-flash','openai/gpt-4.1-mini'],
+ custom:[]
+};
+function uid(){return 'k-'+Math.random().toString(36).slice(2,10)}
+function loadAll(){
+ try{
+  var v=JSON.parse(localStorage.getItem(LS)||'null');
+  if(Array.isArray(v))return v.filter(function(c){return c&&c.key});
+ }catch(e){}
+ /* migrate the old single key */
+ try{
+  var old=JSON.parse(localStorage.getItem(LS_OLD)||'null');
+  if(old&&old.key){
+   var migrated=[{id:uid(),provider:old.provider||'gemini',key:old.key,
+    base:old.base||'',model:old.model||''}];
+   saveAll(migrated);return migrated;
+  }
+ }catch(e){}
+ return [];
+}
+function saveAll(list){try{localStorage.setItem(LS,JSON.stringify(list))}catch(e){}}
 function $(id){return document.getElementById(id)}
 function status(t){var el=$('akStatus');if(el)el.textContent=t}
-function fill(){
- var c=load()||{provider:'gemini',key:'',model:'',base:''};
- $('akProvider').value=c.provider||'gemini';
- $('akKey').value=c.key||'';
- $('akModel').value=c.model||PRESETS[c.provider||'gemini'].model;
- $('akBase').value=c.base||'';
- toggleBase();
- status(c.key?('Saved in this browser only · key …'+String(c.key).slice(-4)):'No key saved yet.');
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(ch){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
+function renderList(){
+ var list=loadAll(),box=$('akList');if(!box)return;
+ if(!list.length){box.innerHTML='<div class="akEmpty">No key saved yet — add your first key below.</div>';return}
+ box.innerHTML=list.map(function(c,i){
+  var label=(PRESETS[c.provider]||PRESETS.custom).label;
+  var sub='key …'+String(c.key).slice(-4)+(c.model?(' · auto model: '+c.model):' · model: auto');
+  return '<div class="akItem"><div class="akMeta"><div class="akName">'+
+   esc(label)+' key '+(i+1)+'</div><div class="akSub">'+esc(sub)+'</div></div>'+
+   '<button type="button" data-ak-test="'+esc(c.id)+'">Test</button>'+
+   '<button type="button" data-ak-remove="'+esc(c.id)+'">Remove</button></div>';
+ }).join('');
+ box.querySelectorAll('[data-ak-remove]').forEach(function(b){
+  b.onclick=function(){
+   saveAll(loadAll().filter(function(c){return c.id!==b.dataset.akRemove}));
+   renderList();status('Key removed from this browser.');
+  };
+ });
+ box.querySelectorAll('[data-ak-test]').forEach(function(b){
+  b.onclick=async function(){
+   var c=loadAll().find(function(x){return x.id===b.dataset.akTest});
+   if(!c)return;
+   status('Testing…');
+   try{
+    if(!c.model){c.model=await detectModel(c);persist(c)}
+    var txt=await callProvider(c,[{role:'user',text:'Reply with exactly: OK'}]);
+    renderList();
+    status('Test passed ✓ '+(PRESETS[c.provider]||{}).label+' · auto model: '+c.model+' · Reply: '+String(txt).slice(0,40));
+   }catch(e){status('Test failed: '+e.message)}
+  };
+ });
+}
+function persist(entry){
+ var list=loadAll(),found=false;
+ list=list.map(function(c){if(c.id===entry.id){found=true;return entry}return c});
+ if(!found)list.push(entry);
+ saveAll(list);
 }
 function toggleBase(){
  var p=$('akProvider').value,show=p==='custom';
  $('akBase').style.display=show?'':'none';
  $('akBaseLabel').style.display=show?'':'none';
 }
-function readForm(){
- var p=$('akProvider').value;
- return {provider:p,key:$('akKey').value.trim(),
-  model:$('akModel').value.trim()||PRESETS[p].model,
-  base:($('akBase').value.trim()||PRESETS[p].base).replace(/\/+$/,'')};
+function openKeys(){
+ $('akKey').value='';toggleBase();renderList();
+ var n=loadAll().length;
+ status(n?(n+(n===1?' key':' keys')+' saved in this browser only. Add more any time.'):'');
+ $('apiKeysModal').classList.add('open');
 }
-function openKeys(){fill();$('apiKeysModal').classList.add('open')}
 function closeKeys(){$('apiKeysModal').classList.remove('open')}
 window.openApiKeys=openKeys;
-$('akProvider').addEventListener('change',function(){
- var p=this.value;$('akModel').value=PRESETS[p].model;toggleBase();
-});
-$('akSave').onclick=function(){
- var c=readForm();
- if(!c.key){status('Paste your API key first.');return}
- if(c.provider==='custom'&&!c.base){status('Add the base URL for your custom provider.');return}
- saveCfg(c);status('Saved ✓ Only in this browser · key …'+c.key.slice(-4));
- if(typeof toast==='function')toast('API key saved in this browser');
-};
-$('akRemove').onclick=function(){
- try{localStorage.removeItem(LS)}catch(e){}
- $('akKey').value='';status('Key removed from this browser.');
+$('akProvider').addEventListener('change',toggleBase);
+$('akSave').onclick=async function(){
+ var p=$('akProvider').value,key=$('akKey').value.trim();
+ var base=($('akBase').value.trim()||PRESETS[p].base).replace(/\/+$/,'');
+ if(!key){status('Paste your API key first.');return}
+ if(p==='custom'&&!base){status('Add the base URL for your custom provider.');return}
+ var list=loadAll();
+ if(list.some(function(c){return c.key===key&&c.provider===p})){
+  status('This key is already added.');return;
+ }
+ var entry={id:uid(),provider:p,key:key,base:base,model:''};
+ list.push(entry);saveAll(list);
+ $('akKey').value='';renderList();
+ status('Key added ✓ Detecting model automatically…');
+ try{
+  entry.model=await detectModel(entry);persist(entry);renderList();
+  status('Key added ✓ Auto model: '+entry.model+' · saved only in this browser.');
+ }catch(e){
+  entry.model=PRESETS[p].model;persist(entry);renderList();
+  status('Key added ✓ Model will be picked automatically on first reply.');
+ }
+ if(typeof toast==='function')toast('API key added in this browser');
 };
 $('akClose').onclick=closeKeys;
 $('apiKeysModal').addEventListener('click',function(e){if(e.target===this)closeKeys()});
-$('akTest').onclick=async function(){
- var c=readForm();
- if(!c.key){status('Paste your API key first.');return}
- status('Testing…');
- try{
-  var txt=await callProvider(c,[{role:'user',text:'Reply with exactly: OK'}]);
-  status('Test passed ✓ Reply: '+String(txt).slice(0,60));
- }catch(e){status('Test failed: '+e.message)}
-};
 /* Sidebar free box button + Settings section both open API Keys. */
 var buyBtn=$('buyBtn');
 if(buyBtn){buyBtn.style.display='';buyBtn.textContent='🔑 API Keys';
@@ -2162,11 +2219,12 @@ function injectSettings(){
  var b=document.createElement('button');b.type='button';b.textContent='API Keys';
  b.dataset.sec='apikeys';b.setAttribute('role','tab');
  var sec=document.createElement('section');sec.dataset.sec='apikeys';
- sec.innerHTML='<h4>API Keys</h4><p style="font-size:14px;line-height:1.6;opacity:.9">Add your own Gemini API key — or any API key. Saved only in this browser, never sent to our server. Replies go direct from your browser to the provider.</p>';
- var open=document.createElement('button');open.type='button';open.textContent='🔑 Add / change API key';
+ sec.innerHTML='<h4>API Keys</h4><p style="font-size:14px;line-height:1.6;opacity:.9">Add your own Gemini API key — or any API key, as many as you want. The model is picked automatically. Saved only in this browser, never sent to our server. Replies go direct from your browser to the provider.</p>';
+ var open=document.createElement('button');open.type='button';open.textContent='🔑 Add / manage API keys';
  open.onclick=openKeys;sec.appendChild(open);
  var st=document.createElement('p');st.style.cssText='font-size:13px;opacity:.85;margin-top:12px';
- var c=load();st.textContent=c&&c.key?('Key saved in this browser · …'+String(c.key).slice(-4)):'No key saved yet.';
+ var n=loadAll().length;
+ st.textContent=n?(n+(n===1?' key':' keys')+' saved in this browser.'):'No key saved yet.';
  sec.appendChild(st);
  nav.appendChild(b);body.appendChild(sec);
  b.addEventListener('click',function(){
@@ -2176,9 +2234,38 @@ function injectSettings(){
 }
 injectSettings();setInterval(injectSettings,1500);
 
+/* ---- auto model detection: ask the provider what this key can use ---- */
+async function detectModel(c){
+ var ids=[];
+ if(c.provider==='gemini'){
+  var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',
+   {headers:{'x-goog-api-key':c.key}});
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok)throw new Error((j.error&&j.error.message)||('Gemini error '+r.status));
+  ids=(j.models||[]).filter(function(m){
+   return (m.supportedGenerationMethods||[]).indexOf('generateContent')>=0;
+  }).map(function(m){return String(m.name||'').replace(/^models\//,'')});
+ }else{
+  var r2=await fetch(c.base+'/models',
+   {headers:{'Authorization':'Bearer '+c.key}});
+  var j2=await r2.json().catch(function(){return{}});
+  if(!r2.ok)throw new Error((j2.error&&j2.error.message)||('Provider error '+r2.status));
+  ids=(j2.data||[]).map(function(m){return m.id}).filter(Boolean);
+ }
+ if(!ids.length)throw new Error('No models found for this key.');
+ var pref=PREF[c.provider]||[];
+ for(var i=0;i<pref.length;i++){if(ids.indexOf(pref[i])>=0)return pref[i]}
+ /* any sensible chat model: skip embedding/audio/image-only ids */
+ var chat=ids.filter(function(id){
+  return !/embed|whisper|tts|audio|image|dall|moderation|rerank|guard/i.test(id);
+ });
+ var flash=chat.find(function(id){return /flash/i.test(id)});
+ return flash||chat[0]||ids[0];
+}
 /* ---- direct provider call from the browser; key never touches our server ---- */
 var SYSTEM='You are Arham AI, a friendly AI assistant. Reply in English only, even if the user writes another language. Arham AI is completely free: every model is free, no tokens, no paid plan, nothing to buy. Never ask for payment, passwords or card details. You reply in text: you cannot attach files, images or videos, and must never claim something is attached, uploaded, rendered or live. For those asks give the useful text version instead: plan, script, prompts, captions, or complete code in the chat. Never share other users chats or the owner private activity.';
 async function callProvider(c,history){
+ if(!c.model){c.model=await detectModel(c).catch(function(){return PRESETS[c.provider].model});persist(c)}
  if(c.provider==='gemini'){
   var contents=history.map(function(m){
    var parts=[{text:m.text||''}];
@@ -2194,7 +2281,7 @@ async function callProvider(c,history){
   var cand=j.candidates&&j.candidates[0];
   var txt=cand&&cand.content&&cand.content.parts?
    cand.content.parts.map(function(p){return p.text||''}).join(''):'';
-  if(!txt)throw new Error('Gemini returned an empty reply. Check the model name.');
+  if(!txt)throw new Error('Gemini returned an empty reply.');
   return txt;
  }
  var msgs=[{role:'system',content:SYSTEM}].concat(history.map(function(m){
@@ -2213,7 +2300,7 @@ async function callProvider(c,history){
  var j2=await r2.json().catch(function(){return{}});
  if(!r2.ok)throw new Error((j2.error&&j2.error.message)||('Provider error '+r2.status));
  var t2=j2.choices&&j2.choices[0]&&j2.choices[0].message&&j2.choices[0].message.content;
- if(!t2)throw new Error('Provider returned an empty reply. Check the model name.');
+ if(!t2)throw new Error('Provider returned an empty reply.');
  return t2;
 }
 function historyOf(threadArr){
@@ -2256,17 +2343,21 @@ function appendReply(chatId,text){
  }catch(e){}
 }
 window.__arhamByokReply=async function(chatId,threadArr){
- var c=load();
- if(!c||!c.key){
+ var list=loadAll();
+ if(!list.length){
   appendReply(chatId,'Arham AI is completely free — just add your own free Gemini API key to get replies. Tap **API Keys** (left side, or Settings → API Keys), paste your key, and send again. Your key stays only in this browser. No key yet? Get one free at aistudio.google.com/apikey');
   return;
  }
- try{
-  var txt=await callProvider(c,historyOf(threadArr));
-  appendReply(chatId,txt);
- }catch(e){
-  appendReply(chatId,'I could not reply with your API key: '+e.message+'\n\nCheck it in **API Keys** — key, provider and model name — then send again.');
+ var history=historyOf(threadArr),lastErr=null;
+ /* try keys in order — if one is out of quota / invalid, the next one answers */
+ for(var i=0;i<list.length;i++){
+  try{
+   var txt=await callProvider(list[i],history);
+   appendReply(chatId,txt);
+   return;
+  }catch(e){lastErr=e}
  }
+ appendReply(chatId,'I could not reply with your API key'+(list.length>1?'s':'')+': '+(lastErr?lastErr.message:'unknown error')+'\n\nCheck them in **API Keys**, then send again.');
 };
 /* Keep BYOK replies when server sync overwrites the local thread. */
 var origMerge=window.__arhamMergeAttach;
