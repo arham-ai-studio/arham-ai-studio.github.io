@@ -2098,7 +2098,7 @@ html[data-theme="light"] .msgRow.me .bubble{background:#fff!important;color:#111
 'use strict';
 var LS='arham-api-keys-v2',LS_OLD='arham-api-key-v1';
 var PRESETS={
- gemini:{label:'Gemini',model:'gemini-2.5-flash',base:''},
+ gemini:{label:'Gemini',model:'gemini-3.5-flash-lite',base:''},
  openai:{label:'OpenAI',model:'gpt-4o-mini',base:'https://api.openai.com/v1'},
  groq:{label:'Groq',model:'openai/gpt-oss-20b',base:'https://api.groq.com/openai/v1'},
  openrouter:{label:'OpenRouter',model:'openai/gpt-4o-mini',base:'https://openrouter.ai/api/v1'},
@@ -2106,10 +2106,13 @@ var PRESETS={
 };
 /* Preferred auto models, best first. First one the key actually offers wins. */
 var PREF={
- gemini:['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash','gemini-2.0-flash-lite','gemini-1.5-flash'],
+ gemini:['gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-flash-lite-latest',
+  'gemini-3.8-flash','gemini-3.6-flash','gemini-flash-latest','gemini-3-flash-preview',
+  'gemini-4-hydrogen','gemini-2.5-flash-lite','gemini-2.0-flash','gemini-2.0-flash-lite',
+  'gemini-1.5-flash','gemini-2.5-flash'],
  openai:['gpt-4o-mini','gpt-4.1-mini','gpt-4.1-nano','gpt-4o','gpt-4.1'],
  groq:['openai/gpt-oss-20b','openai/gpt-oss-120b','llama-3.3-70b-versatile','llama-3.1-8b-instant'],
- openrouter:['openai/gpt-4o-mini','google/gemini-2.5-flash','openai/gpt-4.1-mini'],
+ openrouter:['openai/gpt-4o-mini','google/gemini-3.5-flash-lite','openai/gpt-4.1-mini'],
  custom:[]
 };
 function uid(){return 'k-'+Math.random().toString(36).slice(2,10)}
@@ -2155,13 +2158,12 @@ function renderList(){
   b.onclick=async function(){
    var c=loadAll().find(function(x){return x.id===b.dataset.akTest});
    if(!c)return;
-   status('Testing…');
+   status('Testing… trying models automatically until one works…');
    try{
-    if(!c.model){c.model=await detectModel(c);persist(c)}
     var txt=await callProvider(c,[{role:'user',text:'Reply with exactly: OK'}]);
     renderList();
     status('Test passed ✓ '+(PRESETS[c.provider]||{}).label+' · auto model: '+c.model+' · Reply: '+String(txt).slice(0,40));
-   }catch(e){status('Test failed: '+e.message)}
+   }catch(e){renderList();status('Test failed after trying all free models: '+e.message+' Key is saved — try a key from another Google account, or add a Groq/OpenRouter key. Do not set up billing.')}
   };
  });
 }
@@ -2197,13 +2199,14 @@ $('akSave').onclick=async function(){
  var entry={id:uid(),provider:p,key:key,base:base,model:''};
  list.push(entry);saveAll(list);
  $('akKey').value='';renderList();
- status('Key added ✓ Detecting model automatically…');
+ status('Key added ✓ Finding a free model that works with this key…');
  try{
-  entry.model=await detectModel(entry);persist(entry);renderList();
-  status('Key added ✓ Auto model: '+entry.model+' · saved only in this browser.');
+  await callProvider(entry,[{role:'user',text:'Reply with exactly: OK'}]);
+  persist(entry);renderList();
+  status('Key added ✓ Working free model: '+entry.model+' · saved only in this browser.');
  }catch(e){
-  entry.model=PRESETS[p].model;persist(entry);renderList();
-  status('Key added ✓ Model will be picked automatically on first reply.');
+  entry.model='';persist(entry);renderList();
+  status('Key added and saved, but Google did not accept it on any free model yet: '+e.message+' It will be retried automatically on your first message. Do not set up billing.');
  }
  if(typeof toast==='function')toast('API key added in this browser');
 };
@@ -2234,8 +2237,13 @@ function injectSettings(){
 }
 injectSettings();setInterval(injectSettings,1500);
 
-/* ---- auto model detection: ask the provider what this key can use ---- */
-async function detectModel(c){
+/* ---- auto model detection + fallback: like AlphaPost, the user never
+   picks a model. Listing a model does not mean the free tier can run it
+   (e.g. gemini-2.5-flash lists fine but now returns "free tier is not
+   available for this project"), so we try free models one by one until
+   one actually answers, then remember that working model for the key. ---- */
+var DEPRECATED={'gemini-2.5-flash':1,'gemini-2.5-pro':1,'gemini-1.5-pro':1};
+async function listModels(c){
  var ids=[];
  if(c.provider==='gemini'){
   var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',
@@ -2252,38 +2260,60 @@ async function detectModel(c){
   if(!r2.ok)throw new Error((j2.error&&j2.error.message)||('Provider error '+r2.status));
   ids=(j2.data||[]).map(function(m){return m.id}).filter(Boolean);
  }
- if(!ids.length)throw new Error('No models found for this key.');
- var pref=PREF[c.provider]||[];
- for(var i=0;i<pref.length;i++){if(ids.indexOf(pref[i])>=0)return pref[i]}
- /* any sensible chat model: skip embedding/audio/image-only ids */
- var chat=ids.filter(function(id){
-  return !/embed|whisper|tts|audio|image|dall|moderation|rerank|guard/i.test(id);
- });
- var flash=chat.find(function(id){return /flash/i.test(id)});
- return flash||chat[0]||ids[0];
+ return ids;
+}
+function usableChatModel(id){
+ return !/embed|whisper|tts|audio|image|dall|moderation|rerank|guard|live|veo|imagen|nano-banana|computer-use|deep-research/i.test(id);
+}
+async function candidateModels(c){
+ var pref=(PREF[c.provider]||[]).slice(),listed=[];
+ try{listed=await listModels(c)}catch(e){/* fall back to known free models */}
+ var out=[],seen={};
+ function push(id){if(id&&!seen[id]){seen[id]=1;out.push(id)}}
+ /* a model that already worked for this key goes first — unless Google
+    has since removed it from the free tier */
+ if(c.model&&!DEPRECATED[c.model])push(c.model);
+ /* preferred free models the key offers, best quota first */
+ pref.forEach(function(id){if(!listed.length||listed.indexOf(id)>=0)push(id)});
+ /* then any other flash / gemma chat model the key offers */
+ listed.filter(usableChatModel)
+  .sort(function(a,b){
+   var score=function(id){return /flash-lite/i.test(id)?0:/flash/i.test(id)?1:/gemma/i.test(id)?2:3};
+   return score(a)-score(b);
+  })
+  .forEach(push);
+ /* aliases Google may not list but still routes */
+ pref.forEach(push);
+ if(c.model)push(c.model);
+ if(!out.length&&PRESETS[c.provider].model)push(PRESETS[c.provider].model);
+ return out.slice(0,10);
+}
+async function detectModel(c){
+ var cands=await candidateModels(c);
+ if(!cands.length)throw new Error('No models found for this key.');
+ return cands[0];
 }
 /* ---- direct provider call from the browser; key never touches our server ---- */
 var SYSTEM='You are Arham AI, a friendly AI assistant. Reply in English only, even if the user writes another language. Arham AI is completely free: every model is free, no tokens, no paid plan, nothing to buy. Never ask for payment, passwords or card details. You reply in text: you cannot attach files, images or videos, and must never claim something is attached, uploaded, rendered or live. For those asks give the useful text version instead: plan, script, prompts, captions, or complete code in the chat. Never share other users chats or the owner private activity.';
-async function callProvider(c,history){
- if(!c.model){c.model=await detectModel(c).catch(function(){return PRESETS[c.provider].model});persist(c)}
- if(c.provider==='gemini'){
-  var contents=history.map(function(m){
-   var parts=[{text:m.text||''}];
-   (m.images||[]).forEach(function(im){parts.push({inline_data:{mime_type:im.mime,data:im.data}})});
-   return {role:m.role==='assistant'?'model':'user',parts:parts};
-  });
-  var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+
-   encodeURIComponent(c.model)+':generateContent',{
-   method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},
-   body:JSON.stringify({system_instruction:{parts:[{text:SYSTEM}]},contents:contents})});
-  var j=await r.json().catch(function(){return{}});
-  if(!r.ok)throw new Error((j.error&&j.error.message)||('Gemini error '+r.status));
-  var cand=j.candidates&&j.candidates[0];
-  var txt=cand&&cand.content&&cand.content.parts?
-   cand.content.parts.map(function(p){return p.text||''}).join(''):'';
-  if(!txt)throw new Error('Gemini returned an empty reply.');
-  return txt;
- }
+async function geminiNative(c,model,history){
+ var contents=history.map(function(m){
+  var parts=[{text:m.text||''}];
+  (m.images||[]).forEach(function(im){parts.push({inline_data:{mime_type:im.mime,data:im.data}})});
+  return {role:m.role==='assistant'?'model':'user',parts:parts};
+ });
+ var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+
+  encodeURIComponent(model)+':generateContent',{
+  method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},
+  body:JSON.stringify({system_instruction:{parts:[{text:SYSTEM}]},contents:contents})});
+ var j=await r.json().catch(function(){return{}});
+ if(!r.ok)throw new Error((j.error&&j.error.message)||('Gemini error '+r.status));
+ var cand=j.candidates&&j.candidates[0];
+ var txt=cand&&cand.content&&cand.content.parts?
+  cand.content.parts.map(function(p){return p.text||''}).join(''):'';
+ if(!txt)throw new Error('Gemini returned an empty reply.');
+ return txt;
+}
+async function openAiStyle(c,base,model,history){
  var msgs=[{role:'system',content:SYSTEM}].concat(history.map(function(m){
   if(m.images&&m.images.length){
    var content=[{type:'text',text:m.text||''}];
@@ -2293,15 +2323,49 @@ async function callProvider(c,history){
   }
   return {role:m.role,content:m.text||''};
  }));
- var r2=await fetch(c.base+'/chat/completions',{
+ var r=await fetch(base+'/chat/completions',{
   method:'POST',
   headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key},
-  body:JSON.stringify({model:c.model,messages:msgs})});
- var j2=await r2.json().catch(function(){return{}});
- if(!r2.ok)throw new Error((j2.error&&j2.error.message)||('Provider error '+r2.status));
- var t2=j2.choices&&j2.choices[0]&&j2.choices[0].message&&j2.choices[0].message.content;
- if(!t2)throw new Error('Provider returned an empty reply.');
- return t2;
+  body:JSON.stringify({model:model,messages:msgs})});
+ var j=await r.json().catch(function(){return{}});
+ if(!r.ok)throw new Error((j.error&&j.error.message)||('Provider error '+r.status));
+ var t=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+ if(!t)throw new Error('Provider returned an empty reply.');
+ return t;
+}
+function keyItselfBad(e){
+ return /api key not valid|api_key_invalid|invalid api key|unauthorized|incorrect api key/i.test(String(e&&e.message||''));
+}
+async function callProvider(c,history){
+ var models=await candidateModels(c),lastErr=null,tried=0;
+ for(var i=0;i<models.length;i++){
+  try{
+   var txt=c.provider==='gemini'
+    ?await geminiNative(c,models[i],history)
+    :await openAiStyle(c,c.base,models[i],history);
+   if(c.model!==models[i]){c.model=models[i];persist(c)}
+   return txt;
+  }catch(e){
+   lastErr=e;tried++;
+   if(keyItselfBad(e))break; /* wrong key: other models will not help */
+   /* free-tier block / deprecated / quota / empty on this model:
+      quietly move to the next free model, AlphaPost style */
+  }
+ }
+ /* last resort for Gemini: Google's OpenAI-compatible endpoint, same key */
+ if(c.provider==='gemini'&&!keyItselfBad(lastErr)){
+  var compat=models.slice(0,4);
+  for(var k=0;k<compat.length;k++){
+   try{
+    var t2=await openAiStyle(c,'https://generativelanguage.googleapis.com/v1beta/openai',compat[k],history);
+    if(c.model!==compat[k]){c.model=compat[k];persist(c)}
+    return t2;
+   }catch(e2){lastErr=e2;tried++}
+  }
+ }
+ var err=new Error((lastErr?lastErr.message:'unknown error')+
+  (tried>1?(' (tried '+tried+' models automatically)'):''));
+ throw err;
 }
 function historyOf(threadArr){
  var out=[];
