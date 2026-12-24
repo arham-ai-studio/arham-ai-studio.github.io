@@ -162,10 +162,20 @@ if(!by)return alert('Write your name first');if(!text&&!$('chatLink').value.trim
 const att=await fileData($('chatFile').files[0]);if(att==='TOO_BIG')return;
 chat.push({id:Date.now(),by,text,link:$('chatLink').value.trim(),attachment:att,time:new Date().toLocaleString()});
 localStorage.setItem('broBossChat',JSON.stringify(chat));localStorage.setItem('broBossMe',by);
+if(SB.url){try{await sb('messages',{method:'POST',body:JSON.stringify({by_name:by,text,link:$('chatLink').value.trim(),attachment:att})})}catch(e){alert('Message saved in this browser but shared backend failed. Try again.')}}
 $('chatText').value='';$('chatLink').value='';$('chatFile').value='';renderChat()}
 $('chatName').value=localStorage.getItem('broBossMe')||'';
 $('chatText').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
 renderChat();
+async function syncBackend(){if(!SB.url)return;try{
+const msgs=await sb('messages?select=*&order=id.asc&limit=500');
+if(msgs&&msgs.length){const remote=msgs.map(m=>({id:'sb'+m.id,by:m.by_name,text:m.text,link:m.link,attachment:m.attachment,time:new Date(m.created_at).toLocaleString()}));
+const seeds=chat.filter(m=>typeof m.id==='number'&&m.id<100);
+chat=[...seeds,...remote];localStorage.setItem('broBossChat',JSON.stringify(chat));renderChat()}
+const ords=await sb('orders?select=*');
+if(ords&&ords.length){ords.forEach(r=>{const i=orders.findIndex(o=>o.id===r.id);if(i>=0)orders[i]=r.data;else orders.push(r.data)});localStorage.setItem('broBossOrders',JSON.stringify(orders));render()}
+}catch(e){}}
+if(SB.url){syncBackend();setInterval(syncBackend,5000)}
 
 if(!orders.length){orders=[{id:1,title:'Welcome Workers - Understand the Board Rule',body:'GOAL: Pick up work from the board, do not wait for an approval card.\nSTEPS:\n1. Write your name at the top.\n2. Claim your order.\n3. Do the work and post the result here with image/video/file or Drive link.\nQUALITY GATE: Sample first, checklist numbers, real movement check. 30fps container is not enough.\nRESULT FORMAT: File or Drive link + short report.\nSTOP RULE: Stop only for upload, payout, login, delete or spending money. <b>FILE RULE:</b> If a file does not attach the first time, try again and again, at least 3 times. Do not give up after one fail. If it still fails after 3 tries, post the Drive link instead and write in chat that attach failed 3 times. <b>APPROVAL RULE:</b> At the start, try every step of your work once, so every approval card that will be needed later comes now in one batch. Boss will approve them all together. Then finish the full work without stopping again.',from:'Bro (Boss)',assignee:'All Workers',priority:'Urgent',status:'new',claimedBy:'',time:new Date().toLocaleString(),attachment:null,link:'',replies:[]}];save()}else render();
 </script></body></html>
