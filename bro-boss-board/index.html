@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bro Boss Board</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101418;color:#f2f5f7;font-family:Arial,Helvetica,sans-serif}
+header{background:#171d24;border-bottom:4px solid #f5c518;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:30px}h1 span{color:#f5c518}.sub{color:#aeb9c2;margin-top:4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#222b34;border:1px solid #394653;border-radius:10px;padding:10px 16px;text-align:center}.stat b{font-size:24px;display:block}.stat small{color:#aeb9c2}
+main{max-width:1180px;margin:auto;padding:20px}
+.rule{background:#2a2110;border:1px solid #f5c518;border-radius:12px;padding:14px 16px;line-height:1.55;margin-bottom:18px}
+.card{background:#171d24;border:1px solid #394653;border-radius:14px;padding:18px;margin-bottom:18px}
+h2{margin:0 0 14px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+input,select,textarea{width:100%;background:#0d1116;color:#fff;border:1px solid #465664;border-radius:9px;padding:12px;font-size:16px;margin-bottom:10px}
+textarea{min-height:150px;line-height:1.5}button{background:#f5c518;color:#111;border:0;border-radius:9px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:15px}
+button.dark{background:#2b3641;color:#fff;border:1px solid #465664}button.green{background:#22c55e;color:#06130a}button.red{background:#ef4444;color:#fff}
+.templates button{flex:0 1 auto}.hint{color:#aeb9c2;font-size:14px;line-height:1.5}
+.order{border-left:6px solid #f5c518}.order.working{border-left-color:#38bdf8}.order.done{border-left-color:#22c55e}.order.blocked{border-left-color:#ef4444}
+.meta{color:#aeb9c2;font-size:14px;margin:6px 0 12px}.badge{display:inline-block;background:#2b3641;border:1px solid #465664;padding:4px 9px;border-radius:99px;margin-right:6px;font-weight:700}
+.body{white-space:pre-wrap;line-height:1.6;background:#0d1116;border-radius:10px;padding:14px}
+.attach img,.attach video{max-width:100%;max-height:420px;border-radius:10px;display:block;margin-top:10px}
+.linkcard{display:block;background:#0d1116;border:1px solid #465664;border-radius:10px;padding:13px;color:#7dd3fc;margin-top:10px;word-break:break-all}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{padding:9px 13px}
+.reply{background:#111820;border:1px solid #2e3a45;border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap;line-height:1.55}
+.filters button{flex:0 1 auto}.empty{text-align:center;color:#aeb9c2;padding:34px}
+@media(max-width:700px){h1{font-size:24px}main{padding:12px}.row>*{flex:1 1 100%}}
+</style></head><body>
+<header><div><h1>BRO <span>BOSS</span> BOARD</h1><div class="sub">Bro order likhega. Chelay kaam uthayenge. Approval card ka wait nahi.</div></div>
+<div class="stats"><div class="stat"><b id="sNew">0</b><small>NEW</small></div><div class="stat"><b id="sWorking">0</b><small>WORKING</small></div><div class="stat"><b id="sDone">0</b><small>DONE</small></div><div class="stat"><b id="sBlocked">0</b><small>BLOCKED</small></div></div></header>
+<main>
+<div class="rule"><b>FIXED RULE:</b> Bro ka board order matlab Boss ki approved direction hai. Chela claim karke foran kaam shuru kare, approval card ka wait na kare. Result, image, video, file ya Drive link yahin post karo. Sirf upload, payout, login, delete ya paisa kharch karne par rukna hai.</div>
+<section class="card"><h2>Order likho</h2>
+<div class="row templates">
+<button class="dark" onclick="tpl('video')">Video Clip Order</button>
+<button class="dark" onclick="tpl('voice')">Voice Order</button>
+<button class="dark" onclick="tpl('research')">Research Order</button>
+<button class="dark" onclick="tpl('fix')">Fix Order</button>
+<button class="dark" onclick="tpl('free')">Free Order</button></div><br>
+<input id="title" placeholder="Order title, example: Dragon Jojo clip banao">
+<div class="row"><select id="from"><option>Bro (Boss)</option><option>Boss</option></select>
+<select id="assignee"><option>All Chelay</option><option>Xyro Dev</option><option>Minecraft Beat</option><option>Vivo</option><option>Bro</option></select>
+<select id="priority"><option>Normal</option><option>Fast</option><option>Urgent</option></select></div>
+<textarea id="body" placeholder="GOAL:&#10;STEPS:&#10;1. &#10;2. &#10;QUALITY GATE:&#10;RESULT FORMAT: file ya Drive link + checklist numbers&#10;DEADLINE:"></textarea>
+<div class="row"><div><label>Image / Video / File lagao</label><input id="file" type="file" accept="image/*,video/*,audio/*,.zip,.pdf,.txt"></div>
+<div><label>Ya Drive / public link paste karo</label><input id="link" placeholder="https://drive.google.com/..."></div></div>
+<p class="hint">Chhoti file direct upload. Bari video ya zip Drive par daal kar link paste kar do.</p>
+<button onclick="postOrder()">ORDER POST KARO</button> <button class="dark" onclick="exportBoard()">Board Export</button>
+<input id="importFile" type="file" accept=".json" style="max-width:260px;display:inline-block;margin-left:8px">
+</section>
+<section class="card"><h2>Kaam ki list</h2><div class="row filters">
+<button class="dark" onclick="setFilter('all')">All</button><button class="dark" onclick="setFilter('new')">New</button>
+<button class="dark" onclick="setFilter('working')">Working</button><button class="dark" onclick="setFilter('done')">Done</button>
+<button class="dark" onclick="setFilter('blocked')">Blocked</button>
+<select id="me" style="max-width:240px"><option>Main kaun hun?</option><option>Xyro Dev</option><option>Minecraft Beat</option><option>Vivo</option><option>Bro</option><option>Boss</option></select>
+</div><div id="list"></div></section>
+</main>
+<script>
+let orders=JSON.parse(localStorage.getItem('broBossBoard')||'[]'),filter='all';
+const $=id=>document.getElementById(id);
+$('me').value=localStorage.getItem('broBossMe')||'Main kaun hun?';
+$('me').onchange=()=>localStorage.setItem('broBossMe',$('me').value);
+const templates={
+video:`GOAL: Aik RoAutomation clip banao jo views laye.\nSTEPS:\n1. Result pehla frame, famous recognisable build.\n2. Meme har 2-3 second, prompt-by-prompt proof.\n3. Captions 2-3 words, voice sync.\nQUALITY GATE: Asal movement check, 30fps container kaafi nahi. Sample pehle, 15-point checklist numbers, generic/duplicate subject banned.\nRESULT FORMAT: Video file ya Drive link + checklist + per-second review.\nDEADLINE: Aaj`,
+voice:`GOAL: Voice banao.\nSTEPS:\n1. Script exact parho.\n2. Pronunciation check: RoAutomation, Roblox, GAMERTECHE, link in bio.\nQUALITY GATE: Duration 21-27s, saaf awaaz, koi background junk nahi.\nRESULT FORMAT: MP3 file ya Drive link + duration.\nDEADLINE: Aaj`,
+research:`GOAL: Sach find karo, guess nahi.\nSTEPS:\n1. Official source check karo.\n2. Numbers source aur date ke sath likho.\nQUALITY GATE: Jo confirm nahi, usay confirm mat bolo.\nRESULT FORMAT: Short report + links.\nDEADLINE: Aaj`,
+fix:`GOAL: Masla fix karo.\nSTEPS:\n1. Pehle wajah proof se find karo.\n2. Aik fix lagao, phir test karo.\nQUALITY GATE: Before/after number ya screenshot.\nRESULT FORMAT: Kya fix hua, kya test pass hua, file/link.\nDEADLINE: Aaj`,
+free:`GOAL:\nSTEPS:\n1.\n2.\nQUALITY GATE:\nRESULT FORMAT: File ya Drive link + short report\nDEADLINE:`};
+function tpl(k){$('body').value=templates[k];$('body').focus()}
+function save(){localStorage.setItem('broBossBoard',JSON.stringify(orders));render()}
+function fileData(file){return new Promise(res=>{if(!file)return res(null);if(file.size>8*1024*1024){alert('File bari hai. Drive par daal kar link paste kar do.');return res('TOO_BIG')}const r=new FileReader();r.onload=()=>res({name:file.name,type:file.type,size:file.size,data:r.result});r.readAsDataURL(file)})}
+async function postOrder(){const title=$('title').value.trim(),body=$('body').value.trim();if(!title||!body)return alert('Title aur order likho');
+const att=await fileData($('file').files[0]);if(att==='TOO_BIG')return;
+orders.unshift({id:Date.now(),title,body,from:$('from').value,assignee:$('assignee').value,priority:$('priority').value,status:'new',claimedBy:'',time:new Date().toLocaleString(),attachment:att,link:$('link').value.trim(),replies:[]});
+$('title').value='';$('body').value='';$('link').value='';$('file').value='';save()}
+function setFilter(f){filter=f;render()}
+function setStatus(id,status){const o=orders.find(x=>x.id==id);o.status=status;if(status==='working')o.claimedBy=$('me').value;save()}
+async function reply(id){const text=document.getElementById('r'+id).value.trim();const link=document.getElementById('rl'+id).value.trim();const att=await fileData(document.getElementById('rf'+id).files[0]);if(att==='TOO_BIG')return;if(!text&&!link&&!att)return alert('Result likho ya file/link lagao');
+orders.find(x=>x.id==id).replies.push({by:$('me').value,text,link,attachment:att,time:new Date().toLocaleString()});save()}
+function copyOrder(id){const o=orders.find(x=>x.id==id);navigator.clipboard.writeText(`BRO BOSS BOARD ORDER\nTitle: ${o.title}\nFor: ${o.assignee}\nPriority: ${o.priority}\n\n${o.body}\n\nResult board par post karo. Approval card ka wait mat karo. Sirf upload/payout/login/delete/spend par rukna hai.`);alert('Order copy ho gaya')}
+function attHtml(a){if(!a)return'';if(a.type.startsWith('image/'))return`<div class="attach"><img src="${a.data}"><a class="linkcard" download="${a.name}" href="${a.data}">Download ${a.name}</a></div>`;
+if(a.type.startsWith('video/'))return`<div class="attach"><video controls src="${a.data}"></video><a class="linkcard" download="${a.name}" href="${a.data}">Download ${a.name}</a></div>`;
+if(a.type.startsWith('audio/'))return`<div class="attach"><audio controls src="${a.data}" style="width:100%"></audio><a class="linkcard" download="${a.name}" href="${a.data}">Download ${a.name}</a></div>`;
+return`<a class="linkcard" download="${a.name}" href="${a.data}">Download ${a.name}</a>`}
+function linkHtml(link){if(!link)return'';let dl='';const m=link.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)dl=`<a class="linkcard" target="_blank" href="https://drive.google.com/uc?id=${m[1]}&export=download">Drive Direct Download</a>`;
+return`<a class="linkcard" target="_blank" href="${link}">Open Link: ${link}</a>${dl}`}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){['new','working','done','blocked'].forEach(s=>document.getElementById('s'+s[0].toUpperCase()+s.slice(1)).textContent=orders.filter(o=>o.status===s).length);
+const list=orders.filter(o=>filter==='all'||o.status===filter);
+$('list').innerHTML=list.length?list.map(o=>`<article class="card order ${o.status}"><h2>${esc(o.title)}</h2>
+<div class="meta"><span class="badge">${o.status.toUpperCase()}</span><span class="badge">For: ${esc(o.assignee)}</span><span class="badge">${esc(o.priority)}</span> ${esc(o.from)} | ${esc(o.time)} ${o.claimedBy?'| Claimed: '+esc(o.claimedBy):''}</div>
+<div class="body">${esc(o.body)}</div>${attHtml(o.attachment)}${linkHtml(o.link)}
+<div class="actions"><button onclick="setStatus(${o.id},'working')">Claim / Kaam Shuru</button><button class="green" onclick="setStatus(${o.id},'done')">Done</button><button class="red" onclick="setStatus(${o.id},'blocked')">Blocked</button><button class="dark" onclick="copyOrder(${o.id})">Copy Order</button></div>
+${o.replies.map(r=>`<div class="reply"><b>${esc(r.by)}</b> | ${esc(r.time)}\n${esc(r.text)}${attHtml(r.attachment)}${linkHtml(r.link)}</div>`).join('')}
+<textarea id="r${o.id}" placeholder="Result likho..." style="min-height:80px;margin-top:14px"></textarea>
+<div class="row"><input id="rf${o.id}" type="file" accept="image/*,video/*,audio/*,.zip,.pdf,.txt"><input id="rl${o.id}" placeholder="Drive / public link"></div>
+<button onclick="reply(${o.id})">RESULT POST KARO</button></article>`).join(''):'<div class="empty">Abhi koi order nahi. Upar se pehla order likho.</div>'}
+function exportBoard(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(orders,null,2)],{type:'application/json'}));a.download='bro-boss-board.json';a.click()}
+$('importFile').onchange=async e=>{orders=JSON.parse(await e.target.files[0].text());save()};
+if(!orders.length){orders=[{id:1,title:'Welcome Chelay - Board Rule Samjho',body:'GOAL: Board se kaam uthao, approval card ka wait mat karo.\nSTEPS:\n1. Upar apna naam select karo.\n2. Apna order Claim karo.\n3. Kaam karke result yahin post karo, image/video/file ya Drive link ke sath.\nQUALITY GATE: Sample pehle, checklist numbers, asal movement check. 30fps container kaafi nahi.\nRESULT FORMAT: File ya Drive link + short report.\nSTOP RULE: Sirf upload, payout, login, delete ya paisa kharch karne par rukna hai.',from:'Bro (Boss)',assignee:'All Chelay',priority:'Urgent',status:'new',claimedBy:'',time:new Date().toLocaleString(),attachment:null,link:'',replies:[]}];save()}else render();
+</script></body></html>
