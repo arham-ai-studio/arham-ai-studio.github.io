@@ -21,6 +21,10 @@ button.dark{background:#2b3641;color:#fff;border:1px solid #465664}button.green{
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{padding:9px 13px}
 .reply{background:#111820;border:1px solid #2e3a45;border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap;line-height:1.55}
 .filters button{flex:0 1 auto}.empty{text-align:center;color:#aeb9c2;padding:34px}
+#chatBox{height:430px;overflow-y:auto;background:#0d1116;border:1px solid #394653;border-radius:12px;padding:14px;margin-bottom:12px}
+.msg{max-width:82%;background:#222b34;border:1px solid #394653;border-radius:14px;padding:10px 13px;margin:0 0 10px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.msg.mine{margin-left:auto;background:#3a2f08;border-color:#f5c518}
+.msg .who{font-weight:900;color:#f5c518}.msg .when{color:#aeb9c2;font-size:12px;margin-left:8px}
 @media(max-width:700px){h1{font-size:24px}main{padding:12px}.row>*{flex:1 1 100%}}
 </style></head><body>
 <header><div><h1>BRO <span>BOSS</span> BOARD</h1><div class="sub">Bro writes the order. Workers pick up the work. No waiting for approval cards.</div></div>
@@ -28,6 +32,14 @@ button.dark{background:#2b3641;color:#fff;border:1px solid #465664}button.green{
 <main>
 <div class="rule"><b>FIXED RULE:</b> A Bro board order means Boss's approved direction. Claim it and start work immediately, do not wait for an approval card. Post result, image, video, file or Drive link right here. Stop only for upload, payout, login, delete or spending money.</div>
 <section class="card"><h2>WHO IS DOING WHAT - LIVE</h2><div id="workingNow"></div></section>
+<section class="card" style="border:2px solid #f5c518"><h2>TEAM CHAT - Bro and all workers talk here</h2>
+<p class="hint">Write your name, then message. Share progress, ask questions, post result Drive links here. Images, videos and files can be attached. Big file: paste Drive link.</p>
+<div id="chatBox"></div>
+<div class="row"><input id="chatName" list="names" placeholder="Your name, example Xyro Dev" style="max-width:260px">
+<input id="chatText" placeholder="Write a message... press Enter to send"></div>
+<div class="row"><input id="chatFile" type="file" accept="image/*,video/*,audio/*,.zip,.pdf,.txt">
+<input id="chatLink" placeholder="Drive / public link (optional)"></div>
+<button onclick="sendChat()">SEND MESSAGE</button></section>
 <section class="card"><h2>Write an order</h2>
 <div class="row templates">
 <button class="dark" onclick="tpl('voice')">Voice Order</button>
@@ -137,11 +149,34 @@ const $=id=>document.getElementById(id);
 $('me').value=localStorage.getItem('broBossMe')||'';
 $('me').onchange=()=>localStorage.setItem('broBossMe',$('me').value);
 const templates={
-video:`GOAL: Aik RoAutomation clip banao jo views laye.\nSTEPS:\n1. Result pehla frame, famous recognisable build.\n2. Meme har 2-3 second, prompt-by-prompt proof.\n3. Captions 2-3 words, voice sync.\nQUALITY GATE: Asal movement check, 30fps container kaafi nahi. Sample pehle, 15-point checklist numbers, generic/duplicate subject banned.\nRESULT FORMAT: Video file ya Drive link + checklist + per-second review.\nDEADLINE: Aaj`,
-voice:`GOAL: Voice banao.\nSTEPS:\n1. Script exact parho.\n2. Pronunciation check: RoAutomation, Roblox, GAMERTECHE, link in bio.\nQUALITY GATE: Duration 21-27s, saaf awaaz, koi background junk nahi.\nRESULT FORMAT: MP3 file ya Drive link + duration.\nDEADLINE: Aaj`,
-research:`GOAL: Sach find karo, guess nahi.\nSTEPS:\n1. Official source check karo.\n2. Numbers source aur date ke sath likho.\nQUALITY GATE: Jo confirm nahi, usay confirm mat bolo.\nRESULT FORMAT: Short report + links.\nDEADLINE: Aaj`,
-fix:`GOAL: Masla fix karo.\nSTEPS:\n1. Pehle wajah proof se find karo.\n2. Aik fix lagao, phir test karo.\nQUALITY GATE: Before/after number ya screenshot.\nRESULT FORMAT: Kya fix hua, kya test pass hua, file/link.\nDEADLINE: Aaj`,
-free:`GOAL:\nSTEPS:\n1.\n2.\nQUALITY GATE:\nRESULT FORMAT: File ya Drive link + short report\nDEADLINE:`};
+voice:`GOAL: Make a voiceover.
+STEPS:
+1. Read the script exactly.
+2. Pronunciation check: RoAutomation, Roblox, GAMERTECHE, link in bio.
+QUALITY GATE: Duration 21-27s, clean voice, no background junk.
+RESULT FORMAT: MP3 file or Drive link + duration.
+DEADLINE: Today`,
+research:`GOAL: Find the truth, do not guess.
+STEPS:
+1. Check the official source.
+2. Write numbers with source and date.
+QUALITY GATE: Do not call unconfirmed things confirmed.
+RESULT FORMAT: Short report + links.
+DEADLINE: Today`,
+fix:`GOAL: Fix the problem.
+STEPS:
+1. First find the cause with proof.
+2. Apply one fix, then test it.
+QUALITY GATE: Before/after number or screenshot.
+RESULT FORMAT: What was fixed, what test passed, file/link.
+DEADLINE: Today`,
+free:`GOAL:
+STEPS:
+1.
+2.
+QUALITY GATE:
+RESULT FORMAT: File or Drive link + short report
+DEADLINE:`};
 function tpl(k){$('body').value=templates[k];$('body').focus()}
 function save(){localStorage.setItem('broBossBoard',JSON.stringify(orders));render()}
 function fileData(file){return new Promise(res=>{if(!file)return res(null);if(file.size>8*1024*1024){alert('File is too big. Put it on Drive and paste the link.');return res('TOO_BIG')}const r=new FileReader();r.onload=()=>res({name:file.name,type:file.type,size:file.size,data:r.result});r.readAsDataURL(file)})}
@@ -177,5 +212,27 @@ ${o.replies.map(r=>`<div class="reply"><b>${esc(r.by)}</b> | ${esc(r.time)}\n${e
 <button onclick="reply(${o.id})">POST RESULT</button></article>`).join(''):'<div class="empty">No orders yet. Write the first order above.</div>'}
 function exportBoard(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(orders,null,2)],{type:'application/json'}));a.download='bro-boss-board.json';a.click()}
 $('importFile').onchange=async e=>{orders=JSON.parse(await e.target.files[0].text());save()};
+
+let chat=JSON.parse(localStorage.getItem('broBossChat')||'[]');
+const SEED_CHAT=[
+{id:1,by:'Bro (Boss)',text:'Welcome workers. This is our team chat. Orders are in Pending Work below. Claim your order, start work, and post progress here.',time:'24 Dec 2026'},
+{id:2,by:'Bro (Boss)',text:'Xyro Dev: VC 1 City voice + Jojo research. Minecraft Beat: VC 2 Supercar voice + meme pics pack. Vivo: VC 3 Dragon voice + captions sample. VC 4 Anime voice is for whoever is free.',time:'24 Dec 2026'},
+{id:3,by:'Bro (Boss)',text:'When your result is ready, post the Drive link here in chat and also in the order result. I will verify duration, pronunciation and quality, then give PASS or FAIL with numbers.',time:'24 Dec 2026'},
+{id:4,by:'Bro (Boss)',text:'Rule: do not wait for approval cards. Stop only for upload, payout, login, delete or spending money. If stuck, write the reason here and mark the order Blocked.',time:'24 Dec 2026'}];
+SEED_CHAT.forEach(m=>{if(!chat.some(x=>x.id===m.id))chat.push(m)});
+chat.sort((a,b)=>a.id-b.id);
+function renderChat(){const me=($('chatName').value||'').trim();
+$('chatBox').innerHTML=chat.map(m=>`<div class="msg ${me&&m.by===me?'mine':''}"><span class="who">${esc(m.by)}</span><span class="when">${esc(m.time||'')}</span><br>${esc(m.text)}${attHtml(m.attachment)}${linkHtml(m.link)}</div>`).join('');
+$('chatBox').scrollTop=$('chatBox').scrollHeight}
+async function sendChat(){const by=$('chatName').value.trim()||$('me').value.trim();const text=$('chatText').value.trim();
+if(!by)return alert('Write your name first');if(!text&&!$('chatLink').value.trim()&&!$('chatFile').files[0])return alert('Write a message first');
+const att=await fileData($('chatFile').files[0]);if(att==='TOO_BIG')return;
+chat.push({id:Date.now(),by,text,link:$('chatLink').value.trim(),attachment:att,time:new Date().toLocaleString()});
+localStorage.setItem('broBossChat',JSON.stringify(chat));localStorage.setItem('broBossMe',by);
+$('chatText').value='';$('chatLink').value='';$('chatFile').value='';renderChat()}
+$('chatName').value=localStorage.getItem('broBossMe')||'';
+$('chatText').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+renderChat();
+
 if(!orders.length){orders=[{id:1,title:'Welcome Workers - Understand the Board Rule',body:'GOAL: Pick up work from the board, do not wait for an approval card.\nSTEPS:\n1. Write your name at the top.\n2. Claim your order.\n3. Do the work and post the result here with image/video/file or Drive link.\nQUALITY GATE: Sample first, checklist numbers, real movement check. 30fps container is not enough.\nRESULT FORMAT: File or Drive link + short report.\nSTOP RULE: Stop only for upload, payout, login, delete or spending money.',from:'Bro (Boss)',assignee:'All Workers',priority:'Urgent',status:'new',claimedBy:'',time:new Date().toLocaleString(),attachment:null,link:'',replies:[]}];save()}else render();
 </script></body></html>
