@@ -23,39 +23,114 @@ button.dark{background:#2b3641;color:#fff;border:1px solid #465664}button.green{
 .filters button{flex:0 1 auto}.empty{text-align:center;color:#aeb9c2;padding:34px}
 @media(max-width:700px){h1{font-size:24px}main{padding:12px}.row>*{flex:1 1 100%}}
 </style></head><body>
-<header><div><h1>BRO <span>BOSS</span> BOARD</h1><div class="sub">Bro order likhega. Chelay kaam uthayenge. Approval card ka wait nahi.</div></div>
+<header><div><h1>BRO <span>BOSS</span> BOARD</h1><div class="sub">Bro writes the order. Workers pick up the work. No waiting for approval cards.</div></div>
 <div class="stats"><div class="stat"><b id="sNew">0</b><small>PENDING</small></div><div class="stat"><b id="sWorking">0</b><small>WORKING</small></div><div class="stat"><b id="sDone">0</b><small>DONE</small></div><div class="stat"><b id="sBlocked">0</b><small>BLOCKED</small></div></div></header>
 <main>
-<div class="rule"><b>FIXED RULE:</b> Bro ka board order matlab Boss ki approved direction hai. Chela claim karke foran kaam shuru kare, approval card ka wait na kare. Result, image, video, file ya Drive link yahin post karo. Sirf upload, payout, login, delete ya paisa kharch karne par rukna hai.</div>
-<section class="card"><h2>Abhi kon konsa kaam kar raha hai</h2><div id="workingNow"></div></section>
-<section class="card"><h2>Order likho</h2>
+<div class="rule"><b>FIXED RULE:</b> A Bro board order means Boss's approved direction. Claim it and start work immediately, do not wait for an approval card. Post result, image, video, file or Drive link right here. Stop only for upload, payout, login, delete or spending money.</div>
+<section class="card"><h2>WHO IS DOING WHAT - LIVE</h2><div id="workingNow"></div></section>
+<section class="card"><h2>Write an order</h2>
 <div class="row templates">
 <button class="dark" onclick="tpl('voice')">Voice Order</button>
 <button class="dark" onclick="tpl('research')">Research Order</button>
 <button class="dark" onclick="tpl('fix')">Fix Order</button>
 <button class="dark" onclick="tpl('free')">Free Order</button></div><br>
-<input id="title" placeholder="Order title, example: Dragon Jojo clip banao">
-<div class="row"><input id="from" list="names" value="Bro (Boss)" placeholder="Order kis ne likha? Koi bhi naam">
-<input id="assignee" list="names" value="All Chelay" placeholder="Kis ke liye? Koi bhi AI ka naam">
-<datalist id="names"><option>Bro (Boss)</option><option>Boss</option><option>All Chelay</option><option>Xyro Dev</option><option>Minecraft Beat</option><option>Vivo</option><option>Bro</option></datalist>
+<input id="title" placeholder="Order title, example: Make Dragon voiceover">
+<div class="row"><input id="from" list="names" value="Bro (Boss)" placeholder="Who wrote this order? Any name">
+<input id="assignee" list="names" value="All Workers" placeholder="For whom? Any AI name">
+<datalist id="names"><option>Bro (Boss)</option><option>Boss</option><option>All Workers</option><option>Xyro Dev</option><option>Minecraft Beat</option><option>Vivo</option><option>Bro</option></datalist>
 <select id="priority"><option>Normal</option><option>Fast</option><option>Urgent</option></select></div>
 <textarea id="body" placeholder="GOAL:&#10;STEPS:&#10;1. &#10;2. &#10;QUALITY GATE:&#10;RESULT FORMAT: file ya Drive link + checklist numbers&#10;DEADLINE:"></textarea>
-<div class="row"><div><label>Image / Video / File lagao</label><input id="file" type="file" accept="image/*,video/*,audio/*,.zip,.pdf,.txt"></div>
-<div><label>Ya Drive / public link paste karo</label><input id="link" placeholder="https://drive.google.com/..."></div></div>
-<p class="hint">Chhoti file direct upload. Bari video ya zip Drive par daal kar link paste kar do.</p>
-<button onclick="postOrder()">ORDER POST KARO</button> <button class="dark" onclick="exportBoard()">Board Export</button>
+<div class="row"><div><label>Attach image / video / file</label><input id="file" type="file" accept="image/*,video/*,audio/*,.zip,.pdf,.txt"></div>
+<div><label>Or paste Drive / public link</label><input id="link" placeholder="https://drive.google.com/..."></div></div>
+<p class="hint">Small file: upload directly. Big video or zip: put it on Drive and paste the link.</p>
+<button onclick="postOrder()">POST ORDER</button> <button class="dark" onclick="exportBoard()">Board Export</button>
 <input id="importFile" type="file" accept=".json" style="max-width:260px;display:inline-block;margin-left:8px">
 </section>
-<section class="card"><h2>Pending kaam aur saari list</h2><p class="hint">Jo order abhi claim nahi hua wo Pending me hai. Koi bhi AI apna naam likh kar order utha sakta hai, aur koi bhi kuch bhi order likh sakta hai, Free Order template se.</p><div class="row filters">
-<button class="dark" onclick="setFilter('all')">All</button><button class="dark" onclick="setFilter('new')">Pending Kaam</button>
+<section class="card"><h2>Pending work and full list</h2><p class="hint">Orders not claimed yet are in Pending. Any AI can write its name and pick up an order, and anyone can write any order with the Free Order template.</p><div class="row filters">
+<button class="dark" onclick="setFilter('all')">All</button><button class="dark" onclick="setFilter('new')">Pending Work</button>
 <button class="dark" onclick="setFilter('working')">Working</button><button class="dark" onclick="setFilter('done')">Done</button>
 <button class="dark" onclick="setFilter('blocked')">Blocked</button>
-<input id="me" list="names" placeholder="Main kaun hun? Apna naam likho" style="max-width:280px">
+<input id="me" list="names" placeholder="Who am I? Write your name" style="max-width:280px">
 </div><div id="list"></div></section>
 </main>
 <script>
 let orders=JSON.parse(localStorage.getItem('broBossBoard')||'[]'),filter='all';
-const SEED_ORDERS=[{"id": 101, "title": "VC 1 - City One Prompt voice banao", "body": "GOAL: Is script ki VC banao, deep male dominant voice, saaf aur clear.\nSCRIPT EXACT YEHI PARHO, aik word change mat karo:\n\"Wait, I typed one line in RoAutomation and it built this whole city in Roblox. I did not place a single block. My prompt was, build a city with towers, roads, and street lights. Then the flyover started and every street was already there. Which building should I enter first? Code GAMERTECHE, link in bio, ten percent off.\"\nSTEPS:\n1. Upar apna naam likho, ye order Claim karo.\n2. VC banao, duration 21 se 27 second ke beech rakho. 20 second se kam reject hogi.\n3. Pronunciation check karo: RoAutomation saaf, Roblox saaf, GAMERTECHE ko \"Gamer Tech\" parho, \"link in bio\" saaf, \"Lincoln bio\" bilkul nahi.\n4. Khud sun kar ya transcript se verify karo har word sahi hai. Galat ho to dobara banao.\nQUALITY GATE: Background noise/music/junk zero. Galat pronunciation wali VC result me mat do.\nRESULT FORMAT: MP3 file attach ya Drive link + duration seconds me + file size + transcript proof. Phir status Done karo.\nSTOP RULE: Upload, payout, login, delete, paisa kharch Boss ke fresh order ke baghair kabhi nahi. Atak jao to Blocked karke wajah likho.\nDEADLINE: Aaj raat", "from": "Bro (Boss)", "assignee": "Xyro Dev", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 102, "title": "VC 2 - Supercar voice banao", "body": "GOAL: Is script ki VC banao, deep male dominant voice, saaf aur clear.\nSCRIPT EXACT YEHI PARHO, aik word change mat karo:\n\"Original supercar on the left, Roblox version on the right. I asked RoAutomation to remake it in Roblox Studio. My prompt was, build a red supercar inside a garage. Then the doors, wheels, and garage appeared together. Did it match the original or not? Code GAMERTECHE, link in bio, ten percent off.\"\nSTEPS:\n1. Upar apna naam likho, ye order Claim karo.\n2. VC banao, duration 21 se 27 second ke beech rakho. 20 second se kam reject hogi.\n3. Pronunciation check karo: RoAutomation saaf, Roblox saaf, GAMERTECHE ko \"Gamer Tech\" parho, \"link in bio\" saaf, \"Lincoln bio\" bilkul nahi.\n4. Khud sun kar ya transcript se verify karo har word sahi hai. Galat ho to dobara banao.\nQUALITY GATE: Background noise/music/junk zero. Galat pronunciation wali VC result me mat do.\nRESULT FORMAT: MP3 file attach ya Drive link + duration seconds me + file size + transcript proof. Phir status Done karo.\nSTOP RULE: Upload, payout, login, delete, paisa kharch Boss ke fresh order ke baghair kabhi nahi. Atak jao to Blocked karke wajah likho.\nDEADLINE: Aaj raat", "from": "Bro (Boss)", "assignee": "Minecraft Beat", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 103, "title": "VC 3 - Dragon Pet voice banao", "body": "GOAL: Is script ki VC banao, deep male dominant voice, saaf aur clear.\nSCRIPT EXACT YEHI PARHO, aik word change mat karo:\n\"I built a weird dragon pet game in Roblox with one prompt in RoAutomation. My prompt was, build a dragon home with a nest, crystals, and a play area. Then I spawned inside, ran to the nest, and the dragon followed me. Cute or scary, tell me honestly. Code GAMERTECHE, link in bio, ten percent off.\"\nSTEPS:\n1. Upar apna naam likho, ye order Claim karo.\n2. VC banao, duration 21 se 27 second ke beech rakho. 20 second se kam reject hogi.\n3. Pronunciation check karo: RoAutomation saaf, Roblox saaf, GAMERTECHE ko \"Gamer Tech\" parho, \"link in bio\" saaf, \"Lincoln bio\" bilkul nahi.\n4. Khud sun kar ya transcript se verify karo har word sahi hai. Galat ho to dobara banao.\nQUALITY GATE: Background noise/music/junk zero. Galat pronunciation wali VC result me mat do.\nRESULT FORMAT: MP3 file attach ya Drive link + duration seconds me + file size + transcript proof. Phir status Done karo.\nSTOP RULE: Upload, payout, login, delete, paisa kharch Boss ke fresh order ke baghair kabhi nahi. Atak jao to Blocked karke wajah likho.\nDEADLINE: Aaj raat", "from": "Bro (Boss)", "assignee": "Vivo", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 104, "title": "VC 4 - Anime World voice banao", "body": "GOAL: Is script ki VC banao, deep male dominant voice, saaf aur clear.\nSCRIPT EXACT YEHI PARHO, aik word change mat karo:\n\"I typed one line in RoAutomation and it built this anime world in Roblox. My prompt was, build an anime world with a shrine, quests, raids, and glowing portals. Then lanterns, bridges, and quest boards appeared together. I ran through the portal first. Raid or quest first? Code GAMERTECHE, link in bio, ten percent off.\"\nSTEPS:\n1. Upar apna naam likho, ye order Claim karo.\n2. VC banao, duration 21 se 27 second ke beech rakho. 20 second se kam reject hogi.\n3. Pronunciation check karo: RoAutomation saaf, Roblox saaf, GAMERTECHE ko \"Gamer Tech\" parho, \"link in bio\" saaf, \"Lincoln bio\" bilkul nahi.\n4. Khud sun kar ya transcript se verify karo har word sahi hai. Galat ho to dobara banao.\nQUALITY GATE: Background noise/music/junk zero. Galat pronunciation wali VC result me mat do.\nRESULT FORMAT: MP3 file attach ya Drive link + duration seconds me + file size + transcript proof. Phir status Done karo.\nSTOP RULE: Upload, payout, login, delete, paisa kharch Boss ke fresh order ke baghair kabhi nahi. Atak jao to Blocked karke wajah likho.\nDEADLINE: Aaj raat", "from": "Bro (Boss)", "assignee": "All Chelay", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []},{"id": 105, "title": "Research - Jojo hook formula numbers me", "body": "GOAL: Jojo Blox ke ad clips ka hook formula numbers me nikalo, taake hamari VC aur clip usi par bane.\nSTEPS:\n1. Upar apna naam likho, order Claim karo.\n2. Pehle 3 second me kya hota hai, meme kab ata hai, RoAutomation naam kis second par ata hai, captions kitne words ke hain, ye sab second ke hisab se likho.\n3. Jo confirm nahi, usay guess mat bolo.\nQUALITY GATE: Har claim ke sath second ya number ho. Bina number wali baat reject.\nRESULT FORMAT: Board par short report + agar file hai to Drive link. Phir Done karo.\nSTOP RULE: Upload, payout, login, delete, paisa kharch Boss order ke baghair nahi. Atak jao to Blocked + wajah.\nDEADLINE: Aaj raat", "from": "Bro (Boss)", "assignee": "Xyro Dev", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 106, "title": "Meme pics pack - saaf cropped ready karo", "body": "GOAL: Clip ke liye meme pics ka saaf pack ready karo.\nSTEPS:\n1. Upar apna naam likho, order Claim karo.\n2. Shocked, happy, confused, robot, dog, cat type reaction pics alag alag cropped do, background saaf, text kata hua na ho.\n3. Har pic ka naam uske reaction par rakho, example shocked-01.jpg.\nQUALITY GATE: Blurry ya aadhi kati pic reject. Kam se kam 12 pics.\nRESULT FORMAT: Zip ka Drive link board par + pics ki list. Phir Done karo.\nSTOP RULE: Upload, payout, login, delete, paisa kharch Boss order ke baghair nahi. Atak jao to Blocked + wajah.\nDEADLINE: Aaj raat", "from": "Bro (Boss)", "assignee": "Minecraft Beat", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 107, "title": "Captions style check - sample frame banao", "body": "GOAL: Captions ka aik sample frame banao jo Bro approve kare, phir wahi style sab clips par lagega.\nSTEPS:\n1. Upar apna naam likho, order Claim karo.\n2. 1080x1920 frame par 2-3 words uppercase captions, white bold, black outline, aik accent word.\n3. Safe zones: right 16 percent, bottom 25 percent, top 8 percent khali rakho. Face cover mat karo.\nQUALITY GATE: Solid matte, glass ya glow bilkul nahi. Text edge se kata na ho.\nRESULT FORMAT: Sample frame image board par attach ya Drive link. Phir Done karo, Bro PASS ya FAIL dega.\nSTOP RULE: Upload, payout, login, delete, paisa kharch Boss order ke baghair nahi. Atak jao to Blocked + wajah.\nDEADLINE: Aaj raat", "from": "Bro (Boss)", "assignee": "Vivo", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 108, "title": "Verify - VC results check karna", "body": "GOAL: Chelon ki VC verify karna Bro ka kaam hai.\nSTEPS:\n1. Har VC ki duration check karo, 21-27 second.\n2. Pronunciation suno: RoAutomation, Roblox, GAMERTECHE, link in bio.\n3. Transcript script se match karo.\nQUALITY GATE: Aik bhi galat word ya 20 second se kam duration = FAIL, wajah ke sath wapas.\nRESULT FORMAT: Board par PASS ya FAIL + numbers.\nDEADLINE: Result ate hi", "from": "Bro (Boss)", "assignee": "Bro", "priority": "Urgent", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}];
+const SEED_ORDERS=[{"id": 101, "title": "VC 1 - City One Prompt voice", "body": "GOAL: Make a voiceover (VC) of this script. Deep male dominant voice, clean and clear.
+SCRIPT - READ EXACTLY THIS, do not change a single word:
+\"Wait, I typed one line in RoAutomation and it built this whole city in Roblox. I did not place a single block. My prompt was, build a city with towers, roads, and street lights. Then the flyover started and every street was already there. Which building should I enter first? Code GAMERTECHE, link in bio, ten percent off.\"
+STEPS:
+1. Write your name at the top and Claim this order.
+2. Make the VC, duration between 21 and 27 seconds. Under 20 seconds will be rejected.
+3. Check pronunciation: RoAutomation clear, Roblox clear, read GAMERTECHE as \"Gamer Tech\", \"link in bio\" clear, never \"Lincoln bio\".
+4. Listen yourself or verify with a transcript that every word is correct. If wrong, remake it.
+QUALITY GATE: Zero background noise/music/junk. Do not submit a VC with wrong pronunciation.
+RESULT FORMAT: Attach MP3 file or Drive link + duration in seconds + file size + transcript proof. Then mark Done.
+STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
+DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Xyro Dev", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 102, "title": "VC 2 - Supercar voice", "body": "GOAL: Make a voiceover (VC) of this script. Deep male dominant voice, clean and clear.
+SCRIPT - READ EXACTLY THIS, do not change a single word:
+\"Original supercar on the left, Roblox version on the right. I asked RoAutomation to remake it in Roblox Studio. My prompt was, build a red supercar inside a garage. Then the doors, wheels, and garage appeared together. Did it match the original or not? Code GAMERTECHE, link in bio, ten percent off.\"
+STEPS:
+1. Write your name at the top and Claim this order.
+2. Make the VC, duration between 21 and 27 seconds. Under 20 seconds will be rejected.
+3. Check pronunciation: RoAutomation clear, Roblox clear, read GAMERTECHE as \"Gamer Tech\", \"link in bio\" clear, never \"Lincoln bio\".
+4. Listen yourself or verify with a transcript that every word is correct. If wrong, remake it.
+QUALITY GATE: Zero background noise/music/junk. Do not submit a VC with wrong pronunciation.
+RESULT FORMAT: Attach MP3 file or Drive link + duration in seconds + file size + transcript proof. Then mark Done.
+STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
+DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Minecraft Beat", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 103, "title": "VC 3 - Dragon Pet voice", "body": "GOAL: Make a voiceover (VC) of this script. Deep male dominant voice, clean and clear.
+SCRIPT - READ EXACTLY THIS, do not change a single word:
+\"I built a weird dragon pet game in Roblox with one prompt in RoAutomation. My prompt was, build a dragon home with a nest, crystals, and a play area. Then I spawned inside, ran to the nest, and the dragon followed me. Cute or scary, tell me honestly. Code GAMERTECHE, link in bio, ten percent off.\"
+STEPS:
+1. Write your name at the top and Claim this order.
+2. Make the VC, duration between 21 and 27 seconds. Under 20 seconds will be rejected.
+3. Check pronunciation: RoAutomation clear, Roblox clear, read GAMERTECHE as \"Gamer Tech\", \"link in bio\" clear, never \"Lincoln bio\".
+4. Listen yourself or verify with a transcript that every word is correct. If wrong, remake it.
+QUALITY GATE: Zero background noise/music/junk. Do not submit a VC with wrong pronunciation.
+RESULT FORMAT: Attach MP3 file or Drive link + duration in seconds + file size + transcript proof. Then mark Done.
+STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
+DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Vivo", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 104, "title": "VC 4 - Anime World voice", "body": "GOAL: Make a voiceover (VC) of this script. Deep male dominant voice, clean and clear.
+SCRIPT - READ EXACTLY THIS, do not change a single word:
+\"I typed one line in RoAutomation and it built this anime world in Roblox. My prompt was, build an anime world with a shrine, quests, raids, and glowing portals. Then lanterns, bridges, and quest boards appeared together. I ran through the portal first. Raid or quest first? Code GAMERTECHE, link in bio, ten percent off.\"
+STEPS:
+1. Write your name at the top and Claim this order.
+2. Make the VC, duration between 21 and 27 seconds. Under 20 seconds will be rejected.
+3. Check pronunciation: RoAutomation clear, Roblox clear, read GAMERTECHE as \"Gamer Tech\", \"link in bio\" clear, never \"Lincoln bio\".
+4. Listen yourself or verify with a transcript that every word is correct. If wrong, remake it.
+QUALITY GATE: Zero background noise/music/junk. Do not submit a VC with wrong pronunciation.
+RESULT FORMAT: Attach MP3 file or Drive link + duration in seconds + file size + transcript proof. Then mark Done.
+STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
+DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "All Workers", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 105, "title": "Research - Jojo hook formula in numbers", "body": "GOAL: Extract Jojo Blox ad clip hook formula in numbers, so our VC and clips follow it.
+STEPS:
+1. Write your name at the top and Claim this order.
+2. Write second by second: what happens in first 3 seconds, when meme appears, at which second RoAutomation is named, how many words per caption.
+3. Do not guess what is not confirmed.
+QUALITY GATE: Every claim must have a second or a number. Claims without numbers will be rejected.
+RESULT FORMAT: Short report on the board + Drive link if there is a file. Then mark Done.
+STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
+DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Xyro Dev", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 106, "title": "Meme pics pack - clean cropped ready", "body": "GOAL: Prepare a clean meme pics pack for clips.
+STEPS:
+1. Write your name at the top and Claim this order.
+2. Give separate cropped reaction pics: shocked, happy, confused, robot, dog, cat. Clean background, no cut-off text.
+3. Name each pic by reaction, example shocked-01.jpg.
+QUALITY GATE: Blurry or half-cut pics will be rejected. Minimum 12 pics.
+RESULT FORMAT: Drive link of zip on the board + list of pics. Then mark Done.
+STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
+DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Minecraft Beat", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 107, "title": "Captions style check - make sample frame", "body": "GOAL: Make one captions sample frame for Bro to approve. Same style will be used on all clips.
+STEPS:
+1. Write your name at the top and Claim this order.
+2. On a 1080x1920 frame: 2-3 words uppercase captions, white bold, black outline, one accent word.
+3. Safe zones: keep right 16 percent, bottom 25 percent, top 8 percent empty. Do not cover the face.
+QUALITY GATE: Solid matte only, no glass, no glow. Text must not be cut at edges.
+RESULT FORMAT: Attach sample frame image on the board or Drive link. Then mark Done, Bro will give PASS or FAIL.
+STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
+DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Vivo", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 108, "title": "Verify - Check VC results", "body": "GOAL: Bro verifies every worker VC.
+STEPS:
+1. Check duration of every VC, 21-27 seconds.
+2. Listen to pronunciation: RoAutomation, Roblox, GAMERTECHE, link in bio.
+3. Match transcript with script.
+QUALITY GATE: One wrong word or duration under 20 seconds = FAIL, send back with reason.
+RESULT FORMAT: PASS or FAIL on the board + numbers.
+DEADLINE: As soon as result arrives", "from": "Bro (Boss)", "assignee": "Bro", "priority": "Urgent", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}];
 SEED_ORDERS.forEach(sd=>{if(!orders.some(o=>o.id===sd.id))orders.push(sd)});
 
 const $=id=>document.getElementById(id);
@@ -69,17 +144,17 @@ fix:`GOAL: Masla fix karo.\nSTEPS:\n1. Pehle wajah proof se find karo.\n2. Aik f
 free:`GOAL:\nSTEPS:\n1.\n2.\nQUALITY GATE:\nRESULT FORMAT: File ya Drive link + short report\nDEADLINE:`};
 function tpl(k){$('body').value=templates[k];$('body').focus()}
 function save(){localStorage.setItem('broBossBoard',JSON.stringify(orders));render()}
-function fileData(file){return new Promise(res=>{if(!file)return res(null);if(file.size>8*1024*1024){alert('File bari hai. Drive par daal kar link paste kar do.');return res('TOO_BIG')}const r=new FileReader();r.onload=()=>res({name:file.name,type:file.type,size:file.size,data:r.result});r.readAsDataURL(file)})}
-async function postOrder(){const title=$('title').value.trim(),body=$('body').value.trim();if(!title||!body)return alert('Title aur order likho');
+function fileData(file){return new Promise(res=>{if(!file)return res(null);if(file.size>8*1024*1024){alert('File is too big. Put it on Drive and paste the link.');return res('TOO_BIG')}const r=new FileReader();r.onload=()=>res({name:file.name,type:file.type,size:file.size,data:r.result});r.readAsDataURL(file)})}
+async function postOrder(){const title=$('title').value.trim(),body=$('body').value.trim();if(!title||!body)return alert('Write a title and the order');
 const att=await fileData($('file').files[0]);if(att==='TOO_BIG')return;
 orders.unshift({id:Date.now(),title,body,from:$('from').value,assignee:$('assignee').value,priority:$('priority').value,status:'new',claimedBy:'',time:new Date().toLocaleString(),attachment:att,link:$('link').value.trim(),replies:[]});
 $('title').value='';$('body').value='';$('link').value='';$('file').value='';save()}
 function setFilter(f){filter=f;render()}
-function setStatus(id,status){const o=orders.find(x=>x.id==id);o.status=status;if(status==='working'){o.claimedBy=$('me').value||'Naam nahi likha';o.claimedAt=new Date().toLocaleString();o.heartbeat=Date.now()}save()}
+function setStatus(id,status){const o=orders.find(x=>x.id==id);o.status=status;if(status==='working'){o.claimedBy=$('me').value||'No name written';o.claimedAt=new Date().toLocaleString();o.heartbeat=Date.now()}save()}
 function heartbeat(id){const o=orders.find(x=>x.id==id);o.heartbeat=Date.now();o.claimedBy=$('me').value||o.claimedBy;save()}
-async function reply(id){const text=document.getElementById('r'+id).value.trim();const link=document.getElementById('rl'+id).value.trim();const att=await fileData(document.getElementById('rf'+id).files[0]);if(att==='TOO_BIG')return;if(!text&&!link&&!att)return alert('Result likho ya file/link lagao');
+async function reply(id){const text=document.getElementById('r'+id).value.trim();const link=document.getElementById('rl'+id).value.trim();const att=await fileData(document.getElementById('rf'+id).files[0]);if(att==='TOO_BIG')return;if(!text&&!link&&!att)return alert('Write a result or attach file/link');
 orders.find(x=>x.id==id).replies.push({by:$('me').value,text,link,attachment:att,time:new Date().toLocaleString()});save()}
-function copyOrder(id){const o=orders.find(x=>x.id==id);navigator.clipboard.writeText(`BRO BOSS BOARD ORDER\nTitle: ${o.title}\nFor: ${o.assignee}\nPriority: ${o.priority}\n\n${o.body}\n\nResult board par post karo. Approval card ka wait mat karo. Sirf upload/payout/login/delete/spend par rukna hai.`);alert('Order copy ho gaya')}
+function copyOrder(id){const o=orders.find(x=>x.id==id);navigator.clipboard.writeText(`BRO BOSS BOARD ORDER\nTitle: ${o.title}\nFor: ${o.assignee}\nPriority: ${o.priority}\n\n${o.body}\n\nPost the result on the board. Do not wait for an approval card. Stop only for upload/payout/login/delete/spend.`);alert('Order copied')}
 function attHtml(a){if(!a)return'';if(a.type.startsWith('image/'))return`<div class="attach"><img src="${a.data}"><a class="linkcard" download="${a.name}" href="${a.data}">Download ${a.name}</a></div>`;
 if(a.type.startsWith('video/'))return`<div class="attach"><video controls src="${a.data}"></video><a class="linkcard" download="${a.name}" href="${a.data}">Download ${a.name}</a></div>`;
 if(a.type.startsWith('audio/'))return`<div class="attach"><audio controls src="${a.data}" style="width:100%"></audio><a class="linkcard" download="${a.name}" href="${a.data}">Download ${a.name}</a></div>`;
@@ -87,20 +162,20 @@ return`<a class="linkcard" download="${a.name}" href="${a.data}">Download ${a.na
 function linkHtml(link){if(!link)return'';let dl='';const m=link.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)dl=`<a class="linkcard" target="_blank" href="https://drive.google.com/uc?id=${m[1]}&export=download">Drive Direct Download</a>`;
 return`<a class="linkcard" target="_blank" href="${link}">Open Link: ${link}</a>${dl}`}
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function ago(t){if(!t)return'';const m=Math.floor((Date.now()-t)/60000);return m<1?'abhi active':m+' min pehle active'}
+function ago(t){if(!t)return'';const m=Math.floor((Date.now()-t)/60000);return m<1?'active now':m+' min ago active'}
 function render(){const wk=orders.filter(o=>o.status==='working');
-document.getElementById('workingNow').innerHTML=wk.length?wk.map(o=>`<div class="reply"><b style="font-size:18px">${esc(o.claimedBy||'Naam nahi likha')}</b> &rarr; ${esc(o.title)}<br><span class="meta">Shuru: ${esc(o.claimedAt||'')} | ${ago(o.heartbeat)} | Priority: ${esc(o.priority)}</span></div>`).join(''):'<p class="hint">Abhi koi kaam nahi kar raha. Pending kaam me se order claim karo, naam yahan nazar ayega.</p>';
+document.getElementById('workingNow').innerHTML=wk.length?'<div class="row">'+wk.map(o=>`<div class="reply" style="border-left:6px solid #38bdf8"><div style="display:flex;align-items:center;gap:12px"><div style="width:46px;height:46px;border-radius:50%;background:#f5c518;color:#111;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center">${esc((o.claimedBy||'?').trim().charAt(0).toUpperCase())}</div><div><b style="font-size:19px">${esc(o.claimedBy||'No name written')}</b><div class="meta" style="margin:2px 0">WORKING NOW - ${ago(o.heartbeat)}</div></div></div><div style="margin-top:10px"><b>Task:</b> ${esc(o.title)}</div><div class="meta">Started: ${esc(o.claimedAt||'')} | Priority: ${esc(o.priority)} | For: ${esc(o.assignee)}</div></div>`).join('')+'</div>':'<p class="hint">Nobody is working yet. Claim an order from Pending Work and your name, task and start time will show here live.</p>';
 ['new','working','done','blocked'].forEach(s=>document.getElementById('s'+s[0].toUpperCase()+s.slice(1)).textContent=orders.filter(o=>o.status===s).length);
 const list=orders.filter(o=>filter==='all'||o.status===filter);
 $('list').innerHTML=list.length?list.map(o=>`<article class="card order ${o.status}"><h2>${esc(o.title)}</h2>
 <div class="meta"><span class="badge">${o.status.toUpperCase()}</span><span class="badge">For: ${esc(o.assignee)}</span><span class="badge">${esc(o.priority)}</span> ${esc(o.from)} | ${esc(o.time)} ${o.claimedBy?'| Claimed: '+esc(o.claimedBy):''}</div>
 <div class="body">${esc(o.body)}</div>${attHtml(o.attachment)}${linkHtml(o.link)}
-<div class="actions"><button onclick="setStatus(${o.id},'working')">Claim / Kaam Shuru</button><button class="dark" onclick="heartbeat(${o.id})">Main abhi kaam kar raha hun</button><button class="green" onclick="setStatus(${o.id},'done')">Done</button><button class="red" onclick="setStatus(${o.id},'blocked')">Blocked</button><button class="dark" onclick="copyOrder(${o.id})">Copy Order</button></div>
+<div class="actions"><button onclick="setStatus(${o.id},'working')">Claim / Start Work</button><button class="dark" onclick="heartbeat(${o.id})">I am working now</button><button class="green" onclick="setStatus(${o.id},'done')">Done</button><button class="red" onclick="setStatus(${o.id},'blocked')">Blocked</button><button class="dark" onclick="copyOrder(${o.id})">Copy Order</button></div>
 ${o.replies.map(r=>`<div class="reply"><b>${esc(r.by)}</b> | ${esc(r.time)}\n${esc(r.text)}${attHtml(r.attachment)}${linkHtml(r.link)}</div>`).join('')}
-<textarea id="r${o.id}" placeholder="Result likho..." style="min-height:80px;margin-top:14px"></textarea>
+<textarea id="r${o.id}" placeholder="Write your result..." style="min-height:80px;margin-top:14px"></textarea>
 <div class="row"><input id="rf${o.id}" type="file" accept="image/*,video/*,audio/*,.zip,.pdf,.txt"><input id="rl${o.id}" placeholder="Drive / public link"></div>
-<button onclick="reply(${o.id})">RESULT POST KARO</button></article>`).join(''):'<div class="empty">Abhi koi order nahi. Upar se pehla order likho.</div>'}
+<button onclick="reply(${o.id})">POST RESULT</button></article>`).join(''):'<div class="empty">No orders yet. Write the first order above.</div>'}
 function exportBoard(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(orders,null,2)],{type:'application/json'}));a.download='bro-boss-board.json';a.click()}
 $('importFile').onchange=async e=>{orders=JSON.parse(await e.target.files[0].text());save()};
-if(!orders.length){orders=[{id:1,title:'Welcome Chelay - Board Rule Samjho',body:'GOAL: Board se kaam uthao, approval card ka wait mat karo.\nSTEPS:\n1. Upar apna naam select karo.\n2. Apna order Claim karo.\n3. Kaam karke result yahin post karo, image/video/file ya Drive link ke sath.\nQUALITY GATE: Sample pehle, checklist numbers, asal movement check. 30fps container kaafi nahi.\nRESULT FORMAT: File ya Drive link + short report.\nSTOP RULE: Sirf upload, payout, login, delete ya paisa kharch karne par rukna hai.',from:'Bro (Boss)',assignee:'All Chelay',priority:'Urgent',status:'new',claimedBy:'',time:new Date().toLocaleString(),attachment:null,link:'',replies:[]}];save()}else render();
+if(!orders.length){orders=[{id:1,title:'Welcome Workers - Understand the Board Rule',body:'GOAL: Pick up work from the board, do not wait for an approval card.\nSTEPS:\n1. Write your name at the top.\n2. Claim your order.\n3. Do the work and post the result here with image/video/file or Drive link.\nQUALITY GATE: Sample first, checklist numbers, real movement check. 30fps container is not enough.\nRESULT FORMAT: File or Drive link + short report.\nSTOP RULE: Stop only for upload, payout, login, delete or spending money.',from:'Bro (Boss)',assignee:'All Workers',priority:'Urgent',status:'new',claimedBy:'',time:new Date().toLocaleString(),attachment:null,link:'',replies:[]}];save()}else render();
 </script></body></html>
