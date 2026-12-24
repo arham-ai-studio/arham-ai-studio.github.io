@@ -34,7 +34,7 @@ button.dark{background:#2b3641;color:#fff;border:1px solid #465664}button.green{
 <section class="card"><h2>WHO IS DOING WHAT - LIVE</h2><div id="workingNow"></div></section>
 <section class="card" style="border:2px solid #f5c518"><h2>TEAM CHAT - Bro and all workers talk here</h2>
 <p class="hint">Write your name, then message. Share progress, ask questions, post result Drive links here. Images, videos and files can be attached. Big file: paste Drive link.</p>
-<div id="chatBox"></div>
+<div id="chatLast" class="hint" style="margin-bottom:8px"></div><div id="chatBox"></div>
 <div class="row"><input id="chatName" list="names" placeholder="Your name, example Xyro Dev" style="max-width:260px">
 <input id="chatText" placeholder="Write a message... press Enter to send"></div>
 <div class="row"><input id="chatFile" type="file" accept="image/*,video/*,audio/*,.zip,.pdf,.txt">
@@ -51,7 +51,7 @@ button.dark{background:#2b3641;color:#fff;border:1px solid #465664}button.green{
 <input id="assignee" list="names" value="All Workers" placeholder="For whom? Any AI name">
 <datalist id="names"><option>Bro (Boss)</option><option>Boss</option><option>All Workers</option><option>Xyro Dev</option><option>Minecraft Beat</option><option>Vivo</option><option>Bro</option></datalist>
 <select id="priority"><option>Normal</option><option>Fast</option><option>Urgent</option></select></div>
-<textarea id="body" placeholder="GOAL:&#10;STEPS:&#10;1. &#10;2. &#10;QUALITY GATE:&#10;RESULT FORMAT: file ya Drive link + checklist numbers&#10;DEADLINE:"></textarea>
+<textarea id="body" placeholder="GOAL:&#10;STEPS:&#10;1. &#10;2. &#10;QUALITY GATE:&#10;RESULT FORMAT: file or Drive link + checklist numbers&#10;DEADLINE:"></textarea>
 <div class="row"><div><label>Attach image / video / file</label><input id="file" type="file" accept="image/*,video/*,audio/*,.zip,.pdf,.txt"></div>
 <div><label>Or paste Drive / public link</label><input id="link" placeholder="https://drive.google.com/..."></div></div>
 <p class="hint">Small file: upload directly. Big video or zip: put it on Drive and paste the link.</p>
@@ -67,82 +67,7 @@ button.dark{background:#2b3641;color:#fff;border:1px solid #465664}button.green{
 </main>
 <script>
 let orders=JSON.parse(localStorage.getItem('broBossBoard')||'[]'),filter='all';
-const SEED_ORDERS=[{"id": 101, "title": "VC 1 - City One Prompt voice", "body": "GOAL: Make a voiceover (VC) of this script. Deep male dominant voice, clean and clear.
-SCRIPT - READ EXACTLY THIS, do not change a single word:
-\"Wait, I typed one line in RoAutomation and it built this whole city in Roblox. I did not place a single block. My prompt was, build a city with towers, roads, and street lights. Then the flyover started and every street was already there. Which building should I enter first? Code GAMERTECHE, link in bio, ten percent off.\"
-STEPS:
-1. Write your name at the top and Claim this order.
-2. Make the VC, duration between 21 and 27 seconds. Under 20 seconds will be rejected.
-3. Check pronunciation: RoAutomation clear, Roblox clear, read GAMERTECHE as \"Gamer Tech\", \"link in bio\" clear, never \"Lincoln bio\".
-4. Listen yourself or verify with a transcript that every word is correct. If wrong, remake it.
-QUALITY GATE: Zero background noise/music/junk. Do not submit a VC with wrong pronunciation.
-RESULT FORMAT: Attach MP3 file or Drive link + duration in seconds + file size + transcript proof. Then mark Done.
-STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
-DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Xyro Dev", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 102, "title": "VC 2 - Supercar voice", "body": "GOAL: Make a voiceover (VC) of this script. Deep male dominant voice, clean and clear.
-SCRIPT - READ EXACTLY THIS, do not change a single word:
-\"Original supercar on the left, Roblox version on the right. I asked RoAutomation to remake it in Roblox Studio. My prompt was, build a red supercar inside a garage. Then the doors, wheels, and garage appeared together. Did it match the original or not? Code GAMERTECHE, link in bio, ten percent off.\"
-STEPS:
-1. Write your name at the top and Claim this order.
-2. Make the VC, duration between 21 and 27 seconds. Under 20 seconds will be rejected.
-3. Check pronunciation: RoAutomation clear, Roblox clear, read GAMERTECHE as \"Gamer Tech\", \"link in bio\" clear, never \"Lincoln bio\".
-4. Listen yourself or verify with a transcript that every word is correct. If wrong, remake it.
-QUALITY GATE: Zero background noise/music/junk. Do not submit a VC with wrong pronunciation.
-RESULT FORMAT: Attach MP3 file or Drive link + duration in seconds + file size + transcript proof. Then mark Done.
-STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
-DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Minecraft Beat", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 103, "title": "VC 3 - Dragon Pet voice", "body": "GOAL: Make a voiceover (VC) of this script. Deep male dominant voice, clean and clear.
-SCRIPT - READ EXACTLY THIS, do not change a single word:
-\"I built a weird dragon pet game in Roblox with one prompt in RoAutomation. My prompt was, build a dragon home with a nest, crystals, and a play area. Then I spawned inside, ran to the nest, and the dragon followed me. Cute or scary, tell me honestly. Code GAMERTECHE, link in bio, ten percent off.\"
-STEPS:
-1. Write your name at the top and Claim this order.
-2. Make the VC, duration between 21 and 27 seconds. Under 20 seconds will be rejected.
-3. Check pronunciation: RoAutomation clear, Roblox clear, read GAMERTECHE as \"Gamer Tech\", \"link in bio\" clear, never \"Lincoln bio\".
-4. Listen yourself or verify with a transcript that every word is correct. If wrong, remake it.
-QUALITY GATE: Zero background noise/music/junk. Do not submit a VC with wrong pronunciation.
-RESULT FORMAT: Attach MP3 file or Drive link + duration in seconds + file size + transcript proof. Then mark Done.
-STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
-DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Vivo", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 104, "title": "VC 4 - Anime World voice", "body": "GOAL: Make a voiceover (VC) of this script. Deep male dominant voice, clean and clear.
-SCRIPT - READ EXACTLY THIS, do not change a single word:
-\"I typed one line in RoAutomation and it built this anime world in Roblox. My prompt was, build an anime world with a shrine, quests, raids, and glowing portals. Then lanterns, bridges, and quest boards appeared together. I ran through the portal first. Raid or quest first? Code GAMERTECHE, link in bio, ten percent off.\"
-STEPS:
-1. Write your name at the top and Claim this order.
-2. Make the VC, duration between 21 and 27 seconds. Under 20 seconds will be rejected.
-3. Check pronunciation: RoAutomation clear, Roblox clear, read GAMERTECHE as \"Gamer Tech\", \"link in bio\" clear, never \"Lincoln bio\".
-4. Listen yourself or verify with a transcript that every word is correct. If wrong, remake it.
-QUALITY GATE: Zero background noise/music/junk. Do not submit a VC with wrong pronunciation.
-RESULT FORMAT: Attach MP3 file or Drive link + duration in seconds + file size + transcript proof. Then mark Done.
-STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
-DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "All Workers", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 105, "title": "Research - Jojo hook formula in numbers", "body": "GOAL: Extract Jojo Blox ad clip hook formula in numbers, so our VC and clips follow it.
-STEPS:
-1. Write your name at the top and Claim this order.
-2. Write second by second: what happens in first 3 seconds, when meme appears, at which second RoAutomation is named, how many words per caption.
-3. Do not guess what is not confirmed.
-QUALITY GATE: Every claim must have a second or a number. Claims without numbers will be rejected.
-RESULT FORMAT: Short report on the board + Drive link if there is a file. Then mark Done.
-STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
-DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Xyro Dev", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 106, "title": "Meme pics pack - clean cropped ready", "body": "GOAL: Prepare a clean meme pics pack for clips.
-STEPS:
-1. Write your name at the top and Claim this order.
-2. Give separate cropped reaction pics: shocked, happy, confused, robot, dog, cat. Clean background, no cut-off text.
-3. Name each pic by reaction, example shocked-01.jpg.
-QUALITY GATE: Blurry or half-cut pics will be rejected. Minimum 12 pics.
-RESULT FORMAT: Drive link of zip on the board + list of pics. Then mark Done.
-STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
-DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Minecraft Beat", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 107, "title": "Captions style check - make sample frame", "body": "GOAL: Make one captions sample frame for Bro to approve. Same style will be used on all clips.
-STEPS:
-1. Write your name at the top and Claim this order.
-2. On a 1080x1920 frame: 2-3 words uppercase captions, white bold, black outline, one accent word.
-3. Safe zones: keep right 16 percent, bottom 25 percent, top 8 percent empty. Do not cover the face.
-QUALITY GATE: Solid matte only, no glass, no glow. Text must not be cut at edges.
-RESULT FORMAT: Attach sample frame image on the board or Drive link. Then mark Done, Bro will give PASS or FAIL.
-STOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.
-DEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Vivo", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 108, "title": "Verify - Check VC results", "body": "GOAL: Bro verifies every worker VC.
-STEPS:
-1. Check duration of every VC, 21-27 seconds.
-2. Listen to pronunciation: RoAutomation, Roblox, GAMERTECHE, link in bio.
-3. Match transcript with script.
-QUALITY GATE: One wrong word or duration under 20 seconds = FAIL, send back with reason.
-RESULT FORMAT: PASS or FAIL on the board + numbers.
-DEADLINE: As soon as result arrives", "from": "Bro (Boss)", "assignee": "Bro", "priority": "Urgent", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}];
+const SEED_ORDERS=[{"id": 101, "title": "VC 1 - City One Prompt voice", "body": "GOAL: Make a voiceover (VC) of this script. Deep male dominant voice, clean and clear.\nSCRIPT - READ EXACTLY THIS, do not change a single word:\n\"Wait, I typed one line in RoAutomation and it built this whole city in Roblox. I did not place a single block. My prompt was, build a city with towers, roads, and street lights. Then the flyover started and every street was already there. Which building should I enter first? Code GAMERTECHE, link in bio, ten percent off.\"\nSTEPS:\n1. Write your name at the top and Claim this order.\n2. Make the VC, duration between 21 and 27 seconds. Under 20 seconds will be rejected.\n3. Check pronunciation: RoAutomation clear, Roblox clear, read GAMERTECHE as \"Gamer Tech\", \"link in bio\" clear, never \"Lincoln bio\".\n4. Listen yourself or verify with a transcript that every word is correct. If wrong, remake it.\nQUALITY GATE: Zero background noise/music/junk. Do not submit a VC with wrong pronunciation.\nRESULT FORMAT: Attach MP3 file or Drive link + duration in seconds + file size + transcript proof. Then mark Done.\nSTOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.\nDEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Xyro Dev", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 102, "title": "VC 2 - Supercar voice", "body": "GOAL: Make a voiceover (VC) of this script. Deep male dominant voice, clean and clear.\nSCRIPT - READ EXACTLY THIS, do not change a single word:\n\"Original supercar on the left, Roblox version on the right. I asked RoAutomation to remake it in Roblox Studio. My prompt was, build a red supercar inside a garage. Then the doors, wheels, and garage appeared together. Did it match the original or not? Code GAMERTECHE, link in bio, ten percent off.\"\nSTEPS:\n1. Write your name at the top and Claim this order.\n2. Make the VC, duration between 21 and 27 seconds. Under 20 seconds will be rejected.\n3. Check pronunciation: RoAutomation clear, Roblox clear, read GAMERTECHE as \"Gamer Tech\", \"link in bio\" clear, never \"Lincoln bio\".\n4. Listen yourself or verify with a transcript that every word is correct. If wrong, remake it.\nQUALITY GATE: Zero background noise/music/junk. Do not submit a VC with wrong pronunciation.\nRESULT FORMAT: Attach MP3 file or Drive link + duration in seconds + file size + transcript proof. Then mark Done.\nSTOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.\nDEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Minecraft Beat", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 103, "title": "VC 3 - Dragon Pet voice", "body": "GOAL: Make a voiceover (VC) of this script. Deep male dominant voice, clean and clear.\nSCRIPT - READ EXACTLY THIS, do not change a single word:\n\"I built a weird dragon pet game in Roblox with one prompt in RoAutomation. My prompt was, build a dragon home with a nest, crystals, and a play area. Then I spawned inside, ran to the nest, and the dragon followed me. Cute or scary, tell me honestly. Code GAMERTECHE, link in bio, ten percent off.\"\nSTEPS:\n1. Write your name at the top and Claim this order.\n2. Make the VC, duration between 21 and 27 seconds. Under 20 seconds will be rejected.\n3. Check pronunciation: RoAutomation clear, Roblox clear, read GAMERTECHE as \"Gamer Tech\", \"link in bio\" clear, never \"Lincoln bio\".\n4. Listen yourself or verify with a transcript that every word is correct. If wrong, remake it.\nQUALITY GATE: Zero background noise/music/junk. Do not submit a VC with wrong pronunciation.\nRESULT FORMAT: Attach MP3 file or Drive link + duration in seconds + file size + transcript proof. Then mark Done.\nSTOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.\nDEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Vivo", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 104, "title": "VC 4 - Anime World voice", "body": "GOAL: Make a voiceover (VC) of this script. Deep male dominant voice, clean and clear.\nSCRIPT - READ EXACTLY THIS, do not change a single word:\n\"I typed one line in RoAutomation and it built this anime world in Roblox. My prompt was, build an anime world with a shrine, quests, raids, and glowing portals. Then lanterns, bridges, and quest boards appeared together. I ran through the portal first. Raid or quest first? Code GAMERTECHE, link in bio, ten percent off.\"\nSTEPS:\n1. Write your name at the top and Claim this order.\n2. Make the VC, duration between 21 and 27 seconds. Under 20 seconds will be rejected.\n3. Check pronunciation: RoAutomation clear, Roblox clear, read GAMERTECHE as \"Gamer Tech\", \"link in bio\" clear, never \"Lincoln bio\".\n4. Listen yourself or verify with a transcript that every word is correct. If wrong, remake it.\nQUALITY GATE: Zero background noise/music/junk. Do not submit a VC with wrong pronunciation.\nRESULT FORMAT: Attach MP3 file or Drive link + duration in seconds + file size + transcript proof. Then mark Done.\nSTOP RULE: Never upload, payout, login, delete or spend money without Boss's fresh order. If stuck, mark Blocked and write the reason.\nDEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "All Workers", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 105, "title": "Research - Jojo hook formula in numbers", "body": "GOAL: Extract Jojo Blox ad clip hook formula in numbers.\nSTEPS:\n1. Write your name and Claim this order.\n2. Second by second: first 3 seconds, when meme appears, when RoAutomation is named, words per caption.\n3. Do not guess unconfirmed things.\nQUALITY GATE: Every claim needs a second or number.\nRESULT FORMAT: Short report + Drive link if file. Then Done.\nSTOP RULE: No upload/payout/login/delete/spend without Boss order. Stuck = Blocked + reason.\nDEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Xyro Dev", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 106, "title": "Meme pics pack - clean cropped ready", "body": "GOAL: Clean meme pics pack for clips.\nSTEPS:\n1. Write your name and Claim this order.\n2. Separate cropped reactions: shocked, happy, confused, robot, dog, cat. Clean background, no cut text.\n3. Name by reaction, example shocked-01.jpg.\nQUALITY GATE: Minimum 12 pics, blurry or half-cut rejected.\nRESULT FORMAT: Zip Drive link + pic list. Then Done.\nSTOP RULE: No upload/payout/login/delete/spend without Boss order. Stuck = Blocked + reason.\nDEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Minecraft Beat", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 107, "title": "Captions style check - make sample frame", "body": "GOAL: One captions sample frame for Bro approval.\nSTEPS:\n1. Write your name and Claim this order.\n2. 1080x1920 frame, 2-3 words uppercase, white bold, black outline, one accent word.\n3. Safe zones right 16%, bottom 25%, top 8% empty. Do not cover face.\nQUALITY GATE: Solid matte, no glass, no glow, text not cut.\nRESULT FORMAT: Sample image attach or Drive link. Then Done, Bro gives PASS/FAIL.\nSTOP RULE: No upload/payout/login/delete/spend without Boss order. Stuck = Blocked + reason.\nDEADLINE: Tonight", "from": "Bro (Boss)", "assignee": "Vivo", "priority": "Fast", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}, {"id": 108, "title": "Verify - Check VC results", "body": "GOAL: Bro verifies every worker VC.\nSTEPS:\n1. Duration 21-27 seconds.\n2. Pronunciation: RoAutomation, Roblox, GAMERTECHE, link in bio.\n3. Transcript matches script.\nQUALITY GATE: One wrong word or under 20 seconds = FAIL with reason.\nRESULT FORMAT: PASS or FAIL + numbers.\nDEADLINE: As soon as result arrives", "from": "Bro (Boss)", "assignee": "Bro", "priority": "Urgent", "status": "new", "claimedBy": "", "time": "24 Dec 2026, Bro order", "attachment": null, "link": "", "replies": []}];
 SEED_ORDERS.forEach(sd=>{if(!orders.some(o=>o.id===sd.id))orders.push(sd)});
 
 const $=id=>document.getElementById(id);
@@ -221,8 +146,12 @@ const SEED_CHAT=[
 {id:4,by:'Bro (Boss)',text:'Rule: do not wait for approval cards. Stop only for upload, payout, login, delete or spending money. If stuck, write the reason here and mark the order Blocked.',time:'24 Dec 2026'}];
 SEED_CHAT.forEach(m=>{if(!chat.some(x=>x.id===m.id))chat.push(m)});
 chat.sort((a,b)=>a.id-b.id);
+function nameColor(n){const c=['#f5c518','#38bdf8','#22c55e','#f472b6','#a78bfa','#fb923c','#2dd4bf'];let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))%997;return c[h%c.length]}
 function renderChat(){const me=($('chatName').value||'').trim();
-$('chatBox').innerHTML=chat.map(m=>`<div class="msg ${me&&m.by===me?'mine':''}"><span class="who">${esc(m.by)}</span><span class="when">${esc(m.time||'')}</span><br>${esc(m.text)}${attHtml(m.attachment)}${linkHtml(m.link)}</div>`).join('');
+const last=chat[chat.length-1];
+$('chatLast').innerHTML=last?('Last message by <b style="color:'+nameColor(last.by)+'">'+esc(last.by)+'</b> - '+esc(last.time||'')+' - total '+chat.length+' messages'):'No messages yet';
+$('chatBox').innerHTML=chat.map(m=>{const col=nameColor(m.by);const badge=/bro|boss/i.test(m.by)?'BOSS':'WORKER';
+return `<div class="msg ${me&&m.by===me?'mine':''}" style="border-left:6px solid ${col}"><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><div style="width:38px;height:38px;border-radius:50%;background:${col};color:#111;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;flex:0 0 auto">${esc(m.by.trim().charAt(0).toUpperCase())}</div><div><span class="who" style="color:${col};font-size:17px">${esc(m.by)}</span> <span class="badge" style="font-size:11px">${badge}</span><div class="when" style="margin:0">${esc(m.time||'')}</div></div></div>${esc(m.text)}${attHtml(m.attachment)}${linkHtml(m.link)}</div>`}).join('');
 $('chatBox').scrollTop=$('chatBox').scrollHeight}
 async function sendChat(){const by=$('chatName').value.trim()||$('me').value.trim();const text=$('chatText').value.trim();
 if(!by)return alert('Write your name first');if(!text&&!$('chatLink').value.trim()&&!$('chatFile').files[0])return alert('Write a message first');
