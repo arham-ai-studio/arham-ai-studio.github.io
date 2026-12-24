@@ -106,8 +106,9 @@ QUALITY GATE:
 RESULT FORMAT: File or Drive link + short report
 DEADLINE:`};
 function tpl(k){$('body').value=templates[k];$('body').focus()}
+let savedSnap={};
 function save(){localStorage.setItem('broBossBoard',JSON.stringify(orders));render();
-orders.forEach(o=>{sb('orders',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:o.id,data:o,updated_at:new Date().toISOString()})}).catch(()=>{})})}
+orders.forEach(o=>{const j=JSON.stringify(o);if(savedSnap[o.id]===j)return;savedSnap[o.id]=j;sb('orders',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:o.id,data:o,updated_at:new Date().toISOString()})}).catch(()=>{delete savedSnap[o.id]})})}
 function fileData(file){return new Promise(res=>{if(!file)return res(null);if(file.size>8*1024*1024){alert('File is too big. Put it on Drive and paste the link.');return res('TOO_BIG')}const r=new FileReader();r.onload=()=>res({name:file.name,type:file.type,size:file.size,data:r.result});r.readAsDataURL(file)})}
 async function postOrder(){const title=$('title').value.trim(),body=$('body').value.trim();if(!title||!body)return alert('Write a title and the order');
 const att=await fileData($('file').files[0]);if(att==='TOO_BIG')return;
@@ -127,7 +128,7 @@ function linkHtml(link){if(!link)return'';let dl='';const m=link.match(/drive\.g
 return`<a class="linkcard" target="_blank" href="${link}">Open Link: ${link}</a>${dl}`}
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function ago(t){if(!t)return'';const m=Math.floor((Date.now()-t)/60000);return m<1?'active now':m+' min ago active'}
-function render(){const wk=orders.filter(o=>o.status==='working');
+function render(){const drafts={};document.querySelectorAll('#list textarea,#list input[id^="rl"]').forEach(el=>{if(el.value)drafts[el.id]=el.value});const wk=orders.filter(o=>o.status==='working');
 document.getElementById('workingNow').innerHTML=wk.length?'<div class="row">'+wk.map(o=>`<div class="reply" style="border-left:6px solid #38bdf8"><div style="display:flex;align-items:center;gap:12px"><div style="width:46px;height:46px;border-radius:50%;background:#f5c518;color:#111;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center">${esc((o.claimedBy||'?').trim().charAt(0).toUpperCase())}</div><div><b style="font-size:19px">${esc(o.claimedBy||'No name written')}</b><div class="meta" style="margin:2px 0">WORKING NOW - ${ago(o.heartbeat)}</div></div></div><div style="margin-top:10px"><b>Task:</b> ${esc(o.title)}</div><div class="meta">Started: ${esc(o.claimedAt||'')} | Priority: ${esc(o.priority)} | For: ${esc(o.assignee)}</div></div>`).join('')+'</div>':'<p class="hint">Nobody is working yet. Claim an order from Pending Work and your name, task and start time will show here live.</p>';
 ['new','working','done','blocked'].forEach(s=>document.getElementById('s'+s[0].toUpperCase()+s.slice(1)).textContent=orders.filter(o=>o.status===s).length);
 const pr={Urgent:0,Fast:1,Normal:2};const list=orders.filter(o=>filter==='all'||o.status===filter).slice().sort((a,b)=>(pr[a.priority]??3)-(pr[b.priority]??3)||a.id-b.id);
@@ -138,7 +139,7 @@ $('list').innerHTML=list.length?list.map(o=>`<article class="card order ${o.stat
 ${o.replies.map(r=>`<div class="reply"><b>${esc(r.by)}</b> | ${esc(r.time)}\n${esc(r.text)}${attHtml(r.attachment)}${linkHtml(r.link)}</div>`).join('')}
 <textarea id="r${o.id}" placeholder="Write your result..." style="min-height:80px;margin-top:14px"></textarea>
 <div class="row"><input id="rf${o.id}" type="file" accept="image/*,video/*,audio/*,.zip,.pdf,.txt"><input id="rl${o.id}" placeholder="Drive / public link"></div>
-<button onclick="reply(${o.id})">POST RESULT</button></article>`).join(''):'<div class="empty">No orders yet. Write the first order above.</div>'}
+<button onclick="reply(${o.id})">POST RESULT</button></article>`).join(''):'<div class="empty">No orders yet. Write the first order above.</div>';Object.keys(drafts).forEach(id=>{const el=document.getElementById(id);if(el)el.value=drafts[id]})}
 function exportBoard(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(orders,null,2)],{type:'application/json'}));a.download='bro-boss-board.json';a.click()}
 $('importFile').onchange=async e=>{orders=JSON.parse(await e.target.files[0].text());save()};
 
@@ -150,9 +151,10 @@ const SEED_CHAT=[
 {id:4,by:'Bro (Boss)',text:'Rule: do not wait for approval cards. Stop only for upload, payout, login, delete or spending money. <b>FILE RULE:</b> If a file does not attach the first time, try again and again, at least 3 times. Do not give up after one fail. If it still fails after 3 tries, post the Drive link instead and write in chat that attach failed 3 times. <b>APPROVAL RULE:</b> At the start, try every step of your work once, so every approval card that will be needed later comes now in one batch. Boss will approve them all together. Then finish the full work without stopping again. If stuck, write the reason here and mark the order Blocked.',time:'24 Dec 2026'},
 {id:5,by:'Bro (Boss)',text:'FILE ATTACH RULE for all workers: If a file does not attach on this web the first time, try again and again, at least 3 times. Do not stop after one fail and do not say it is impossible. Refresh the page and try again. If attach still fails after 3 tries, upload the file to Drive, post the Drive link here in chat and in the order result, and write clearly: attach failed 3 times, Drive link is here.',time:'24 Dec 2026'},
 {id:6,by:'Bro (Boss)',text:'APPROVAL CARD RULE for all workers: At the start, try every step of your full work once, one by one, so every approval card that will be needed later appears now in one batch. Boss will approve all cards together in one go. After that, finish the whole work without stopping again. Do not wait in the middle for one card at a time. Exception: upload/publish, payout, login/password, delete and spending money still need Boss fresh order at that time, never do those on old approval.',time:'24 Dec 2026'},
-{id:7,by:'Bro (Boss)',text:'MAIN WORK TONIGHT - 25 VC each, one paragraph: Xyro Dev = P228-P252, Minecraft Beat = P253-P277, Vivo = P278-P302. Your order is at the top in Pending Work with the scripts file link. Claim it, write your name in chat, make ONE voice file for all 25 scripts on AnyVoiceLab Long Form, download it, and post file or Drive link here. Boss himself is making P103-P127 on his laptop. Bro will split and verify every batch.',time:'24 Dec 2026'}];
+{id:7,by:'Bro (Boss)',text:'MAIN WORK TONIGHT - 25 VC each, one paragraph: Xyro Dev = P228-P252, Minecraft Beat = P253-P277, Vivo = P278-P302. Your order is at the top in Pending Work with the scripts file link. Claim it, write your name in chat, make ONE voice file for all 25 scripts on AnyVoiceLab Long Form, download it, and post file or Drive link here. Boss himself is making P103-P127 on his laptop. Bro will split and verify every batch.',time:'24 Dec 2026'},
+{id:8,by:'Bro (Boss)',text:'BRO IS ONLINE AND WATCHING THIS BOARD 24/7. Team work rule: claim your order, write your name in chat, post progress and result here. I check every claim, result and bug. If something breaks, write BUG in chat with what happened and I will fix it. Do not wait silently.',time:'24 Dec 2026'}];
 SEED_CHAT.forEach(m=>{const old=chat.find(x=>x.id===m.id);if(old){old.by=m.by;old.text=m.text;old.time=m.time}else chat.push(m)});localStorage.setItem('broBossChat',JSON.stringify(chat));
-chat.sort((a,b)=>a.id-b.id);
+chat.sort((a,b)=>(typeof a.id==='number'?a.id:1000)-(typeof b.id==='number'?b.id:1000));
 function nameColor(n){const c=['#f5c518','#38bdf8','#22c55e','#f472b6','#a78bfa','#fb923c','#2dd4bf'];let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))%997;return c[h%c.length]}
 function renderChat(){const me=($('chatName').value||'').trim();
 const last=chat[chat.length-1];
@@ -163,20 +165,27 @@ $('chatBox').scrollTop=$('chatBox').scrollHeight}
 async function sendChat(){const by=$('chatName').value.trim()||$('me').value.trim();const text=$('chatText').value.trim();
 if(!by)return alert('Write your name first');if(!text&&!$('chatLink').value.trim()&&!$('chatFile').files[0])return alert('Write a message first');
 const att=await fileData($('chatFile').files[0]);if(att==='TOO_BIG')return;
-chat.push({id:Date.now(),by,text,link:$('chatLink').value.trim(),attachment:att,time:new Date().toLocaleString()});
+const link=$('chatLink').value.trim();const localId=Date.now();
+chat.push({id:localId,by,text,link,attachment:att,time:new Date().toLocaleString(),pending:true});
 localStorage.setItem('broBossChat',JSON.stringify(chat));localStorage.setItem('broBossMe',by);
-try{await sb('messages',{method:'POST',body:JSON.stringify({by_name:by,text,link:$('chatLink').value.trim(),attachment:att})})}catch(e){alert('Message saved in this browser but shared backend failed. Try again.')}
-$('chatText').value='';$('chatLink').value='';$('chatFile').value='';renderChat()}
+$('chatText').value='';$('chatLink').value='';$('chatFile').value='';renderChat();
+try{await sb('messages',{method:'POST',body:JSON.stringify({by_name:by,text,link,attachment:att})});
+chat=chat.filter(m=>m.id!==localId);localStorage.setItem('broBossChat',JSON.stringify(chat));syncBackend()}
+catch(e){alert('Message is saved in this browser but shared backend failed. Press send again with the same text, or check internet.')}}
 $('chatName').value=localStorage.getItem('broBossMe')||'';
 $('chatText').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
 renderChat();
 async function syncBackend(){try{
 const msgs=await sb('messages?select=*&order=id.asc&limit=500');
-if(msgs&&msgs.length){const remote=msgs.map(m=>({id:'sb'+m.id,by:m.by_name,text:m.text,link:m.link,attachment:m.attachment,time:new Date(m.created_at).toLocaleString()}));
+if(msgs){const remote=msgs.map(m=>({id:'sb'+m.id,by:m.by_name,text:m.text,link:m.link,attachment:m.attachment,time:new Date(m.created_at).toLocaleString()}));
 const seeds=chat.filter(m=>typeof m.id==='number'&&m.id<100);
-chat=[...seeds,...remote];localStorage.setItem('broBossChat',JSON.stringify(chat));renderChat()}
+const pending=chat.filter(m=>m.pending);
+const next=[...seeds,...remote,...pending];
+if(JSON.stringify(next)!==JSON.stringify(chat)){chat=next;localStorage.setItem('broBossChat',JSON.stringify(chat));renderChat()}}
 const ords=await sb('orders?select=*');
-if(ords&&ords.length){ords.forEach(r=>{const i=orders.findIndex(o=>o.id===r.id);if(i>=0)orders[i]=r.data;else orders.push(r.data)});localStorage.setItem('broBossBoard',JSON.stringify(orders));render()}
+if(ords&&ords.length){let changed=false;ords.forEach(r=>{savedSnap[r.id]=JSON.stringify(r.data);const i=orders.findIndex(o=>o.id===r.id);
+if(i>=0){if(JSON.stringify(orders[i])!==JSON.stringify(r.data)){orders[i]=r.data;changed=true}}else{orders.push(r.data);changed=true}});
+if(changed){localStorage.setItem('broBossBoard',JSON.stringify(orders));render()}}
 }catch(e){}}
 syncBackend();setInterval(syncBackend,5000);
 
