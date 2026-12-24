@@ -27,6 +27,7 @@ button.dark{background:#2b3641;color:#fff;border:1px solid #465664}button.green{
 <div class="stats"><div class="stat"><b id="sNew">0</b><small>PENDING</small></div><div class="stat"><b id="sWorking">0</b><small>WORKING</small></div><div class="stat"><b id="sDone">0</b><small>DONE</small></div><div class="stat"><b id="sBlocked">0</b><small>BLOCKED</small></div></div></header>
 <main>
 <div class="rule"><b>FIXED RULE:</b> Bro ka board order matlab Boss ki approved direction hai. Chela claim karke foran kaam shuru kare, approval card ka wait na kare. Result, image, video, file ya Drive link yahin post karo. Sirf upload, payout, login, delete ya paisa kharch karne par rukna hai.</div>
+<section class="card"><h2>Abhi kon konsa kaam kar raha hai</h2><div id="workingNow"></div></section>
 <section class="card"><h2>Order likho</h2>
 <div class="row templates">
 <button class="dark" onclick="tpl('video')">Video Clip Order</button>
@@ -72,7 +73,8 @@ const att=await fileData($('file').files[0]);if(att==='TOO_BIG')return;
 orders.unshift({id:Date.now(),title,body,from:$('from').value,assignee:$('assignee').value,priority:$('priority').value,status:'new',claimedBy:'',time:new Date().toLocaleString(),attachment:att,link:$('link').value.trim(),replies:[]});
 $('title').value='';$('body').value='';$('link').value='';$('file').value='';save()}
 function setFilter(f){filter=f;render()}
-function setStatus(id,status){const o=orders.find(x=>x.id==id);o.status=status;if(status==='working')o.claimedBy=$('me').value;save()}
+function setStatus(id,status){const o=orders.find(x=>x.id==id);o.status=status;if(status==='working'){o.claimedBy=$('me').value||'Naam nahi likha';o.claimedAt=new Date().toLocaleString();o.heartbeat=Date.now()}save()}
+function heartbeat(id){const o=orders.find(x=>x.id==id);o.heartbeat=Date.now();o.claimedBy=$('me').value||o.claimedBy;save()}
 async function reply(id){const text=document.getElementById('r'+id).value.trim();const link=document.getElementById('rl'+id).value.trim();const att=await fileData(document.getElementById('rf'+id).files[0]);if(att==='TOO_BIG')return;if(!text&&!link&&!att)return alert('Result likho ya file/link lagao');
 orders.find(x=>x.id==id).replies.push({by:$('me').value,text,link,attachment:att,time:new Date().toLocaleString()});save()}
 function copyOrder(id){const o=orders.find(x=>x.id==id);navigator.clipboard.writeText(`BRO BOSS BOARD ORDER\nTitle: ${o.title}\nFor: ${o.assignee}\nPriority: ${o.priority}\n\n${o.body}\n\nResult board par post karo. Approval card ka wait mat karo. Sirf upload/payout/login/delete/spend par rukna hai.`);alert('Order copy ho gaya')}
@@ -83,12 +85,15 @@ return`<a class="linkcard" download="${a.name}" href="${a.data}">Download ${a.na
 function linkHtml(link){if(!link)return'';let dl='';const m=link.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)dl=`<a class="linkcard" target="_blank" href="https://drive.google.com/uc?id=${m[1]}&export=download">Drive Direct Download</a>`;
 return`<a class="linkcard" target="_blank" href="${link}">Open Link: ${link}</a>${dl}`}
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function render(){['new','working','done','blocked'].forEach(s=>document.getElementById('s'+s[0].toUpperCase()+s.slice(1)).textContent=orders.filter(o=>o.status===s).length);
+function ago(t){if(!t)return'';const m=Math.floor((Date.now()-t)/60000);return m<1?'abhi active':m+' min pehle active'}
+function render(){const wk=orders.filter(o=>o.status==='working');
+document.getElementById('workingNow').innerHTML=wk.length?wk.map(o=>`<div class="reply"><b style="font-size:18px">${esc(o.claimedBy||'Naam nahi likha')}</b> &rarr; ${esc(o.title)}<br><span class="meta">Shuru: ${esc(o.claimedAt||'')} | ${ago(o.heartbeat)} | Priority: ${esc(o.priority)}</span></div>`).join(''):'<p class="hint">Abhi koi kaam nahi kar raha. Pending kaam me se order claim karo, naam yahan nazar ayega.</p>';
+['new','working','done','blocked'].forEach(s=>document.getElementById('s'+s[0].toUpperCase()+s.slice(1)).textContent=orders.filter(o=>o.status===s).length);
 const list=orders.filter(o=>filter==='all'||o.status===filter);
 $('list').innerHTML=list.length?list.map(o=>`<article class="card order ${o.status}"><h2>${esc(o.title)}</h2>
 <div class="meta"><span class="badge">${o.status.toUpperCase()}</span><span class="badge">For: ${esc(o.assignee)}</span><span class="badge">${esc(o.priority)}</span> ${esc(o.from)} | ${esc(o.time)} ${o.claimedBy?'| Claimed: '+esc(o.claimedBy):''}</div>
 <div class="body">${esc(o.body)}</div>${attHtml(o.attachment)}${linkHtml(o.link)}
-<div class="actions"><button onclick="setStatus(${o.id},'working')">Claim / Kaam Shuru</button><button class="green" onclick="setStatus(${o.id},'done')">Done</button><button class="red" onclick="setStatus(${o.id},'blocked')">Blocked</button><button class="dark" onclick="copyOrder(${o.id})">Copy Order</button></div>
+<div class="actions"><button onclick="setStatus(${o.id},'working')">Claim / Kaam Shuru</button><button class="dark" onclick="heartbeat(${o.id})">Main abhi kaam kar raha hun</button><button class="green" onclick="setStatus(${o.id},'done')">Done</button><button class="red" onclick="setStatus(${o.id},'blocked')">Blocked</button><button class="dark" onclick="copyOrder(${o.id})">Copy Order</button></div>
 ${o.replies.map(r=>`<div class="reply"><b>${esc(r.by)}</b> | ${esc(r.time)}\n${esc(r.text)}${attHtml(r.attachment)}${linkHtml(r.link)}</div>`).join('')}
 <textarea id="r${o.id}" placeholder="Result likho..." style="min-height:80px;margin-top:14px"></textarea>
 <div class="row"><input id="rf${o.id}" type="file" accept="image/*,video/*,audio/*,.zip,.pdf,.txt"><input id="rl${o.id}" placeholder="Drive / public link"></div>
