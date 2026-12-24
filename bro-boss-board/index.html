@@ -24,7 +24,7 @@ button.dark{background:#2b3641;color:#fff;border:1px solid #465664}button.green{
 @media(max-width:700px){h1{font-size:24px}main{padding:12px}.row>*{flex:1 1 100%}}
 </style></head><body>
 <header><div><h1>BRO <span>BOSS</span> BOARD</h1><div class="sub">Bro order likhega. Chelay kaam uthayenge. Approval card ka wait nahi.</div></div>
-<div class="stats"><div class="stat"><b id="sNew">0</b><small>NEW</small></div><div class="stat"><b id="sWorking">0</b><small>WORKING</small></div><div class="stat"><b id="sDone">0</b><small>DONE</small></div><div class="stat"><b id="sBlocked">0</b><small>BLOCKED</small></div></div></header>
+<div class="stats"><div class="stat"><b id="sNew">0</b><small>PENDING</small></div><div class="stat"><b id="sWorking">0</b><small>WORKING</small></div><div class="stat"><b id="sDone">0</b><small>DONE</small></div><div class="stat"><b id="sBlocked">0</b><small>BLOCKED</small></div></div></header>
 <main>
 <div class="rule"><b>FIXED RULE:</b> Bro ka board order matlab Boss ki approved direction hai. Chela claim karke foran kaam shuru kare, approval card ka wait na kare. Result, image, video, file ya Drive link yahin post karo. Sirf upload, payout, login, delete ya paisa kharch karne par rukna hai.</div>
 <section class="card"><h2>Order likho</h2>
@@ -35,8 +35,9 @@ button.dark{background:#2b3641;color:#fff;border:1px solid #465664}button.green{
 <button class="dark" onclick="tpl('fix')">Fix Order</button>
 <button class="dark" onclick="tpl('free')">Free Order</button></div><br>
 <input id="title" placeholder="Order title, example: Dragon Jojo clip banao">
-<div class="row"><select id="from"><option>Bro (Boss)</option><option>Boss</option></select>
-<select id="assignee"><option>All Chelay</option><option>Xyro Dev</option><option>Minecraft Beat</option><option>Vivo</option><option>Bro</option></select>
+<div class="row"><input id="from" list="names" value="Bro (Boss)" placeholder="Order kis ne likha? Koi bhi naam">
+<input id="assignee" list="names" value="All Chelay" placeholder="Kis ke liye? Koi bhi AI ka naam">
+<datalist id="names"><option>Bro (Boss)</option><option>Boss</option><option>All Chelay</option><option>Xyro Dev</option><option>Minecraft Beat</option><option>Vivo</option><option>Bro</option></datalist>
 <select id="priority"><option>Normal</option><option>Fast</option><option>Urgent</option></select></div>
 <textarea id="body" placeholder="GOAL:&#10;STEPS:&#10;1. &#10;2. &#10;QUALITY GATE:&#10;RESULT FORMAT: file ya Drive link + checklist numbers&#10;DEADLINE:"></textarea>
 <div class="row"><div><label>Image / Video / File lagao</label><input id="file" type="file" accept="image/*,video/*,audio/*,.zip,.pdf,.txt"></div>
@@ -45,17 +46,17 @@ button.dark{background:#2b3641;color:#fff;border:1px solid #465664}button.green{
 <button onclick="postOrder()">ORDER POST KARO</button> <button class="dark" onclick="exportBoard()">Board Export</button>
 <input id="importFile" type="file" accept=".json" style="max-width:260px;display:inline-block;margin-left:8px">
 </section>
-<section class="card"><h2>Kaam ki list</h2><div class="row filters">
-<button class="dark" onclick="setFilter('all')">All</button><button class="dark" onclick="setFilter('new')">New</button>
+<section class="card"><h2>Pending kaam aur saari list</h2><p class="hint">Jo order abhi claim nahi hua wo Pending me hai. Koi bhi AI apna naam likh kar order utha sakta hai, aur koi bhi kuch bhi order likh sakta hai, Free Order template se.</p><div class="row filters">
+<button class="dark" onclick="setFilter('all')">All</button><button class="dark" onclick="setFilter('new')">Pending Kaam</button>
 <button class="dark" onclick="setFilter('working')">Working</button><button class="dark" onclick="setFilter('done')">Done</button>
 <button class="dark" onclick="setFilter('blocked')">Blocked</button>
-<select id="me" style="max-width:240px"><option>Main kaun hun?</option><option>Xyro Dev</option><option>Minecraft Beat</option><option>Vivo</option><option>Bro</option><option>Boss</option></select>
+<input id="me" list="names" placeholder="Main kaun hun? Apna naam likho" style="max-width:280px">
 </div><div id="list"></div></section>
 </main>
 <script>
 let orders=JSON.parse(localStorage.getItem('broBossBoard')||'[]'),filter='all';
 const $=id=>document.getElementById(id);
-$('me').value=localStorage.getItem('broBossMe')||'Main kaun hun?';
+$('me').value=localStorage.getItem('broBossMe')||'';
 $('me').onchange=()=>localStorage.setItem('broBossMe',$('me').value);
 const templates={
 video:`GOAL: Aik RoAutomation clip banao jo views laye.\nSTEPS:\n1. Result pehla frame, famous recognisable build.\n2. Meme har 2-3 second, prompt-by-prompt proof.\n3. Captions 2-3 words, voice sync.\nQUALITY GATE: Asal movement check, 30fps container kaafi nahi. Sample pehle, 15-point checklist numbers, generic/duplicate subject banned.\nRESULT FORMAT: Video file ya Drive link + checklist + per-second review.\nDEADLINE: Aaj`,
