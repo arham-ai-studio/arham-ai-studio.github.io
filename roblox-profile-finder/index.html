@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roblox Profile Finder</title>
+<meta name="description" content="Enter a username to load the public Roblox profile. Public profile only. Never enter your password.">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='8' width='84' height='84' rx='18' fill='%23e2231a'/%3E%3Crect x='34' y='34' width='32' height='32' rx='6' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --red:#e2231a; --red-dark:#b9140e; --ink:#141419; --muted:#6b6b76;
+    --line:#e7e7ec; --green:#128a43; --green-bg:#e6f6ec;
+    --ease:cubic-bezier(.2,0,0,1); --ease-out:cubic-bezier(.05,.7,.1,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100dvh;color:var(--ink);
+    background:
+      radial-gradient(560px 380px at 50% -60px, rgba(226,35,26,.34), rgba(226,35,26,0) 68%),
+      radial-gradient(420px 300px at 88% 108%, rgba(226,35,26,.16), rgba(226,35,26,0) 70%),
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+      #0b0b0f;
+    background-size:auto,auto,34px 34px,34px 34px,auto;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px 16px calc(20px + env(safe-area-inset-bottom));
+  }
+  .card{
+    width:100%;max-width:430px;background:#fff;border-radius:28px;
+    padding:30px 24px 24px;position:relative;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.35);
+  }
+  .card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--red)}
+  .screen{display:none}
+  .screen.active{display:block;animation:enter .38s var(--ease-out) both}
+  @keyframes enter{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+  .logo{width:58px;height:58px;margin:2px auto 16px;display:block}
+  h1{font-size:27px;line-height:1.12;font-weight:900;letter-spacing:.2px;text-align:center;text-transform:uppercase}
+  h1 .red{color:var(--red)}
+  .subtitle{margin-top:9px;text-align:center;color:var(--muted);font-size:15.5px;line-height:1.45}
+  label{display:block;margin:26px 0 8px;font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+  input{
+    width:100%;min-height:56px;border:2px solid var(--line);border-radius:16px;
+    padding:0 16px;font-size:17px;font-weight:600;color:var(--ink);background:#fafafc;
+    outline:none;transition:border-color .15s var(--ease),background .15s var(--ease);
+  }
+  input::placeholder{color:#a3a3ad;font-weight:500}
+  input:focus{border-color:var(--red);background:#fff;box-shadow:0 0 0 4px rgba(226,35,26,.14)}
+  input.invalid{border-color:var(--red);background:#fff5f4}
+  .shake{animation:shake .36s ease-in-out}
+  @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}88%{transform:translateX(4px)}}
+  .error{display:none;margin-top:10px;padding:11px 13px;border-radius:12px;background:#fdeceb;color:#9c130d;font-size:14px;font-weight:650;line-height:1.4}
+  .error.show{display:block}
+  .btn{
+    width:100%;min-height:58px;margin-top:16px;border:0;border-radius:16px;cursor:pointer;
+    background:var(--red);color:#fff;font-size:17px;font-weight:850;letter-spacing:.2px;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    box-shadow:0 10px 22px rgba(226,35,26,.32);
+    transition:background .15s var(--ease),transform .12s var(--ease),box-shadow .15s var(--ease);
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  }
+  .btn:hover{background:var(--red-dark)}
+  .btn:active{transform:scale(.98);box-shadow:0 5px 12px rgba(226,35,26,.28)}
+  .btn:focus-visible,.btn-ghost:focus-visible{outline:3px solid rgba(226,35,26,.45);outline-offset:2px}
+  .btn[disabled]{opacity:.78;cursor:wait}
+  .spinner{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite;display:none}
+  .btn.loading .spinner{display:block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .btn-ghost{
+    width:100%;min-height:52px;margin-top:12px;border:2px solid var(--line);border-radius:16px;cursor:pointer;
+    background:#fff;color:var(--ink);font-size:15.5px;font-weight:750;
+    transition:border-color .15s var(--ease),transform .12s var(--ease);
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  }
+  .btn-ghost:hover{border-color:#c9c9d2}
+  .btn-ghost:active{transform:scale(.985)}
+  .note{margin-top:18px;text-align:center;font-size:13.5px;font-weight:700;color:var(--ink)}
+  .disclaimer{margin-top:6px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .demo-tag{
+    display:table;margin:0 auto 14px;padding:5px 11px;border-radius:999px;
+    background:#fff3d6;color:#7a5200;font-size:12px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;
+  }
+  /* Screen 2 */
+  .avatar-stage{
+    margin:4px auto 0;width:min(248px,72vw);aspect-ratio:1;border-radius:24px;
+    background:radial-gradient(circle at 50% 82%, #ffd9d6 0, #f3f3f6 58%);
+    display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
+  }
+  .avatar-stage img,.avatar-stage svg{width:88%;height:88%;object-fit:contain;display:block}
+  .display-name{margin-top:18px;text-align:center;font-size:30px;font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+  .username{margin-top:4px;text-align:center;color:var(--muted);font-size:16px;font-weight:650;overflow-wrap:anywhere}
+  .badge{
+    display:flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin:14px auto 2px;
+    padding:7px 13px;border-radius:999px;background:var(--green-bg);color:var(--green);
+    font-size:13.5px;font-weight:850;
+  }
+  .badge svg{flex:none}
+  /* Screen 3 */
+  .queue-head{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .mini-avatar{width:72px;height:72px;border-radius:50%;background:#f3f3f6;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.16)}
+  .mini-avatar img,.mini-avatar svg{width:92%;height:92%;object-fit:contain}
+  .queue-name{margin-top:10px;font-size:15px;font-weight:800;overflow-wrap:anywhere}
+  h2{margin-top:14px;font-size:25px;font-weight:900;line-height:1.2;text-align:center}
+  .warn-pill{
+    display:flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin:12px auto 0;
+    padding:7px 13px;border-radius:999px;background:#fdeceb;color:#9c130d;font-size:13.5px;font-weight:850;
+  }
+  .ring-wrap{position:relative;width:196px;height:196px;margin:22px auto 4px}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-track{fill:none;stroke:#eeeef2;stroke-width:13}
+  .ring-bar{fill:none;stroke:var(--red);stroke-width:13;stroke-linecap:round;transition:stroke-dashoffset .95s linear}
+  .ring-time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring-time b{font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+  .ring-time span{font-size:12px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .progress{height:10px;border-radius:999px;background:#eeeef2;overflow:hidden;margin-top:16px}
+  .progress i{display:block;height:100%;width:0;border-radius:999px;background:var(--red);transition:width .95s linear}
+  .steps{list-style:none;margin-top:20px;display:grid;gap:10px}
+  .step{
+    display:flex;align-items:center;gap:12px;padding:13px 14px;border:2px solid var(--line);
+    border-radius:15px;font-size:15px;font-weight:700;color:#9a9aa5;background:#fff;
+    transition:border-color .25s var(--ease),color .25s var(--ease),background .25s var(--ease);
+  }
+  .step .dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #d8d8e0;display:flex;align-items:center;justify-content:center;background:#fff}
+  .step .dot svg{display:none}
+  .step.doing{color:var(--ink);border-color:#f3b8b4;background:#fff7f6}
+  .step.doing .dot{border-color:var(--red);border-top-color:transparent;animation:spin .8s linear infinite}
+  .step.done{color:var(--ink);border-color:#bfe6cd;background:var(--green-bg)}
+  .step.done .dot{border-color:var(--green);background:var(--green);animation:none}
+  .step.done .dot svg{display:block}
+  /* Screen 4 */
+  .success-icon{width:92px;height:92px;margin:8px auto 0;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;animation:pop .42s cubic-bezier(.175,.885,.32,1.275) both}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  @media (min-width:640px){ .card{padding:36px 34px 28px} h1{font-size:30px} }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<main class="card">
+
+  <!-- SCREEN 1 : USERNAME -->
+  <section class="screen active" id="screen-username" aria-labelledby="title">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="20" fill="#e2231a"/><rect x="33" y="33" width="34" height="34" rx="7" fill="#fff"/></svg>
+    <h1 id="title">Roblox <span class="red">Profile</span> Finder</h1>
+    <p class="subtitle">Enter a username to load the public profile</p>
+
+    <form id="find-form" novalidate>
+      <label for="username-input">Roblox username</label>
+      <input id="username-input" type="text" placeholder="Enter Roblox username"
+             autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+             maxlength="20" aria-describedby="form-error">
+      <p class="error" id="form-error" role="alert"></p>
+      <button class="btn" id="find-btn" type="submit">
+        <span class="spinner" aria-hidden="true"></span><span id="find-btn-text">Find Profile</span>
+      </button>
+    </form>
+
+    <p class="note">Public profile only. Never enter your password.</p>
+    <p class="disclaimer">Not affiliated with Roblox Corporation.</p>
+  </section>
+
+  <!-- SCREEN 2 : PROFILE -->
+  <section class="screen" id="screen-profile" aria-labelledby="display-name">
+    <div class="avatar-stage" id="avatar-stage"></div>
+    <p class="display-name" id="display-name">—</p>
+    <p class="username" id="profile-username">@—</p>
+    <p class="badge">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Profile found
+    </p>
+    <button class="btn" id="continue-btn" type="button">Continue</button>
+    <button class="btn-ghost" id="back-btn" type="button">Search another username</button>
+    <p class="disclaimer" style="margin-top:16px">Not affiliated with Roblox Corporation.</p>
+  </section>
+
+  <!-- SCREEN 3 : QUEUE -->
+  <section class="screen" id="screen-queue" aria-labelledby="queue-title">
+    <div class="queue-head">
+      <div class="mini-avatar" id="mini-avatar"></div>
+      <p class="queue-name" id="queue-username">@—</p>
+      <h2 id="queue-title">Please wait 2 minutes</h2>
+      <p class="warn-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z" fill="currentColor"/><rect x="11" y="10" width="2" height="5" fill="#fff"/><rect x="11" y="16.6" width="2" height="2" fill="#fff"/></svg>
+        Don't leave this page
+      </p>
+    </div>
+
+    <div class="ring-wrap" role="timer" aria-label="Time remaining">
+      <svg width="196" height="196" viewBox="0 0 196 196" aria-hidden="true">
+        <circle class="ring-track" cx="98" cy="98" r="86"></circle>
+        <circle class="ring-bar" id="ring-bar" cx="98" cy="98" r="86"></circle>
+      </svg>
+      <div class="ring-time"><b id="ring-time">02:00</b><span>remaining</span></div>
+    </div>
+
+    <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+    <ol class="steps" id="steps">
+      <li class="step"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Checking profile</li>
+      <li class="step"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Loading avatar</li>
+      <li class="step"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Preparing your page</li>
+    </ol>
+    <p class="disclaimer" style="margin-top:16px">Not affiliated with Roblox Corporation.</p>
+  </section>
+
+  <!-- SCREEN 4 : DONE -->
+  <section class="screen" id="screen-done" aria-labelledby="done-title">
+    <div class="success-icon">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="#128a43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2 id="done-title">You're done!</h2>
+    <p class="subtitle" id="done-text">Your page is ready.</p>
+    <button class="btn" id="again-btn" type="button">Search another username</button>
+    <p class="disclaimer" style="margin-top:16px">Not affiliated with Roblox Corporation.</p>
+  </section>
+
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
