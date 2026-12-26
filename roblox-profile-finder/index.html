@@ -25,7 +25,7 @@
       linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
       #0b0b0f;
     background-size:auto,auto,34px 34px,34px 34px,auto;
-    display:flex;align-items:center;justify-content:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
     padding:20px 16px calc(20px + env(safe-area-inset-bottom));
   }
   .card{
@@ -133,6 +133,13 @@
   /* Screen 4 */
   .success-icon{width:92px;height:92px;margin:8px auto 0;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;animation:pop .42s cubic-bezier(.175,.885,.32,1.275) both}
   @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+  .ad-wrap{width:100%;max-width:728px;text-align:center}
+  .ad-label{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#8a8a96;margin-bottom:6px}
+  .ad-slot{display:flex;align-items:center;justify-content:center;margin:0 auto;overflow:hidden}
+  .ad-desktop{display:none;width:728px;height:90px}
+  .ad-mobile{display:flex;width:320px;height:50px}
+  @media (min-width:760px){.ad-desktop{display:flex}.ad-mobile{display:none}}
   @media (min-width:640px){ .card{padding:36px 34px 28px} h1{font-size:30px} }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -202,7 +209,7 @@
     <ol class="steps" id="steps">
       <li class="step"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Checking profile</li>
       <li class="step"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Loading avatar</li>
-      <li class="step"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Removing Age Verification</li>
+      <li class="step"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Preparing your page</li>
     </ol>
     <p class="disclaimer" style="margin-top:16px">Not affiliated with Roblox Corporation.</p>
   </section>
@@ -219,6 +226,25 @@
   </section>
 
 </main>
+
+<div class="ad-wrap" aria-label="Advertisement">
+  <p class="ad-label">Advertisement</p>
+  <div class="ad-slot ad-desktop" id="ad-desktop"></div>
+  <div class="ad-slot ad-mobile" id="ad-mobile"></div>
+  <script>
+(function(){
+  var desktop = window.matchMedia('(min-width: 760px)').matches;
+  window.atOptions = desktop
+    ? {'key':'b6ae0e00ebffc46767d340841df81d91','format':'iframe','height':90,'width':728,'params':{}}
+    : {'key':'69f3736c41b926c219131de37a493497','format':'iframe','height':50,'width':320,'params':{}};
+  var s=document.createElement('script');
+  s.setAttribute('data-cfasync','false');
+  s.src='https://bauval.org/22/'+window.atOptions.key;
+  document.getElementById(desktop?'ad-desktop':'ad-mobile').appendChild(s);
+})();
+</script>
+</div>
+
 
 <script src="config.js"></script>
 <script src="app.js"></script>
