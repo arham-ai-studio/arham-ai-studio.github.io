@@ -17,10 +17,18 @@ function json(body: unknown, status = 200) {
 }
 
 function db() {
-  return createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, // server-side only, never shipped to the browser
-  );
+  // Server-side only key. New Supabase projects may expose it as
+  // SUPABASE_SECRET_KEY / SUPABASE_SECRET_KEYS instead of the legacy name.
+  // Prefer the new secret key: the deprecated SUPABASE_SERVICE_ROLE_KEY
+  // may still be present but no longer grants service-role access.
+  let key = "";
+  try {
+    const dict = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
+    key = String(dict.default ?? Object.values(dict)[0] ?? "");
+  } catch { /* fall through to legacy names below */ }
+  if (!key) key = Deno.env.get("SUPABASE_SECRET_KEY") ||
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+  return createClient(Deno.env.get("SUPABASE_URL")!, key);
 }
 
 async function sha256(text: string) {

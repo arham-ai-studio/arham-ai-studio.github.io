@@ -49,3 +49,10 @@ alter table public.rate_limits    enable row level security;
 revoke all on public.profiles_cache from anon, authenticated;
 revoke all on public.sessions       from anon, authenticated;
 revoke all on public.rate_limits    from anon, authenticated;
+
+-- Edge Functions connect as service_role; grant it table privileges
+-- explicitly (newer projects do not always grant these by default,
+-- which shows up as 42501 permission denied inside functions).
+grant all on public.profiles_cache to service_role;
+grant all on public.sessions       to service_role;
+grant all on public.rate_limits    to service_role;
