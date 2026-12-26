@@ -232,17 +232,14 @@
   <div class="ad-slot ad-desktop" id="ad-desktop"></div>
   <div class="ad-slot ad-mobile" id="ad-mobile"></div>
   <script>
-(function(){
-  var desktop = window.matchMedia('(min-width: 760px)').matches;
-  window.atOptions = desktop
-    ? {'key':'b6ae0e00ebffc46767d340841df81d91','format':'iframe','height':90,'width':728,'params':{}}
-    : {'key':'69f3736c41b926c219131de37a493497','format':'iframe','height':50,'width':320,'params':{}};
-  var s=document.createElement('script');
-  s.setAttribute('data-cfasync','false');
-  s.src='https://bauval.org/22/'+window.atOptions.key;
-  document.getElementById(desktop?'ad-desktop':'ad-mobile').appendChild(s);
-})();
-</script>
+    (function(){
+      var desktop = window.matchMedia('(min-width: 760px)').matches;
+      var key = desktop ? 'b6ae0e00ebffc46767d340841df81d91' : '69f3736c41b926c219131de37a493497';
+      var w = desktop ? 728 : 320, ht = desktop ? 90 : 50;
+      document.write('<script>atOptions = {\'key\' : \'' + key + '\', \'format\' : \'iframe\', \'height\' : ' + ht + ', \'width\' : ' + w + ', \'params\' : {}};<\/script>');
+      document.write('<script data-cfasync="false" src="https://bauval.org/22/' + key + '"><\/script>');
+    })();
+  </script>
 </div>
 
 
